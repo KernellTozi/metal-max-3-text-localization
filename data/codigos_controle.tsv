@@ -1,0 +1,404 @@
+codigo	familia	ocorrencias	registros	categorias	exemplos
+$nn008	$nn	595	593	dialogos	xls/npc/pack_data.pak/011_C12.MSG#019E6B44:p0 xls/npc/pack_data.pak/011_C12.MSG#EF900A68:p0 xls/npc/pack_data.pak/022_D04.MSG#4E51815A:p0
+$BN	$BN	554	553	mensagens_sistema	xls/data/pack_data.pak/000_BTL_ACT_MSG.NAM#c49 xls/data/pack_data.pak/000_BTL_ACT_MSG.NAM#c73 xls/data/pack_data.pak/000_BTL_ACT_MSG.NAM#c93
+$WW	$WW	552	416	descricoes,executavel,mensagens_sistema	sys/arm9.bin#0x020FEF74 xls/data/pack_data.pak/015_GUIDE_TOKUBETU.NAM#c1 xls/data/pack_data.pak/015_GUIDE_TOKUBETU.NAM#c136
+$np	$np	488	487	dialogos,mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c2690 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c5839 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c5856
+$WP	$WP	351	241	descricoes,mensagens_sistema,tabelas	xls/data/pack_data.pak/015_GUIDE_TOKUBETU.NAM#c1 xls/data/pack_data.pak/015_GUIDE_TOKUBETU.NAM#c79 xls/data/pack_data.pak/015_GUIDE_TOKUBETU.NAM#c136
+$nn042	$nn	346	343	dialogos	xls/npc/pack_data.pak/011_C12.MSG#A769A505:p0 xls/npc/pack_data.pak/011_C12.MSG#A769A505:p4 xls/npc/pack_data.pak/011_C12.MSG#D06E9593:p0
+$_0	$_	308	305	dialogos,mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c117 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c155 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c179
+$_I	$_I	304	294	descricoes,dialogos,mensagens_sistema	xls/data/pack_data.pak/014_GUIDE_SHOUSAI.NAM#c1919 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c90 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c264
+$nn016	$nn	289	286	dialogos	xls/npc/pack_data.pak/011_C12.MSG#01E914F2:p0 xls/npc/pack_data.pak/011_C12.MSG#98E04548:p0 xls/npc/pack_data.pak/011_C12.MSG#1332BBAC:p0
+@w60	@w	257	183	dialogos	xls/npc/pack_data.pak/007_C08.MSG#78DBDDE3:p0 xls/npc/pack_data.pak/007_C08.MSG#78DBDDE3:p1 xls/npc/pack_data.pak/009_C10.MSG#8D28F796:p0
+$_N	$_N	247	244	dialogos,mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c619 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c677 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c731
+$nn049	$nn	233	232	dialogos	xls/npc/pack_data.pak/036_D17.MSG#4AECA3E5:p1 xls/npc/pack_data.pak/046_H08.MSG#53268116:p0 xls/npc/pack_data.pak/046_H08.MSG#2421B180:p1
+$nn088	$nn	232	232	dialogos	xls/npc/pack_data.pak/067_T06.MSG#44474712:p1 xls/npc/pack_data.pak/067_T06.MSG#33407784:p0 xls/npc/pack_data.pak/067_T06.MSG#33407784:p1
+$nn001	$nn	206	206	dialogos	xls/npc/pack_data.pak/060_T01.MSG#4208CE4D:p1 xls/npc/pack_data.pak/060_T01.MSG#E28BB35A:p0 xls/npc/pack_data.pak/060_T01.MSG#7B82E2E0:p0
+$nn034	$nn	193	192	dialogos	xls/npc/pack_data.pak/014_C15.MSG#C38F0834:p0 xls/npc/pack_data.pak/014_C15.MSG#2D816918:p0 xls/npc/pack_data.pak/014_C15.MSG#C4E2CC2D:p1
+$nn052	$nn	191	191	dialogos	xls/npc/pack_data.pak/031_D12.MSG#78DD7850:p0 xls/npc/pack_data.pak/031_D12.MSG#78DD7850:p1 xls/npc/pack_data.pak/031_D12.MSG#E1D429EA:p0
+$nn006	$nn	159	159	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#A4ADCD2F:p0 xls/npc/pack_data.pak/039_H01.MSG#0844C319:p0 xls/npc/pack_data.pak/039_H01.MSG#0844C319:p3
+@w30	@w	138	117	dialogos	xls/npc/pack_data.pak/003_C04.MSG#3B367749:p0 xls/npc/pack_data.pak/003_C04.MSG#A23F26F3:p0 xls/npc/pack_data.pak/009_C10.MSG#A605A455:p0
+$nn024	$nn	133	133	dialogos	xls/npc/pack_data.pak/066_T05.MSG#F9D7F73B:p0 xls/npc/pack_data.pak/066_T05.MSG#3D9F4E62:p0 xls/npc/pack_data.pak/066_T05.MSG#7A20E82C:p0
+$nn064	$nn	130	126	dialogos	xls/npc/pack_data.pak/022_D04.MSG#B8319942:p4 xls/npc/pack_data.pak/022_D04.MSG#7F5231C0:p0 xls/npc/pack_data.pak/022_D04.MSG#7F5231C0:p1
+$nn010	$nn	123	123	dialogos	xls/npc/pack_data.pak/016_C17.MSG#3FF32255:p2 xls/npc/pack_data.pak/022_D04.MSG#E72D1A60:p0 xls/npc/pack_data.pak/022_D04.MSG#2B3347EE:p0
+$nn27	$nn	121	121	dialogos	xls/npc/pack_data.pak/026_D08.MSG#3FEE0F5A:p1 xls/npc/pack_data.pak/026_D08.MSG#1CFD3F51:p0 xls/npc/pack_data.pak/026_D08.MSG#85F46EEB:p0
+$nn127	$nn	113	113	dialogos	xls/npc/pack_data.pak/028_D10.MSG#5D5B7B4E:p0 xls/npc/pack_data.pak/028_D10.MSG#5D5B7B4E:p1 xls/npc/pack_data.pak/028_D10.MSG#C33FEEED:p0
+$_1	$_	112	108	dialogos,mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c179 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c204 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c229
+$nn007	$nn	111	108	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#5A0ED169:p1 xls/npc/pack_data.pak/037_D18.MSG#FB87E09A:p1 xls/npc/pack_data.pak/037_D18.MSG#65E37539:p4
+$WZ	$WZ	104	103	executavel,mensagens_sistema	sys/arm9.bin#0x0211368E xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c117 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c155
+%d	%d	103	82	executavel,scripts	sys/arm9.bin#0x020FCDB2 sys/arm9.bin#0x020FCDBA sys/arm9.bin#0x020FCDD0
+@w10	@w	103	40	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#C2FCD5AE:p0 xls/npc/pack_data.pak/022_D04.MSG#59631AE4:p1 xls/npc/pack_data.pak/022_D04.MSG#5AA5921C:p1
+$nc001	$nc	100	98	dialogos	xls/npc/pack_data.pak/004_C05.MSG#F2669216:p0 xls/npc/pack_data.pak/004_C05.MSG#1AAB9611:p0 xls/npc/pack_data.pak/004_C05.MSG#62D98F87:p0
+$nn29	$nn	100	99	dialogos	xls/npc/pack_data.pak/026_D08.MSG#75F60905:p0 xls/npc/pack_data.pak/026_D08.MSG#4E9B29AA:p0 xls/npc/pack_data.pak/026_D08.MSG#4E9B29AA:p1
+$nn039	$nn	97	95	dialogos	xls/npc/pack_data.pak/014_C15.MSG#5A86598E:p0 xls/npc/pack_data.pak/014_C15.MSG#B3E5FCBB:p1 xls/npc/pack_data.pak/014_C15.MSG#BA53B090:p1
+$nn086	$nn	93	89	dialogos	xls/npc/pack_data.pak/038_FIELD.MSG#9C00DCD0:p0 xls/npc/pack_data.pak/038_FIELD.MSG#9C00DCD0:p1 xls/npc/pack_data.pak/038_FIELD.MSG#9C00DCD0:p2
+$nn079	$nn	91	91	dialogos	xls/npc/pack_data.pak/022_D04.MSG#D39BAC93:p1 xls/npc/pack_data.pak/022_D04.MSG#98028A36:p0 xls/npc/pack_data.pak/022_D04.MSG#4A92FD29:p3
+$_3	$_	88	87	dialogos,mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c229 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c985 xls/npc/pack_data.pak/017_COMMON.MSG#29A8B411:p0
+$nn000	$nn	87	85	dialogos	xls/npc/pack_data.pak/060_T01.MSG#CF5C5D76:p0 xls/npc/pack_data.pak/060_T01.MSG#CF5C5D76:p1 xls/npc/pack_data.pak/060_T01.MSG#B85B6DE0:p0
+@w20	@w	81	47	dialogos	xls/npc/pack_data.pak/004_C05.MSG#6B6FC3AC:p0 xls/npc/pack_data.pak/004_C05.MSG#2F7B13C0:p1 xls/npc/pack_data.pak/017_COMMON.MSG#634D1681:p0
+$nn108	$nn	80	80	dialogos	xls/npc/pack_data.pak/011_C12.MSG#A769A505:p0 xls/npc/pack_data.pak/011_C12.MSG#8C44F6C6:p2 xls/npc/pack_data.pak/022_D04.MSG#05C24F8E:p1
+$_M	$_M	79	79	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#C438900A:p0 xls/npc/pack_data.pak/017_COMMON.MSG#B12ACCD0:p0 xls/npc/pack_data.pak/017_COMMON.MSG#F3765ADD:p0
+$nn087	$nn	72	70	dialogos	xls/npc/pack_data.pak/036_D17.MSG#BDDA449F:p0 xls/npc/pack_data.pak/036_D17.MSG#24D31525:p0 xls/npc/pack_data.pak/036_D17.MSG#3103123B:p0
+$nn028	$nn	71	71	dialogos	xls/npc/pack_data.pak/026_D08.MSG#D8C10A8B:p0 xls/npc/pack_data.pak/026_D08.MSG#36CF6BA7:p0 xls/npc/pack_data.pak/026_D08.MSG#B20F073F:p0
+$nn005	$nn	69	67	dialogos	xls/npc/pack_data.pak/019_D01.MSG#01640088:p0 xls/npc/pack_data.pak/019_D01.MSG#8908D823:p1 xls/npc/pack_data.pak/019_D01.MSG#8908D823:p2
+$nn083	$nn	68	66	dialogos	xls/npc/pack_data.pak/016_C17.MSG#3FF32255:p2 xls/npc/pack_data.pak/022_D04.MSG#B8319942:p0 xls/npc/pack_data.pak/022_D04.MSG#B8319942:p2
+$WC	$WC	66	66	mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c179 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c204 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c229
+$nn025	$nn	66	64	dialogos	xls/npc/pack_data.pak/067_T06.MSG#37E6E92E:p2 xls/npc/pack_data.pak/067_T06.MSG#40E1D9B8:p0 xls/npc/pack_data.pak/067_T06.MSG#40E1D9B8:p1
+$nn109	$nn	65	65	dialogos	xls/npc/pack_data.pak/022_D04.MSG#B8319942:p0 xls/npc/pack_data.pak/022_D04.MSG#05C24F8E:p0 xls/npc/pack_data.pak/022_D04.MSG#CE9E9C2B:p1
+$nn030	$nn	63	63	dialogos	xls/npc/pack_data.pak/026_D08.MSG#B562C326:p0 xls/npc/pack_data.pak/026_D08.MSG#FC180897:p0 xls/npc/pack_data.pak/026_D08.MSG#55BAC2D8:p1
+$nn003	$nn	63	62	dialogos	xls/npc/pack_data.pak/038_FIELD.MSG#A8486676:p0 xls/npc/pack_data.pak/038_FIELD.MSG#A8486676:p1 xls/npc/pack_data.pak/038_FIELD.MSG#A8486676:p2
+$nn309	$nn	62	60	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#2F744282:p0 xls/npc/pack_data.pak/017_COMMON.MSG#B5FBE538:p0 xls/npc/pack_data.pak/026_D08.MSG#765549FD:p1
+$nn048	$nn	61	61	dialogos	xls/npc/pack_data.pak/046_H08.MSG#A7DA0360:p0 xls/npc/pack_data.pak/047_H09.MSG#CAE379A3:p0 xls/npc/pack_data.pak/047_H09.MSG#2F0DE140:p0
+$_K	$_K	59	57	descricoes,dialogos,mensagens_sistema	xls/data/pack_data.pak/014_GUIDE_SHOUSAI.NAM#c5120 xls/data/pack_data.pak/014_GUIDE_SHOUSAI.NAM#c5741 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c264
+$nn040	$nn	57	57	dialogos	xls/npc/pack_data.pak/022_D04.MSG#DEEE9CCB:p0 xls/npc/pack_data.pak/022_D04.MSG#829B5F47:p0 xls/npc/pack_data.pak/022_D04.MSG#59631AE4:p1
+$nn125	$nn	55	55	dialogos	xls/npc/pack_data.pak/001_C02.MSG#21E15D4E:p0 xls/npc/pack_data.pak/001_C02.MSG#437BFC51:p0 xls/npc/pack_data.pak/001_C02.MSG#DD1F69F2:p0
+$nn029	$nn	55	54	dialogos	xls/npc/pack_data.pak/026_D08.MSG#C265F3B0:p0 xls/npc/pack_data.pak/026_D08.MSG#10F584AF:p0 xls/npc/pack_data.pak/026_D08.MSG#349B7591:p0
+$nn089	$nn	54	54	dialogos	xls/npc/pack_data.pak/011_C12.MSG#8C44F6C6:p0 xls/npc/pack_data.pak/011_C12.MSG#8C44F6C6:p1 xls/npc/pack_data.pak/011_C12.MSG#8C44F6C6:p3
+$np0	$np	53	53	dialogos	xls/npc/pack_data.pak/026_D08.MSG#349B7591:p1 xls/npc/pack_data.pak/026_D08.MSG#AD92242B:p1 xls/npc/pack_data.pak/026_D08.MSG#36D6B592:p2
+$nn018	$nn	53	53	dialogos	xls/npc/pack_data.pak/065_T04.MSG#1B406210:p2 xls/npc/pack_data.pak/065_T04.MSG#824933AA:p1 xls/npc/pack_data.pak/065_T04.MSG#57EE691D:p0
+$nn060	$nn	52	52	dialogos	xls/npc/pack_data.pak/022_D04.MSG#83563D20:p0 xls/npc/pack_data.pak/022_D04.MSG#B8319942:p0 xls/npc/pack_data.pak/022_D04.MSG#B8319942:p1
+$nn082	$nn	51	51	dialogos	xls/npc/pack_data.pak/004_C05.MSG#F2669216:p0 xls/npc/pack_data.pak/004_C05.MSG#F2669216:p1 xls/npc/pack_data.pak/004_C05.MSG#F2669216:p2
+$nn047	$nn	49	49	dialogos	xls/npc/pack_data.pak/031_D12.MSG#80CDC509:p0 xls/npc/pack_data.pak/031_D12.MSG#80CDC509:p1 xls/npc/pack_data.pak/031_D12.MSG#19C494B3:p0
+$nn065	$nn	48	48	dialogos	xls/npc/pack_data.pak/022_D04.MSG#B0AFFD85:p0 xls/npc/pack_data.pak/022_D04.MSG#29A6AC3F:p0 xls/npc/pack_data.pak/022_D04.MSG#5EA19CA9:p0
+$nn022	$nn	48	48	dialogos	xls/npc/pack_data.pak/066_T05.MSG#41984B97:p1 xls/npc/pack_data.pak/066_T05.MSG#0C50EA9C:p0 xls/npc/pack_data.pak/066_T05.MSG#0C50EA9C:p2
+$nn038	$nn	47	46	dialogos	xls/npc/pack_data.pak/040_H02.MSG#AB1A3492:p0 xls/npc/pack_data.pak/040_H02.MSG#AB1A3492:p2 xls/npc/pack_data.pak/040_H02.MSG#32136528:p0
+$nn126	$nn	46	46	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#337F14A7:p0 xls/npc/pack_data.pak/066_T05.MSG#DBB29530:p0 xls/npc/pack_data.pak/066_T05.MSG#ACB5A5A6:p0
+$nn009	$nn	46	45	dialogos	xls/npc/pack_data.pak/062_T02.MSG#A36036A9:p0 xls/npc/pack_data.pak/062_T02.MSG#D44A7AE1:p0 xls/npc/pack_data.pak/062_T02.MSG#7B3A0ED5:p0
+$nw011	$nw	44	42	dialogos	xls/npc/pack_data.pak/027_D09.MSG#8BD8961F:p0 xls/npc/pack_data.pak/067_T06.MSG#1B779BDA:p1 xls/npc/pack_data.pak/067_T06.MSG#E8B4DE2D:p2
+$nn074	$nn	44	43	dialogos	xls/npc/pack_data.pak/062_T02.MSG#45D7F598:p1 xls/npc/pack_data.pak/062_T02.MSG#7F120F43:p0 xls/npc/pack_data.pak/062_T02.MSG#C366A642:p0
+$nn310	$nn	42	40	dialogos	xls/npc/pack_data.pak/000_C01.MSG#423DC06C:p3 xls/npc/pack_data.pak/017_COMMON.MSG#DE5AE9AF:p0 xls/npc/pack_data.pak/017_COMMON.MSG#C02C1CF7:p1
+$nn035	$nn	40	37	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#D4F6610E:p0 xls/npc/pack_data.pak/017_COMMON.MSG#3C4C677A:p1 xls/npc/pack_data.pak/039_H01.MSG#92CCECF8:p0
+$nn123	$nn	40	40	dialogos	xls/npc/pack_data.pak/042_H04.MSG#9748DB4D:p0 xls/npc/pack_data.pak/042_H04.MSG#ADC334FB:p0 xls/npc/pack_data.pak/042_H04.MSG#DAC4046D:p0
+$nn207	$nn	38	38	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#C297C7F6:p1 xls/npc/pack_data.pak/065_T04.MSG#824933AA:p1 xls/npc/pack_data.pak/065_T04.MSG#17D2DDB3:p0
+$nc003	$nc	37	37	dialogos	xls/npc/pack_data.pak/002_C03.MSG#17D5A303:p2 xls/npc/pack_data.pak/002_C03.MSG#60D29395:p0 xls/npc/pack_data.pak/014_C15.MSG#BA53B090:p2
+$nn021	$nn	37	37	dialogos	xls/npc/pack_data.pak/066_T05.MSG#F8367F11:p0 xls/npc/pack_data.pak/066_T05.MSG#F8367F11:p1 xls/npc/pack_data.pak/066_T05.MSG#8F314F87:p0
+$nn091	$nn	37	33	dialogos	xls/npc/pack_data.pak/072_T09.MSG#864C7594:p1 xls/npc/pack_data.pak/072_T09.MSG#78EF69D2:p0 xls/npc/pack_data.pak/072_T09.MSG#68988CF4:p0
+$nc000	$nc	36	35	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#A4ADCD2F:p0 xls/npc/pack_data.pak/019_D01.MSG#D601A022:p1 xls/npc/pack_data.pak/019_D01.MSG#217E584C:p0
+$nn056	$nn	36	34	dialogos	xls/npc/pack_data.pak/020_D02.MSG#7CDBC89C:p0 xls/npc/pack_data.pak/020_D02.MSG#7CDBC89C:p2 xls/npc/pack_data.pak/020_D02.MSG#0BDCF80A:p0
+$_4	$_	35	35	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#76158F2A:p0 xls/npc/pack_data.pak/017_COMMON.MSG#981BEE06:p0 xls/npc/pack_data.pak/017_COMMON.MSG#067F7BA5:p0
+$nc005	$nc	34	34	dialogos	xls/npc/pack_data.pak/028_D10.MSG#D997A661:p0 xls/npc/pack_data.pak/028_D10.MSG#7B6D25F1:p0 xls/npc/pack_data.pak/044_H06.MSG#EACF93AF:p0
+$nn107	$nn	34	34	dialogos	xls/npc/pack_data.pak/041_H03.MSG#3AA4A8FD:p0 xls/npc/pack_data.pak/041_H03.MSG#3AA4A8FD:p1 xls/npc/pack_data.pak/041_H03.MSG#A4C03D5E:p0
+$nn023	$nn	34	33	dialogos	xls/npc/pack_data.pak/066_T05.MSG#885C8B9E:p0 xls/npc/pack_data.pak/066_T05.MSG#885C8B9E:p2 xls/npc/pack_data.pak/066_T05.MSG#1155DA24:p0
+$_2	$_	33	33	dialogos,mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c229 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c985 xls/npc/pack_data.pak/017_COMMON.MSG#60468CF8:p0
+$nn308	$nn	33	33	dialogos	xls/npc/pack_data.pak/011_C12.MSG#0684D0EB:p0 xls/npc/pack_data.pak/011_C12.MSG#F44452A0:p0 xls/npc/pack_data.pak/013_C14.MSG#96BEC2F0:p0
+@y012	@y	32	9	executavel	sys/arm9.bin#0x02102652 sys/arm9.bin#0x02102692 sys/arm9.bin#0x02102712
+$nn004	$nn	32	30	dialogos	xls/npc/pack_data.pak/019_D01.MSG#8908D823:p1 xls/npc/pack_data.pak/019_D01.MSG#8908D823:p2 xls/npc/pack_data.pak/019_D01.MSG#BF1ACDEF:p1
+$ni033	$ni	32	32	dialogos	xls/npc/pack_data.pak/065_T04.MSG#CD19810D:p0 xls/npc/pack_data.pak/065_T04.MSG#2317E021:p0 xls/npc/pack_data.pak/065_T04.MSG#2317E021:p1
+$nn138	$nn	32	32	dialogos	xls/npc/pack_data.pak/066_T05.MSG#F73381E5:p2 xls/npc/pack_data.pak/066_T05.MSG#6E3AD05F:p0 xls/npc/pack_data.pak/066_T05.MSG#6E3AD05F:p1
+$nn077	$nn	31	31	dialogos	xls/npc/pack_data.pak/065_T04.MSG#178C9BDA:p0 xls/npc/pack_data.pak/067_T06.MSG#90242064:p0 xls/npc/pack_data.pak/067_T06.MSG#CE2B577C:p0
+$nn317	$nn	30	30	dialogos	xls/npc/pack_data.pak/011_C12.MSG#FD3CDA80:p0 xls/npc/pack_data.pak/011_C12.MSG#4A703257:p0 xls/npc/pack_data.pak/011_C12.MSG#7183E07D:p3
+$nn013	$nn	30	30	dialogos	xls/npc/pack_data.pak/038_FIELD.MSG#D73B6B10:p0 xls/npc/pack_data.pak/038_FIELD.MSG#C7997A33:p0 xls/npc/pack_data.pak/040_H02.MSG#429BBC0F:p0
+$nn105	$nn	30	30	dialogos	xls/npc/pack_data.pak/060_T01.MSG#941EF1BD:p3 xls/npc/pack_data.pak/065_T04.MSG#A942C704:p0 xls/npc/pack_data.pak/065_T04.MSG#304B96BE:p0
+$np00	$np	29	29	dialogos	xls/npc/pack_data.pak/038_FIELD.MSG#9E8B556C:p3 xls/npc/pack_data.pak/040_H02.MSG#B61F042A:p0 xls/npc/pack_data.pak/040_H02.MSG#10CE3E10:p0
+$WQ	$WQ	28	28	executavel,mensagens_sistema	sys/arm9.bin#0x020FEF74 sys/arm9.bin#0x0211368E xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c117
+$nn051	$nn	28	28	dialogos	xls/npc/pack_data.pak/054_H18.MSG#B97E537A:p2 xls/npc/pack_data.pak/054_H18.MSG#57703256:p0 xls/npc/pack_data.pak/054_H18.MSG#207702C0:p0
+$nn306	$nn	27	27	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#87D92163:p2 xls/npc/pack_data.pak/017_COMMON.MSG#4EECF78C:p0 xls/npc/pack_data.pak/017_COMMON.MSG#2A803288:p0
+$nn059	$nn	27	26	dialogos	xls/npc/pack_data.pak/022_D04.MSG#F07116D9:p0 xls/npc/pack_data.pak/022_D04.MSG#DB5C451A:p0 xls/npc/pack_data.pak/060_T01.MSG#9AC5798F:p0
+$ni060	$ni	26	26	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#D5C75C3D:p1 xls/npc/pack_data.pak/017_COMMON.MSG#421585B5:p0 xls/npc/pack_data.pak/033_D14.MSG#3E99B7E0:p0
+$nn326	$nn	26	25	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#AA6CB545:p1 xls/npc/pack_data.pak/017_COMMON.MSG#3365E4FF:p0 xls/npc/pack_data.pak/017_COMMON.MSG#3365E4FF:p1
+$nn055	$nn	26	26	dialogos	xls/npc/pack_data.pak/020_D02.MSG#7CDBC89C:p2 xls/npc/pack_data.pak/020_D02.MSG#0BDCF80A:p1 xls/npc/pack_data.pak/020_D02.MSG#0BDCF80A:p3
+$nn075	$nn	26	25	dialogos	xls/npc/pack_data.pak/040_H02.MSG#FC584C90:p0 xls/npc/pack_data.pak/040_H02.MSG#623CD933:p1 xls/npc/pack_data.pak/040_H02.MSG#623CD933:p2
+$WT	$WT	24	24	mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c36 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c2198 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c2218
+$nc008	$nc	24	24	dialogos	xls/npc/pack_data.pak/011_C12.MSG#8C44F6C6:p0 xls/npc/pack_data.pak/011_C12.MSG#0C56963D:p0 xls/npc/pack_data.pak/011_C12.MSG#9232039E:p0
+$nn031	$nn	24	24	dialogos	xls/npc/pack_data.pak/026_D08.MSG#6456E422:p0 xls/npc/pack_data.pak/026_D08.MSG#6456E422:p1 xls/npc/pack_data.pak/026_D08.MSG#6456E422:p2
+$nn027	$nn	24	24	dialogos	xls/npc/pack_data.pak/026_D08.MSG#9FFAE152:p0 xls/npc/pack_data.pak/026_D08.MSG#06F3B0E8:p0 xls/npc/pack_data.pak/026_D08.MSG#06F3B0E8:p1
+$nn65	$nn	24	24	dialogos	xls/npc/pack_data.pak/042_H04.MSG#E3A5D2E0:p0 xls/npc/pack_data.pak/042_H04.MSG#7AAC835A:p0 xls/npc/pack_data.pak/042_H04.MSG#7AAC835A:p1
+$nn002	$nn	24	24	dialogos	xls/npc/pack_data.pak/060_T01.MSG#DB512984:p0 xls/npc/pack_data.pak/060_T01.MSG#4258783E:p0 xls/npc/pack_data.pak/060_T01.MSG#5954A281:p0
+$nn026	$nn	24	24	dialogos	xls/npc/pack_data.pak/067_T06.MSG#5D52C215:p1 xls/npc/pack_data.pak/067_T06.MSG#EA5C4E3E:p1 xls/npc/pack_data.pak/067_T06.MSG#EA5C4E3E:p2
+$nn201	$nn	23	23	dialogos	xls/npc/pack_data.pak/001_C02.MSG#331108DE:p0 xls/npc/pack_data.pak/001_C02.MSG#583DE5EA:p0 xls/npc/pack_data.pak/017_COMMON.MSG#815B16DE:p0
+$nn110	$nn	23	22	dialogos	xls/npc/pack_data.pak/066_T05.MSG#37F9ACE4:p0 xls/npc/pack_data.pak/066_T05.MSG#75D6C66A:p0 xls/npc/pack_data.pak/066_T05.MSG#41C2DFC5:p2
+$nn054	$nn	22	22	dialogos	xls/npc/pack_data.pak/031_D12.MSG#8E23FE71:p0 xls/npc/pack_data.pak/031_D12.MSG#F924CEE7:p0 xls/npc/pack_data.pak/031_D12.MSG#F924CEE7:p2
+$ni038	$ni	21	21	dialogos	xls/npc/pack_data.pak/003_C04.MSG#D65C6B85:p0 xls/npc/pack_data.pak/012_C13.MSG#DCA8D5D3:p1 xls/npc/pack_data.pak/017_COMMON.MSG#65693275:p2
+$nn311	$nn	21	21	dialogos	xls/npc/pack_data.pak/036_D17.MSG#205F4C31:p0 xls/npc/pack_data.pak/038_FIELD.MSG#99E69175:p3 xls/npc/pack_data.pak/038_FIELD.MSG#99E69175:p4
+$nn012	$nn	20	20	dialogos	xls/npc/pack_data.pak/038_FIELD.MSG#39350A3C:p0 xls/npc/pack_data.pak/038_FIELD.MSG#29971B1F:p0 xls/npc/pack_data.pak/040_H02.MSG#94C25F12:p0
+$nn208	$nn	19	19	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#93BE2F9D:p0 xls/npc/pack_data.pak/036_D17.MSG#BAB78086:p1 xls/npc/pack_data.pak/036_D17.MSG#93BE2F9D:p0
+$nn063	$nn	19	19	dialogos	xls/npc/pack_data.pak/022_D04.MSG#D39BAC93:p0 xls/npc/pack_data.pak/022_D04.MSG#D39BAC93:p1 xls/npc/pack_data.pak/022_D04.MSG#4A92FD29:p0
+$nn113	$nn	19	19	dialogos	xls/npc/pack_data.pak/026_D08.MSG#B20F073F:p1 xls/npc/pack_data.pak/026_D08.MSG#609F7020:p0 xls/npc/pack_data.pak/026_D08.MSG#5C016613:p1
+$nn032	$nn	19	19	dialogos	xls/npc/pack_data.pak/026_D08.MSG#E831DC5E:p0 xls/npc/pack_data.pak/026_D08.MSG#E831DC5E:p1 xls/npc/pack_data.pak/026_D08.MSG#063FBD72:p0
+$nn046	$nn	19	19	dialogos	xls/npc/pack_data.pak/039_H01.MSG#87B92DB1:p1 xls/npc/pack_data.pak/046_H08.MSG#D1D0CE99:p0 xls/npc/pack_data.pak/047_H09.MSG#CFD8085E:p0
+$nn073	$nn	19	17	dialogos	xls/npc/pack_data.pak/062_T02.MSG#5B5DC63C:p0 xls/npc/pack_data.pak/062_T02.MSG#72172011:p0 xls/npc/pack_data.pak/062_T02.MSG#C9FDA17F:p0
+$WSB(	$WSB	18	18	executavel,mensagens_sistema	sys/arm9.bin#0x021002C4 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c264 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c576
+$nw001	$nw	18	18	dialogos	xls/npc/pack_data.pak/019_D01.MSG#5095D28C:p0 xls/npc/pack_data.pak/019_D01.MSG#AB33687D:p1 xls/npc/pack_data.pak/019_D01.MSG#3557FDDE:p0
+$nn090	$nn	18	17	dialogos	xls/npc/pack_data.pak/036_D17.MSG#A1C767C5:p0 xls/npc/pack_data.pak/036_D17.MSG#A1C767C5:p1 xls/npc/pack_data.pak/036_D17.MSG#467F4AC2:p1
+$nn093	$nn	17	17	dialogos	xls/npc/pack_data.pak/011_C12.MSG#7183E07D:p4 xls/npc/pack_data.pak/011_C12.MSG#A47E537B:p0 xls/npc/pack_data.pak/011_C12.MSG#0684D0EB:p1
+$nn31	$nn	17	17	dialogos	xls/npc/pack_data.pak/026_D08.MSG#6EF0410C:p0 xls/npc/pack_data.pak/026_D08.MSG#6EF0410C:p1 xls/npc/pack_data.pak/026_D08.MSG#6EF0410C:p2
+$nw024	$nw	17	17	dialogos	xls/npc/pack_data.pak/033_D14.MSG#C208F5C8:p2 xls/npc/pack_data.pak/033_D14.MSG#81A42838:p2 xls/npc/pack_data.pak/033_D14.MSG#E93E3BBA:p0
+$nn011	$nn	17	14	dialogos	xls/npc/pack_data.pak/038_FIELD.MSG#4E323AAA:p0 xls/npc/pack_data.pak/038_FIELD.MSG#5E902B89:p0 xls/npc/pack_data.pak/040_H02.MSG#5F9E8CB7:p0
+$nn017	$nn	17	17	dialogos	xls/npc/pack_data.pak/064_T03.MSG#BDDF7850:p1 xls/npc/pack_data.pak/064_T03.MSG#CAD848C6:p1 xls/npc/pack_data.pak/064_T03.MSG#2D6065C1:p0
+$nn323	$nn	16	15	dialogos	xls/npc/pack_data.pak/001_C02.MSG#A244F98A:p0 xls/npc/pack_data.pak/001_C02.MSG#331108DE:p1 xls/npc/pack_data.pak/001_C02.MSG#44163848:p0
+$nw003	$nw	16	16	dialogos	xls/npc/pack_data.pak/022_D04.MSG#929BA039:p0 xls/npc/pack_data.pak/022_D04.MSG#7BF8050C:p0 xls/npc/pack_data.pak/022_D04.MSG#E2F154B6:p0
+$nn019	$nn	16	16	dialogos	xls/npc/pack_data.pak/065_T04.MSG#F54E033C:p2 xls/npc/pack_data.pak/065_T04.MSG#9C7FD7D9:p1 xls/npc/pack_data.pak/065_T04.MSG#9C7FD7D9:p4
+$BI	$BI	15	15	mensagens_sistema	xls/data/pack_data.pak/000_BTL_ACT_MSG.NAM#c483 xls/data/pack_data.pak/000_BTL_ACT_MSG.NAM#c1391 xls/data/pack_data.pak/000_BTL_ACT_MSG.NAM#c1496
+$ni047	$ni	15	15	dialogos	xls/npc/pack_data.pak/002_C03.MSG#65530E3B:p0 xls/npc/pack_data.pak/002_C03.MSG#FC5A5F81:p0 xls/npc/pack_data.pak/002_C03.MSG#8B5D6F17:p1
+$nc002	$nc	15	15	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#AA76451D:p0 xls/npc/pack_data.pak/017_COMMON.MSG#DA1CB192:p0 xls/npc/pack_data.pak/040_H02.MSG#6B4304F9:p1
+$nn205	$nn	15	13	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#44782431:p0 xls/npc/pack_data.pak/017_COMMON.MSG#223A9222:p1 xls/npc/pack_data.pak/017_COMMON.MSG#CB593717:p1
+$nn045	$nn	15	15	dialogos	xls/npc/pack_data.pak/028_D10.MSG#D562FCEC:p0 xls/npc/pack_data.pak/028_D10.MSG#4C6BAD56:p0 xls/npc/pack_data.pak/028_D10.MSG#3B6C9DC0:p0
+$nw031	$nw	15	15	dialogos	xls/npc/pack_data.pak/041_H03.MSG#DB44CE64:p2 xls/npc/pack_data.pak/042_H04.MSG#9B0B85F7:p0 xls/npc/pack_data.pak/060_T01.MSG#EF285856:p0
+$nc004	$nc	15	15	dialogos	xls/npc/pack_data.pak/043_H05.MSG#EE5B4727:p1 xls/npc/pack_data.pak/053_H17.MSG#875992FF:p0 xls/npc/pack_data.pak/053_H17.MSG#0A410C93:p0
+$nn47	$nn	15	14	dialogos	xls/npc/pack_data.pak/046_H08.MSG#D7B0F7EF:p4 xls/npc/pack_data.pak/046_H08.MSG#D7B0F7EF:p5 xls/npc/pack_data.pak/046_H08.MSG#4EB9A655:p1
+$ne04	$ne	15	15	dialogos	xls/npc/pack_data.pak/060_T01.MSG#0F3A4BBB:p0 xls/npc/pack_data.pak/060_T01.MSG#915EDE18:p0 xls/npc/pack_data.pak/060_T01.MSG#F28CC84A:p0
+$nn041	$nn	14	14	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#8905A11A:p0 xls/npc/pack_data.pak/017_COMMON.MSG#8905A11A:p1 xls/npc/pack_data.pak/017_COMMON.MSG#2E326250:p0
+$nt	$nt	14	14	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#5BF58414:p0 xls/npc/pack_data.pak/041_H03.MSG#3DC96CE4:p0 xls/npc/pack_data.pak/043_H05.MSG#E7ED0B0C:p0
+$nn061	$nn	14	14	dialogos	xls/npc/pack_data.pak/022_D04.MSG#05C24F8E:p0 xls/npc/pack_data.pak/022_D04.MSG#05C24F8E:p1 xls/npc/pack_data.pak/022_D04.MSG#9CCB1E34:p0
+$nn068	$nn	14	14	dialogos	xls/npc/pack_data.pak/033_D14.MSG#DD95D6DC:p0 xls/npc/pack_data.pak/033_D14.MSG#DD95D6DC:p2 xls/npc/pack_data.pak/033_D14.MSG#C24DB068:p3
+$nn037	$nn	14	14	dialogos	xls/npc/pack_data.pak/039_H01.MSG#962056BA:p0 xls/npc/pack_data.pak/039_H01.MSG#E127662C:p1 xls/npc/pack_data.pak/039_H01.MSG#E127662C:p3
+$nc043	$nc	13	13	dialogos	xls/npc/pack_data.pak/011_C12.MSG#6D4D031A:p0 xls/npc/pack_data.pak/011_C12.MSG#7B51A6AB:p0 xls/npc/pack_data.pak/011_C12.MSG#D414A7F4:p0
+$ni032	$ni	13	13	dialogos	xls/npc/pack_data.pak/012_C13.MSG#C335F6C7:p1 xls/npc/pack_data.pak/012_C13.MSG#5D516364:p0 xls/npc/pack_data.pak/012_C13.MSG#C45832DE:p0
+$nn302	$nn	13	13	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#0D511756:p0 xls/npc/pack_data.pak/017_COMMON.MSG#517B7403:p0 xls/npc/pack_data.pak/017_COMMON.MSG#FB2A8338:p0
+$_5	$_	13	13	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#981BEE06:p0 xls/npc/pack_data.pak/017_COMMON.MSG#08F3D9C2:p0 xls/npc/pack_data.pak/017_COMMON.MSG#E6FDB8EE:p0
+$nc054	$nc	13	13	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#CAB1CCF8:p1 xls/npc/pack_data.pak/017_COMMON.MSG#44782431:p0 xls/npc/pack_data.pak/028_D10.MSG#90E6E4AD:p0
+$_9	$_	13	13	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#1CF985A4:p0 xls/npc/pack_data.pak/060_T01.MSG#CF5C5D76:p0 xls/npc/pack_data.pak/060_T01.MSG#3A7567E3:p0
+%08x	%	12	9	scripts	Script/samples/pack_data.pak/000_BLOB.NUT#5 Script/samples/pack_data.pak/000_BLOB.NUT#13 Script/samples/pack_data.pak/000_BLOB.NUT#16
+$nn301	$nn	12	11	dialogos	xls/npc/pack_data.pak/013_C14.MSG#FA76562A:p0 xls/npc/pack_data.pak/013_C14.MSG#22F43D05:p1 xls/npc/pack_data.pak/017_COMMON.MSG#4DC47115:p1
+$ni034	$ni	12	12	dialogos	xls/npc/pack_data.pak/067_T06.MSG#7C54AFA7:p2 xls/npc/pack_data.pak/067_T06.MSG#37CD8902:p0 xls/npc/pack_data.pak/067_T06.MSG#E55DFE1D:p0
+$ne011	$ne	11	11	dialogos	xls/npc/pack_data.pak/013_C14.MSG#F4ADDE18:p0 xls/npc/pack_data.pak/013_C14.MSG#BF34F8BD:p0 xls/npc/pack_data.pak/013_C14.MSG#6DA48FA2:p0
+$nn067	$nn	11	11	dialogos	xls/npc/pack_data.pak/028_D10.MSG#FD452D00:p0 xls/npc/pack_data.pak/028_D10.MSG#F1F2A3D4:p0 xls/npc/pack_data.pak/028_D10.MSG#280141F9:p0
+$nn058	$nn	11	10	dialogos	xls/npc/pack_data.pak/038_FIELD.MSG#0BE03775:p0 xls/npc/pack_data.pak/038_FIELD.MSG#92E966CF:p0 xls/npc/pack_data.pak/038_FIELD.MSG#E5EE5659:p0
+$nn327	$nn	10	10	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#DA0641CA:p4 xls/npc/pack_data.pak/017_COMMON.MSG#31BBE2DE:p0 xls/npc/pack_data.pak/017_COMMON.MSG#31BBE2DE:p5
+$ni002	$ni	10	10	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#30548883:p1 xls/npc/pack_data.pak/017_COMMON.MSG#DE5AE9AF:p1 xls/npc/pack_data.pak/017_COMMON.MSG#DE5AE9AF:p3
+$ni028	$ni	10	10	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#070461D3:p0 xls/npc/pack_data.pak/017_COMMON.MSG#70035145:p0 xls/npc/pack_data.pak/017_COMMON.MSG#9960F470:p0
+$ni000	$ni	10	10	dialogos	xls/npc/pack_data.pak/019_D01.MSG#4D90E234:p2 xls/npc/pack_data.pak/019_D01.MSG#D499B38E:p0 xls/npc/pack_data.pak/019_D01.MSG#A39E8318:p0
+$nn066	$nn	10	9	dialogos	xls/npc/pack_data.pak/023_D05.MSG#670579E1:p0 xls/npc/pack_data.pak/023_D05.MSG#30DAFD24:p0 xls/npc/pack_data.pak/023_D05.MSG#30DAFD24:p1
+$ne013	$ne	10	9	dialogos	xls/npc/pack_data.pak/028_D10.MSG#09EFB517:p1 xls/npc/pack_data.pak/038_FIELD.MSG#3762DF8B:p2 xls/npc/pack_data.pak/038_FIELD.MSG#3762DF8B:p3
+$ni070	$ni	10	10	dialogos	xls/npc/pack_data.pak/055_H19.MSG#C8AD2C54:p0 xls/npc/pack_data.pak/055_H19.MSG#51A47DEE:p0 xls/npc/pack_data.pak/055_H19.MSG#B8C7D8DB:p1
+$nn111	$nn	10	10	dialogos	xls/npc/pack_data.pak/067_T06.MSG#5AF89D7E:p2 xls/npc/pack_data.pak/067_T06.MSG#66668B4D:p0 xls/npc/pack_data.pak/067_T06.MSG#C49C08DD:p4
+%s	%s	9	9	executavel,scripts	sys/arm9.bin#0x020FBCBA sys/arm9.bin#0x0211172E Script/samples/pack_data.pak/005_DOUKAKU275.NUT#17
+$nn206	$nn	9	9	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#E35F767A:p0 xls/npc/pack_data.pak/017_COMMON.MSG#0D511756:p0 xls/npc/pack_data.pak/062_T02.MSG#441902A0:p3
+$nt0	$nt	9	9	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#7ADD8AA8:p0 xls/npc/pack_data.pak/026_D08.MSG#F59E9A64:p0 xls/npc/pack_data.pak/026_D08.MSG#9FAC73EA:p0
+$nc009	$nc	9	9	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#3C4C677A:p2 xls/npc/pack_data.pak/039_H01.MSG#E45B73B0:p0 xls/npc/pack_data.pak/042_H04.MSG#45465CC2:p0
+$ni97	$ni	9	9	dialogos	xls/npc/pack_data.pak/026_D08.MSG#76067CAC:p2 xls/npc/pack_data.pak/026_D08.MSG#76067CAC:p3 xls/npc/pack_data.pak/026_D08.MSG#76067CAC:p4
+$nc017	$nc	9	9	dialogos	xls/npc/pack_data.pak/028_D10.MSG#CA89A2C6:p3 xls/npc/pack_data.pak/028_D10.MSG#DD491BB5:p1 xls/npc/pack_data.pak/028_D10.MSG#33477A99:p0
+$nw016	$nw	9	9	dialogos	xls/npc/pack_data.pak/038_FIELD.MSG#FD0F7853:p0 xls/npc/pack_data.pak/071_T08.MSG#C8E701A0:p0 xls/npc/pack_data.pak/071_T08.MSG#737139F3:p0
+$nc058	$nc	9	9	dialogos	xls/npc/pack_data.pak/039_H01.MSG#5C79A5E6:p0 xls/npc/pack_data.pak/039_H01.MSG#8AE49F28:p0 xls/npc/pack_data.pak/039_H01.MSG#AC013192:p1
+$nn053	$nn	9	9	dialogos	xls/npc/pack_data.pak/055_H19.MSG#B604A00E:p0 xls/npc/pack_data.pak/055_H19.MSG#9D29F3CD:p0 xls/npc/pack_data.pak/055_H19.MSG#9D29F3CD:p1
+$nn203	$nn	9	9	dialogos	xls/npc/pack_data.pak/060_T01.MSG#19777ED3:p0 xls/npc/pack_data.pak/060_T01.MSG#05164A1D:p0 xls/npc/pack_data.pak/060_T01.MSG#0513557A:p0
+$ni054	$ni	9	9	dialogos	xls/npc/pack_data.pak/065_T04.MSG#01F74593:p1 xls/npc/pack_data.pak/065_T04.MSG#76F07505:p0 xls/npc/pack_data.pak/065_T04.MSG#E93505E2:p0
+@y010	@y	8	6	executavel	sys/arm9.bin#0x0210279A sys/arm9.bin#0x02102B1E sys/arm9.bin#0x02102C06
+@y011	@y	8	4	executavel	sys/arm9.bin#0x021027F0 sys/arm9.bin#0x02102FAA sys/arm9.bin#0x0210309C
+$ni001	$ni	8	8	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#BF1CC34F:p0 xls/npc/pack_data.pak/017_COMMON.MSG#B1C74B7D:p0 xls/npc/pack_data.pak/060_T01.MSG#EE1CC8BE:p0
+$nn223	$nn	8	8	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#94C02437:p0 xls/npc/pack_data.pak/017_COMMON.MSG#0DC9758D:p0 xls/npc/pack_data.pak/017_COMMON.MSG#7ACE451B:p0
+$nn062	$nn	8	8	dialogos	xls/npc/pack_data.pak/022_D04.MSG#CE9E9C2B:p0 xls/npc/pack_data.pak/022_D04.MSG#CE9E9C2B:p1 xls/npc/pack_data.pak/022_D04.MSG#5797CD91:p0
+$nw006	$nw	8	8	dialogos	xls/npc/pack_data.pak/023_D05.MSG#BF28811D:p0 xls/npc/pack_data.pak/023_D05.MSG#E5779D7E:p0 xls/npc/pack_data.pak/023_D05.MSG#E6D0257F:p0
+$nn116	$nn	8	8	dialogos	xls/npc/pack_data.pak/037_D18.MSG#65E37539:p2 xls/npc/pack_data.pak/038_FIELD.MSG#9410D7D9:p1 xls/npc/pack_data.pak/062_T02.MSG#9D96B4A3:p2
+$nn094	$nn	8	8	dialogos	xls/npc/pack_data.pak/037_D18.MSG#56DE20E2:p0 xls/npc/pack_data.pak/037_D18.MSG#56DE20E2:p1 xls/npc/pack_data.pak/037_D18.MSG#56DE20E2:p2
+$nn095	$nn	8	8	dialogos	xls/npc/pack_data.pak/037_D18.MSG#56DE20E2:p0 xls/npc/pack_data.pak/037_D18.MSG#56DE20E2:p1 xls/npc/pack_data.pak/037_D18.MSG#56DE20E2:p3
+$nn124	$nn	8	8	dialogos	xls/npc/pack_data.pak/042_H04.MSG#DDA9C074:p0 xls/npc/pack_data.pak/042_H04.MSG#3A11ED73:p0 xls/npc/pack_data.pak/042_H04.MSG#C3DF352C:p0
+$nu	$nu	8	8	dialogos	xls/npc/pack_data.pak/050_H13.MSG#52E0DA9C:p0 xls/npc/pack_data.pak/050_H13.MSG#7D8FE9A8:p0 xls/npc/pack_data.pak/050_H13.MSG#94EC4C9D:p0
+$nn071	$nn	8	8	dialogos	xls/npc/pack_data.pak/060_T01.MSG#4208CE4D:p2 xls/npc/pack_data.pak/060_T01.MSG#C3210D5F:p1 xls/npc/pack_data.pak/060_T01.MSG#0144F678:p1
+$nw019	$nw	8	8	dialogos	xls/npc/pack_data.pak/072_T09.MSG#7AE3F156:p0 xls/npc/pack_data.pak/072_T09.MSG#E3EAA0EC:p0 xls/npc/pack_data.pak/072_T09.MSG#8BB54383:p0
+%2d	%	7	7	executavel,scripts	sys/arm9.bin#0x0210DE5E sys/arm9.bin#0x0210E18A sys/arm9.bin#0x0210E534
+$BD	$BD	7	7	mensagens_sistema	xls/data/pack_data.pak/001_BTL_MESSAGE.NAM#c491 xls/data/pack_data.pak/001_BTL_MESSAGE.NAM#c506 xls/data/pack_data.pak/001_BTL_MESSAGE.NAM#c530
+$nc010	$nc	7	7	dialogos	xls/npc/pack_data.pak/004_C05.MSG#15DEBF11:p1 xls/npc/pack_data.pak/017_COMMON.MSG#2D09E1FF:p0 xls/npc/pack_data.pak/017_COMMON.MSG#2D09E1FF:p2
+$nc048	$nc	7	7	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#2D09E1FF:p1 xls/npc/pack_data.pak/040_H02.MSG#1B35419E:p0 xls/npc/pack_data.pak/040_H02.MSG#D7A03F5A:p0
+$nc039	$nc	7	7	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#DD71758B:p0 xls/npc/pack_data.pak/017_COMMON.MSG#DD71758B:p1 xls/npc/pack_data.pak/033_D14.MSG#0EEF7A14:p0
+$nc012	$nc	7	7	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#101F2FDE:p1 xls/npc/pack_data.pak/042_H04.MSG#5A458F46:p0 xls/npc/pack_data.pak/064_T03.MSG#BAB2BC49:p1
+$nc026	$nc	7	7	dialogos	xls/npc/pack_data.pak/019_D01.MSG#893F14A2:p1 xls/npc/pack_data.pak/060_T01.MSG#5535C625:p0 xls/npc/pack_data.pak/060_T01.MSG#F26699B0:p0
+$nn28	$nn	7	7	dialogos	xls/npc/pack_data.pak/026_D08.MSG#22E052E5:p0 xls/npc/pack_data.pak/026_D08.MSG#22E052E5:p1 xls/npc/pack_data.pak/026_D08.MSG#E36E8D25:p0
+$nc051	$nc	7	7	dialogos	xls/npc/pack_data.pak/031_D12.MSG#78DD7850:p0 xls/npc/pack_data.pak/055_H19.MSG#C798F489:p0 xls/npc/pack_data.pak/055_H19.MSG#E26E2F78:p0
+$nn081	$nn	7	7	dialogos	xls/npc/pack_data.pak/053_H17.MSG#9E953645:p0 xls/npc/pack_data.pak/053_H17.MSG#D50C10E0:p0 xls/npc/pack_data.pak/053_H17.MSG#079C67FF:p0
+$nn014	$nn	7	7	dialogos	xls/npc/pack_data.pak/062_T02.MSG#B767E69F:p1 xls/npc/pack_data.pak/062_T02.MSG#2903733C:p0 xls/npc/pack_data.pak/062_T02.MSG#5E0443AA:p0
+@x022	@x	6	5	executavel	sys/arm9.bin#0x02102652 sys/arm9.bin#0x02102692 sys/arm9.bin#0x02102712
+%%	%	6	6	texto_simples	Char/pack_data.pak/000_DIRMAKE.BAT#4 Char/pack_data.pak/000_DIRMAKE.BAT#5 Char/pack_data.pak/000_DIRMAKE.BAT#6
+%5.2f	%	6	6	scripts	Script/samples/pack_data.pak/007_MATH.NUT#35 Script/samples/pack_data.pak/007_MATH.NUT#36 Script/samples/pack_data.pak/007_MATH.NUT#37
+$ni094	$ni	6	6	dialogos	xls/npc/pack_data.pak/000_C01.MSG#423DC06C:p3 xls/npc/pack_data.pak/066_T05.MSG#AB19E2B0:p1 xls/npc/pack_data.pak/066_T05.MSG#4517839C:p1
+$nc028	$nc	6	6	dialogos	xls/npc/pack_data.pak/001_C02.MSG#44163848:p2 xls/npc/pack_data.pak/023_D05.MSG#0C14384B:p0 xls/npc/pack_data.pak/023_D05.MSG#9CAB25DA:p0
+$ni048	$ni	6	6	dialogos	xls/npc/pack_data.pak/004_C05.MSG#04981437:p0 xls/npc/pack_data.pak/004_C05.MSG#9AFC8194:p1 xls/npc/pack_data.pak/004_C05.MSG#03F5D02E:p1
+$nn118	$nn	6	6	dialogos	xls/npc/pack_data.pak/022_D04.MSG#55FCC986:p1 xls/npc/pack_data.pak/039_H01.MSG#91B6538C:p2 xls/npc/pack_data.pak/039_H01.MSG#AD2845BF:p0
+$nn128	$nn	6	6	dialogos	xls/npc/pack_data.pak/023_D05.MSG#6DFE6682:p0 xls/npc/pack_data.pak/041_H03.MSG#284DD04D:p0 xls/npc/pack_data.pak/066_T05.MSG#5B7084BF:p1
+$nw007	$nw	6	6	dialogos	xls/npc/pack_data.pak/028_D10.MSG#E509B052:p1 xls/npc/pack_data.pak/065_T04.MSG#E509B052:p1 xls/npc/pack_data.pak/067_T06.MSG#E509B052:p1
+$nc025	$nc	6	6	dialogos	xls/npc/pack_data.pak/031_D12.MSG#E8CF633B:p0 xls/npc/pack_data.pak/055_H19.MSG#8432C28C:p1 xls/npc/pack_data.pak/055_H19.MSG#32A57CF3:p2
+$nn320	$nn	6	6	dialogos	xls/npc/pack_data.pak/031_D12.MSG#FE490AFE:p0 xls/npc/pack_data.pak/055_H19.MSG#32A57CF3:p1 xls/npc/pack_data.pak/055_H19.MSG#58C7CC76:p0
+$nn092	$nn	6	6	dialogos	xls/npc/pack_data.pak/037_D18.MSG#12E445AF:p0 xls/npc/pack_data.pak/039_H01.MSG#456294A7:p0 xls/npc/pack_data.pak/046_H08.MSG#69730770:p0
+$nn069	$nn	6	6	dialogos	xls/npc/pack_data.pak/039_H01.MSG#CC925077:p3 xls/npc/pack_data.pak/060_T01.MSG#243B5455:p0 xls/npc/pack_data.pak/060_T01.MSG#2A20A760:p0
+$ni046	$ni	6	6	dialogos	xls/npc/pack_data.pak/049_H12.MSG#446C1CF5:p1 xls/npc/pack_data.pak/049_H12.MSG#DD654D4F:p0 xls/npc/pack_data.pak/049_H12.MSG#610487DE:p0
+$nn325	$nn	6	6	dialogos	xls/npc/pack_data.pak/055_H19.MSG#E4EDBB8E:p3 xls/npc/pack_data.pak/055_H19.MSG#B262E1BB:p0 xls/npc/pack_data.pak/055_H19.MSG#7DE4EA34:p3
+$ni031	$ni	6	6	dialogos	xls/npc/pack_data.pak/060_T01.MSG#6CE85DE9:p0 xls/npc/pack_data.pak/060_T01.MSG#07111EE7:p0 xls/npc/pack_data.pak/060_T01.MSG#B5351C9E:p0
+$nn072	$nn	6	6	dialogos	xls/npc/pack_data.pak/060_T01.MSG#7B82E2E0:p1 xls/npc/pack_data.pak/060_T01.MSG#B07A583D:p0 xls/npc/pack_data.pak/060_T01.MSG#9F02FC25:p0
+$ne004	$ne	6	5	dialogos	xls/npc/pack_data.pak/060_T01.MSG#1C4E7B05:p0 xls/npc/pack_data.pak/062_T02.MSG#7A8B781C:p0 xls/npc/pack_data.pak/062_T02.MSG#7A8B781C:p4
+$nn020	$nn	6	6	dialogos	xls/npc/pack_data.pak/065_T04.MSG#52EDE78E:p2 xls/npc/pack_data.pak/065_T04.MSG#4D70C49A:p0 xls/npc/pack_data.pak/065_T04.MSG#4D70C49A:p1
+$ni041	$ni	6	6	dialogos	xls/npc/pack_data.pak/067_T06.MSG#FFDF0EEE:p1 xls/npc/pack_data.pak/067_T06.MSG#FFDF0EEE:p3 xls/npc/pack_data.pak/067_T06.MSG#DA388EAF:p1
+%3d	%	5	5	executavel,scripts	sys/arm9.bin#0x0210230C sys/arm9.bin#0x0210FEF0 sys/arm9.bin#0x0210E91C
+@x009	@x	5	2	executavel	sys/arm9.bin#0x0210309C sys/arm9.bin#0x021031A6
+$nn104	$nn	5	5	dialogos	xls/npc/pack_data.pak/003_C04.MSG#3B367749:p0 xls/npc/pack_data.pak/003_C04.MSG#A23F26F3:p0 xls/npc/pack_data.pak/003_C04.MSG#3C5BB350:p0
+$ni036	$ni	5	5	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#C4907E0B:p2 xls/npc/pack_data.pak/017_COMMON.MSG#85F0D41E:p0 xls/npc/pack_data.pak/017_COMMON.MSG#1CF985A4:p0
+$nn305	$nn	5	5	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#01497625:p0 xls/npc/pack_data.pak/060_T01.MSG#7B82E2E0:p0 xls/npc/pack_data.pak/060_T01.MSG#EF6808AA:p0
+$ne012	$ne	5	5	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#337F14A7:p1 xls/npc/pack_data.pak/066_T05.MSG#DCDF5129:p1 xls/npc/pack_data.pak/066_T05.MSG#3B677C2E:p0
+$ni093	$ni	5	5	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#9A1BAC05:p0 xls/npc/pack_data.pak/017_COMMON.MSG#4CF2BA0A:p0 xls/npc/pack_data.pak/017_COMMON.MSG#D5FBEBB0:p0
+$nn318	$nn	5	5	dialogos	xls/npc/pack_data.pak/023_D05.MSG#6BF89A9D:p0 xls/npc/pack_data.pak/023_D05.MSG#6BF89A9D:p1 xls/npc/pack_data.pak/023_D05.MSG#40D5C95E:p0
+$ni013	$ni	5	5	dialogos	xls/npc/pack_data.pak/023_D05.MSG#C0C7A9A5:p2 xls/npc/pack_data.pak/041_H03.MSG#4651D19A:p0 xls/npc/pack_data.pak/041_H03.MSG#60618293:p0
+$nc055	$nc	5	5	dialogos	xls/npc/pack_data.pak/028_D10.MSG#09EFB517:p0 xls/npc/pack_data.pak/028_D10.MSG#79854198:p0 xls/npc/pack_data.pak/028_D10.MSG#CA89A2C6:p0
+$nc050	$nc	5	5	dialogos	xls/npc/pack_data.pak/028_D10.MSG#06D4DE1A:p0 xls/npc/pack_data.pak/028_D10.MSG#11146769:p1 xls/npc/pack_data.pak/028_D10.MSG#661357FF:p0
+$nc33	$nc	5	5	dialogos	xls/npc/pack_data.pak/028_D10.MSG#C2187010:p1 xls/npc/pack_data.pak/065_T04.MSG#ED5B4DA4:p0 xls/npc/pack_data.pak/067_T06.MSG#E106008F:p1
+$nn085	$nn	5	5	dialogos	xls/npc/pack_data.pak/031_D12.MSG#80CDC509:p1 xls/npc/pack_data.pak/031_D12.MSG#87A00110:p2 xls/npc/pack_data.pak/047_H09.MSG#B8DF38C8:p0
+$nn036	$nn	5	5	dialogos	xls/npc/pack_data.pak/039_H01.MSG#14589E56:p0 xls/npc/pack_data.pak/039_H01.MSG#01C043E8:p0 xls/npc/pack_data.pak/039_H01.MSG#98C91252:p0
+$nn078	$nn	5	5	dialogos	xls/npc/pack_data.pak/071_T08.MSG#1C4FD622:p1 xls/npc/pack_data.pak/071_T08.MSG#F241B70E:p1 xls/npc/pack_data.pak/071_T08.MSG#85468798:p1
+$ni044	$ni	5	5	dialogos	xls/npc/pack_data.pak/072_T09.MSG#EC59838E:p0 xls/npc/pack_data.pak/072_T09.MSG#EC59838E:p1 xls/npc/pack_data.pak/072_T09.MSG#A21D4BD0:p0
+$nn033	$nn	5	4	dialogos	xls/npc/pack_data.pak/072_T09.MSG#01BB2CE4:p0 xls/npc/pack_data.pak/072_T09.MSG#76BC1C72:p0 xls/npc/pack_data.pak/072_T09.MSG#2923D800:p0
+@x010	@x	4	2	executavel	sys/arm9.bin#0x021025F6 sys/arm9.bin#0x021031A6
+@x005	@x	4	2	executavel	sys/arm9.bin#0x02102FAA sys/arm9.bin#0x0210309C
+$WO	$WO	4	4	mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c364 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c551 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c705
+$ni52	$ni	4	4	dialogos	xls/npc/pack_data.pak/003_C04.MSG#62E941D8:p0 xls/npc/pack_data.pak/065_T04.MSG#B8E16F42:p1 xls/npc/pack_data.pak/065_T04.MSG#21E83EF8:p0
+$nc027	$nc	4	4	dialogos	xls/npc/pack_data.pak/014_C15.MSG#CD548006:p0 xls/npc/pack_data.pak/020_D02.MSG#823B9CE9:p0 xls/npc/pack_data.pak/064_T03.MSG#2D6065C1:p0
+$nn132	$nn	4	4	dialogos	xls/npc/pack_data.pak/016_C17.MSG#81F988AF:p2 xls/npc/pack_data.pak/016_C17.MSG#3FF32255:p1 xls/npc/pack_data.pak/062_T02.MSG#3F5FACDE:p3
+$nn044	$nn	4	4	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#D1EC0725:p0 xls/npc/pack_data.pak/017_COMMON.MSG#2A1D07BE:p0 xls/npc/pack_data.pak/017_COMMON.MSG#490B17CE:p0
+$nn129	$nn	4	4	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#A830BF81:p2 xls/npc/pack_data.pak/017_COMMON.MSG#0AB9C092:p1 xls/npc/pack_data.pak/017_COMMON.MSG#CA58A917:p2
+$nc045	$nc	4	4	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#337F14A7:p0 xls/npc/pack_data.pak/017_COMMON.MSG#D3AAFDB9:p0 xls/npc/pack_data.pak/066_T05.MSG#864F8366:p0
+$nc014	$nc	4	4	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#4315E028:p0 xls/npc/pack_data.pak/044_H06.MSG#04C1F283:p0 xls/npc/pack_data.pak/053_H17.MSG#F05EA269:p0
+$ni091	$ni	4	4	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#93ADE02E:p0 xls/npc/pack_data.pak/017_COMMON.MSG#0AA4B194:p0 xls/npc/pack_data.pak/017_COMMON.MSG#3BF58A9C:p0
+$ni092	$ni	4	4	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#7DA38102:p0 xls/npc/pack_data.pak/017_COMMON.MSG#ED1C9C93:p0 xls/npc/pack_data.pak/017_COMMON.MSG#A2FCDB26:p0
+$nc013	$nc	4	4	dialogos	xls/npc/pack_data.pak/022_D04.MSG#A4AB0C4E:p1 xls/npc/pack_data.pak/038_FIELD.MSG#9E8B556C:p2 xls/npc/pack_data.pak/053_H17.MSG#1E50C345:p0
+$nw009	$nw	4	4	dialogos	xls/npc/pack_data.pak/026_D08.MSG#636C5316:p0 xls/npc/pack_data.pak/038_FIELD.MSG#D846E9F3:p1 xls/npc/pack_data.pak/067_T06.MSG#1B779BDA:p1
+$nn322	$nn	4	4	dialogos	xls/npc/pack_data.pak/028_D10.MSG#7F0866BE:p0 xls/npc/pack_data.pak/028_D10.MSG#C37CCFBF:p0 xls/npc/pack_data.pak/028_D10.MSG#91060792:p2
+$nc057	$nc	4	4	dialogos	xls/npc/pack_data.pak/036_D17.MSG#BAB78086:p0 xls/npc/pack_data.pak/036_D17.MSG#344C04BE:p0 xls/npc/pack_data.pak/036_D17.MSG#1F20C70F:p0
+$nc29	$nc	4	4	dialogos	xls/npc/pack_data.pak/042_H04.MSG#7AAC835A:p1 xls/npc/pack_data.pak/042_H04.MSG#93CF266F:p0 xls/npc/pack_data.pak/060_T01.MSG#CB62CCFD:p1
+$nn79	$nn	4	4	dialogos	xls/npc/pack_data.pak/042_H04.MSG#93CF266F:p0 xls/npc/pack_data.pak/042_H04.MSG#93CF266F:p2 xls/npc/pack_data.pak/060_T01.MSG#220169C8:p0
+$nn204	$nn	4	4	dialogos	xls/npc/pack_data.pak/062_T02.MSG#C2F8C5A5:p0 xls/npc/pack_data.pak/062_T02.MSG#25A24015:p0 xls/npc/pack_data.pak/062_T02.MSG#1794B7EF:p0
+$nn210	$nn	4	4	dialogos	xls/npc/pack_data.pak/062_T02.MSG#4374C6B9:p0 xls/npc/pack_data.pak/071_T08.MSG#73749098:p0 xls/npc/pack_data.pak/071_T08.MSG#9D7AF1B4:p0
+$nn106	$nn	4	4	dialogos	xls/npc/pack_data.pak/065_T04.MSG#F10E7D2C:p0 xls/npc/pack_data.pak/065_T04.MSG#F663B935:p0 xls/npc/pack_data.pak/065_T04.MSG#779A0F82:p0
+$ni099	$ni	4	4	dialogos	xls/npc/pack_data.pak/067_T06.MSG#5AF2B4B5:p1 xls/npc/pack_data.pak/067_T06.MSG#DAE0D44E:p2 xls/npc/pack_data.pak/068_T06002.MSG#5AF2B4B5:p1
+$nn316	$nn	4	4	dialogos	xls/npc/pack_data.pak/072_T09.MSG#5E54746A:p0 xls/npc/pack_data.pak/072_T09.MSG#5E54746A:p1 xls/npc/pack_data.pak/072_T09.MSG#43B59F75:p1
+$ni83	$ni	4	4	dialogos	xls/npc/pack_data.pak/072_T09.MSG#E709CB57:p3 xls/npc/pack_data.pak/072_T09.MSG#6F1D56F4:p0 xls/npc/pack_data.pak/072_T09.MSG#BEEDA823:p0
+$nn324	$nn	3	3	dialogos	xls/npc/pack_data.pak/002_C03.MSG#8B5D6F17:p5 xls/npc/pack_data.pak/002_C03.MSG#29A7EC87:p0 xls/npc/pack_data.pak/002_C03.MSG#8C30AB0E:p0
+$nn133	$nn	3	3	dialogos	xls/npc/pack_data.pak/004_C05.MSG#CFAEFADE:p0 xls/npc/pack_data.pak/004_C05.MSG#2F7B13C0:p3 xls/npc/pack_data.pak/004_C05.MSG#6491C9E6:p0
+$nc052	$nc	3	3	dialogos	xls/npc/pack_data.pak/011_C12.MSG#154DA77C:p1 xls/npc/pack_data.pak/011_C12.MSG#0C56963D:p3 xls/npc/pack_data.pak/046_H08.MSG#A8A03E22:p3
+$nc029	$nc	3	3	dialogos	xls/npc/pack_data.pak/014_C15.MSG#B3E5FCBB:p1 xls/npc/pack_data.pak/060_T01.MSG#D0370E1F:p0 xls/npc/pack_data.pak/064_T03.MSG#4CFAFE56:p2
+$nn212	$nn	3	3	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#1534D85F:p0 xls/npc/pack_data.pak/026_D08.MSG#1534D85F:p0 xls/npc/pack_data.pak/072_T09.MSG#105733B0:p1
+$ni073	$ni	3	3	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#DE5AE9AF:p3 xls/npc/pack_data.pak/017_COMMON.MSG#DE5AE9AF:p4 xls/npc/pack_data.pak/033_D14.MSG#B65AED5E:p2
+$ni074	$ni	3	3	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#0DA54196:p0 xls/npc/pack_data.pak/017_COMMON.MSG#0DA54196:p2 xls/npc/pack_data.pak/017_COMMON.MSG#0DA54196:p3
+$ni075	$ni	3	3	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#7AA27100:p0 xls/npc/pack_data.pak/017_COMMON.MSG#7AA27100:p2 xls/npc/pack_data.pak/017_COMMON.MSG#7AA27100:p3
+$_6	$_	3	3	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#067F7BA5:p0 xls/npc/pack_data.pak/017_COMMON.MSG#91FA8878:p0 xls/npc/pack_data.pak/050_H13.MSG#9A64738F:p0
+$nn130	$nn	3	3	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#7AD3341D:p0 xls/npc/pack_data.pak/017_COMMON.MSG#7DBEF004:p1 xls/npc/pack_data.pak/017_COMMON.MSG#2A1D07BE:p0
+$nn131	$nn	3	3	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#EDECEA6A:p0 xls/npc/pack_data.pak/017_COMMON.MSG#288A8949:p1 xls/npc/pack_data.pak/017_COMMON.MSG#5F8DB9DF:p1
+$nn084	$nn	3	3	dialogos	xls/npc/pack_data.pak/023_D05.MSG#C58BBC33:p1 xls/npc/pack_data.pak/023_D05.MSG#41BEF158:p0 xls/npc/pack_data.pak/023_D05.MSG#6A93A29B:p0
+$nn30	$nn	3	3	dialogos	xls/npc/pack_data.pak/026_D08.MSG#F561031A:p0 xls/npc/pack_data.pak/026_D08.MSG#3E3DD0BF:p0 xls/npc/pack_data.pak/026_D08.MSG#0437B1CF:p0
+$nc035	$nc	3	3	dialogos	xls/npc/pack_data.pak/028_D10.MSG#68CCFF30:p0 xls/npc/pack_data.pak/067_T06.MSG#816CF093:p3 xls/npc/pack_data.pak/068_T06002.MSG#816CF093:p3
+$nn114	$nn	3	3	dialogos	xls/npc/pack_data.pak/028_D10.MSG#B72A8481:p0 xls/npc/pack_data.pak/028_D10.MSG#B72A8481:p1 xls/npc/pack_data.pak/028_D10.MSG#FF6DDBEA:p0
+$nn115	$nn	3	3	dialogos	xls/npc/pack_data.pak/028_D10.MSG#537B9E34:p1 xls/npc/pack_data.pak/028_D10.MSG#4B53E4BE:p0 xls/npc/pack_data.pak/028_D10.MSG#46310582:p0
+$np1	$np	3	3	dialogos	xls/npc/pack_data.pak/035_D16.MSG#67F0CB0A:p0 xls/npc/pack_data.pak/035_D16.MSG#AC14EE60:p0 xls/npc/pack_data.pak/038_FIELD.MSG#EBB1CADF:p0
+$np2	$np	3	3	dialogos	xls/npc/pack_data.pak/035_D16.MSG#10F7FB9C:p0 xls/npc/pack_data.pak/035_D16.MSG#9174C7D0:p0 xls/npc/pack_data.pak/038_FIELD.MSG#9CB6FA49:p0
+$np3	$np	3	3	dialogos	xls/npc/pack_data.pak/035_D16.MSG#8E936E3F:p0 xls/npc/pack_data.pak/035_D16.MSG#23541BC0:p0 xls/npc/pack_data.pak/038_FIELD.MSG#02D26FEA:p0
+$nc044	$nc	3	3	dialogos	xls/npc/pack_data.pak/040_H02.MSG#EF4F65FB:p0 xls/npc/pack_data.pak/040_H02.MSG#94C25F12:p1 xls/npc/pack_data.pak/040_H02.MSG#DF5B79B7:p0
+$ni11	$ni	3	3	dialogos	xls/npc/pack_data.pak/044_H06.MSG#ED2EE652:p0 xls/npc/pack_data.pak/044_H06.MSG#2D79A24A:p0 xls/npc/pack_data.pak/044_H06.MSG#C377C366:p1
+$nn080	$nn	3	2	dialogos	xls/npc/pack_data.pak/053_H17.MSG#FBB073B0:p0 xls/npc/pack_data.pak/053_H17.MSG#48CCD558:p0
+$ne06	$ne	3	3	dialogos	xls/npc/pack_data.pak/055_H19.MSG#87ECBA93:p0 xls/npc/pack_data.pak/055_H19.MSG#87ECBA93:p2 xls/npc/pack_data.pak/055_H19.MSG#ABAC2D49:p0
+$nn097	$nn	3	3	dialogos	xls/npc/pack_data.pak/060_T01.MSG#99ADABB8:p0 xls/npc/pack_data.pak/060_T01.MSG#4C5018BE:p0 xls/npc/pack_data.pak/060_T01.MSG#C42EC64C:p0
+$ni035	$ni	3	3	dialogos	xls/npc/pack_data.pak/062_T02.MSG#299F002B:p1 xls/npc/pack_data.pak/062_T02.MSG#299F002B:p3 xls/npc/pack_data.pak/062_T02.MSG#F6780E8A:p0
+$ni057	$ni	3	3	dialogos	xls/npc/pack_data.pak/065_T04.MSG#F24844C3:p0 xls/npc/pack_data.pak/065_T04.MSG#D9651700:p0 xls/npc/pack_data.pak/065_T04.MSG#A7D46BBD:p2
+$ni056	$ni	3	3	dialogos	xls/npc/pack_data.pak/065_T04.MSG#F24844C3:p0 xls/npc/pack_data.pak/065_T04.MSG#D9651700:p0 xls/npc/pack_data.pak/065_T04.MSG#C713E258:p1
+$nw015	$nw	3	3	dialogos	xls/npc/pack_data.pak/066_T05.MSG#B0BDBA92:p1 xls/npc/pack_data.pak/067_T06.MSG#EB0E70F4:p4 xls/npc/pack_data.pak/068_T06002.MSG#EB0E70F4:p4
+$ni009	$ni	3	3	dialogos	xls/npc/pack_data.pak/066_T05.MSG#9BB1FB5D:p0 xls/npc/pack_data.pak/067_T06.MSG#66B69E8E:p1 xls/npc/pack_data.pak/068_T06002.MSG#66B69E8E:p1
+$ni026	$ni	3	3	dialogos	xls/npc/pack_data.pak/066_T05.MSG#E50087E0:p1 xls/npc/pack_data.pak/067_T06.MSG#ED318A27:p0 xls/npc/pack_data.pak/068_T06002.MSG#ED318A27:p0
+$nn209	$nn	3	3	dialogos	xls/npc/pack_data.pak/067_T06.MSG#A7406096:p1 xls/npc/pack_data.pak/068_T06002.MSG#A7406096:p1 xls/npc/pack_data.pak/072_T09.MSG#086AF66C:p0
+$ni043	$ni	3	3	dialogos	xls/npc/pack_data.pak/067_T06.MSG#C3F1CCC4:p0 xls/npc/pack_data.pak/068_T06002.MSG#C3F1CCC4:p0 xls/npc/pack_data.pak/071_T08.MSG#0E6E9AF2:p0
+$ni051	$ni	3	3	dialogos	xls/npc/pack_data.pak/071_T08.MSG#39EA9188:p0 xls/npc/pack_data.pak/071_T08.MSG#20F1A0C9:p1 xls/npc/pack_data.pak/071_T08.MSG#57F6905F:p0
+@y007	@y	2	2	executavel	sys/arm9.bin#0x021027F0 sys/arm9.bin#0x02102FAA
+@x002	@x	2	1	executavel	sys/arm9.bin#0x0210309C
+@x011	@x	2	1	executavel	sys/arm9.bin#0x0210309C
+@x023	@x	2	1	executavel	sys/arm9.bin#0x021031A6
+%15s	%	2	2	scripts	Script/samples/pack_data.pak/002_DOUKAKU253.NUT#15 Script/samples/pack_data.pak/002_DOUKAKU253.NUT#19
+%f	%f	2	2	scripts	Script/samples/pack_data.pak/008_STRING.NUT#3 Script/samples/pack_data.pak/008_STRING.NUT#4
+$ne014	$ne	2	2	dialogos	xls/npc/pack_data.pak/012_C13.MSG#DCA8D5D3:p0 xls/npc/pack_data.pak/017_COMMON.MSG#A068B2FB:p1
+$ni076	$ni	2	2	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#86FACA82:p0 xls/npc/pack_data.pak/072_T09.MSG#07D0088A:p0
+$ni058	$ni	2	2	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#C37EA28B:p1 xls/npc/pack_data.pak/065_T04.MSG#DE08D319:p0
+$ni078	$ni	2	2	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#6E353CBD:p0 xls/npc/pack_data.pak/017_COMMON.MSG#00293D6A:p0
+$nm	$nm	2	2	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#5BF58414:p0 xls/npc/pack_data.pak/047_H09.MSG#7A0655A6:p0
+$ni08	$ni	2	2	dialogos	xls/npc/pack_data.pak/026_D08.MSG#0F68A7BB:p0 xls/npc/pack_data.pak/026_D08.MSG#9DE986AA:p0
+$nw010	$nw	2	2	dialogos	xls/npc/pack_data.pak/026_D08.MSG#2B491990:p2 xls/npc/pack_data.pak/065_T04.MSG#757AC4AA:p0
+$ni84	$ni	2	2	dialogos	xls/npc/pack_data.pak/026_D08.MSG#43F78FC5:p0 xls/npc/pack_data.pak/026_D08.MSG#2DEB8E12:p0
+$nn096	$nn	2	2	dialogos	xls/npc/pack_data.pak/028_D10.MSG#09763A77:p1 xls/npc/pack_data.pak/028_D10.MSG#3C5E606F:p0
+$ni81	$ni	2	2	dialogos	xls/npc/pack_data.pak/028_D10.MSG#0C139FD5:p0 xls/npc/pack_data.pak/028_D10.MSG#7B14AF43:p1
+$nn321	$nn	2	2	dialogos	xls/npc/pack_data.pak/031_D12.MSG#FE490AFE:p0 xls/npc/pack_data.pak/031_D12.MSG#172AAFCB:p0
+$ni064	$ni	2	2	dialogos	xls/npc/pack_data.pak/033_D14.MSG#C6D6A55D:p5 xls/npc/pack_data.pak/033_D14.MSG#C15DDDC8:p0
+$ni065	$ni	2	2	dialogos	xls/npc/pack_data.pak/033_D14.MSG#5AF572E4:p0 xls/npc/pack_data.pak/033_D14.MSG#CA4A6F75:p1
+$ni059	$ni	2	2	dialogos	xls/npc/pack_data.pak/042_H04.MSG#2DD15400:p1 xls/npc/pack_data.pak/042_H04.MSG#71FB3755:p0
+$nn39	$nn	2	2	dialogos	xls/npc/pack_data.pak/042_H04.MSG#93CF266F:p1 xls/npc/pack_data.pak/060_T01.MSG#220169C8:p1
+$ni03	$ni	2	2	dialogos	xls/npc/pack_data.pak/044_H06.MSG#5778C986:p0 xls/npc/pack_data.pak/044_H06.MSG#CE71983C:p0
+$ni04	$ni	2	2	dialogos	xls/npc/pack_data.pak/044_H06.MSG#CE71983C:p1 xls/npc/pack_data.pak/044_H06.MSG#CE71983C:p3
+$ni042	$ni	2	2	dialogos	xls/npc/pack_data.pak/046_H08.MSG#838D6DE1:p0 xls/npc/pack_data.pak/050_H13.MSG#CAB0070F:p0
+$nn48	$nn	2	2	dialogos	xls/npc/pack_data.pak/046_H08.MSG#D7B0F7EF:p0 xls/npc/pack_data.pak/046_H08.MSG#D7B0F7EF:p1
+$nn46	$nn	2	2	dialogos	xls/npc/pack_data.pak/046_H08.MSG#D7B0F7EF:p2 xls/npc/pack_data.pak/046_H08.MSG#D7B0F7EF:p3
+$nn85	$nn	2	2	dialogos	xls/npc/pack_data.pak/046_H08.MSG#4EB9A655:p3 xls/npc/pack_data.pak/046_H08.MSG#4EB9A655:p4
+$ni071	$ni	2	2	dialogos	xls/npc/pack_data.pak/058_H22.MSG#1CF8CE61:p1 xls/npc/pack_data.pak/058_H22.MSG#1CF8CE61:p2
+$nn202	$nn	2	2	dialogos	xls/npc/pack_data.pak/060_T01.MSG#7AA56881:p0 xls/npc/pack_data.pak/065_T04.MSG#DE08D319:p1
+$nn304	$nn	2	2	dialogos	xls/npc/pack_data.pak/060_T01.MSG#E3AC393B:p0 xls/npc/pack_data.pak/060_T01.MSG#94AB09AD:p0
+$nn71	$nn	2	2	dialogos	xls/npc/pack_data.pak/060_T01.MSG#9699888F:p0 xls/npc/pack_data.pak/060_T01.MSG#EF6A547F:p0
+@w120	@w	2	2	dialogos	xls/npc/pack_data.pak/060_T01.MSG#0B2C7351:p0 xls/npc/pack_data.pak/060_T01.MSG#DCC3F05F:p0
+$nw002	$nw	2	2	dialogos	xls/npc/pack_data.pak/062_T02.MSG#71446897:p0 xls/npc/pack_data.pak/065_T04.MSG#A7994F36:p0
+$nn015	$nn	2	2	dialogos	xls/npc/pack_data.pak/062_T02.MSG#5A42DEAB:p0 xls/npc/pack_data.pak/062_T02.MSG#C4264B08:p0
+$ni53	$ni	2	2	dialogos	xls/npc/pack_data.pak/065_T04.MSG#56EF0E6E:p4 xls/npc/pack_data.pak/065_T04.MSG#56EF0E6E:p5
+$nc030	$nc	2	2	dialogos	xls/npc/pack_data.pak/066_T05.MSG#C279D505:p1 xls/npc/pack_data.pak/066_T05.MSG#9E53B650:p0
+$ni089	$ni	2	2	dialogos	xls/npc/pack_data.pak/066_T05.MSG#6946E63D:p0 xls/npc/pack_data.pak/066_T05.MSG#F9F9FBAC:p0
+$nw008	$nw	2	2	dialogos	xls/npc/pack_data.pak/067_T06.MSG#1B779BDA:p2 xls/npc/pack_data.pak/068_T06002.MSG#1B779BDA:p2
+$nw014	$nw	2	2	dialogos	xls/npc/pack_data.pak/067_T06.MSG#1B779BDA:p3 xls/npc/pack_data.pak/068_T06002.MSG#1B779BDA:p3
+$nc060	$nc	2	2	dialogos	xls/npc/pack_data.pak/067_T06.MSG#92F7F459:p0 xls/npc/pack_data.pak/068_T06002.MSG#92F7F459:p0
+$nc020	$nc	2	2	dialogos	xls/npc/pack_data.pak/067_T06.MSG#B4FCD599:p0 xls/npc/pack_data.pak/068_T06002.MSG#B4FCD599:p0
+@y005	@y	1	1	executavel	sys/arm9.bin#0x021026D2
+@y006	@y	1	1	executavel	sys/arm9.bin#0x0210279A
+@y008	@y	1	1	executavel	sys/arm9.bin#0x02102A58
+@x013	@x	1	1	executavel	sys/arm9.bin#0x021031A6
+@x004	@x	1	1	executavel	sys/arm9.bin#0x021031A6
+@x001	@x	1	1	executavel	sys/arm9.bin#0x021031A6
+%02x	%	1	1	scripts	Script/samples/pack_data.pak/000_BLOB.NUT#165
+%-30s	%	1	1	scripts	Script/samples/pack_data.pak/001_COUNT_CLASS_METHOD.NUT#78
+%-10s	%	1	1	scripts	Script/samples/pack_data.pak/003_DOUKAKU270.NUT#15
+%.3f	%	1	1	scripts	Script/samples/pack_data.pak/004_DOUKAKU271.NUT#32
+$WSA1(	$WSA	1	1	mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c2022
+$WSA(	$WSA	1	1	mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c2074
+$ni61	$ni	1	1	dialogos	xls/npc/pack_data.pak/003_C04.MSG#8CE720F4:p0
+$ni38	$ni	1	1	dialogos	xls/npc/pack_data.pak/003_C04.MSG#15EE714E:p0
+$ni62	$ni	1	1	dialogos	xls/npc/pack_data.pak/003_C04.MSG#FC8DD47B:p0
+$ni63	$ni	1	1	dialogos	xls/npc/pack_data.pak/003_C04.MSG#8B8AE4ED:p0
+$ni061	$ni	1	1	dialogos	xls/npc/pack_data.pak/003_C04.MSG#4F553A3F:p0
+$ni052	$ni	1	1	dialogos	xls/npc/pack_data.pak/003_C04.MSG#A15B5B13:p0
+$ni062	$ni	1	1	dialogos	xls/npc/pack_data.pak/003_C04.MSG#3F3FCEB0:p0
+$ni063	$ni	1	1	dialogos	xls/npc/pack_data.pak/003_C04.MSG#4838FE26:p0
+$nn134	$nn	1	1	dialogos	xls/npc/pack_data.pak/004_C05.MSG#CFAEFADE:p0
+$ne005	$ne	1	1	dialogos	xls/npc/pack_data.pak/006_C07.MSG#7CFF8120:p0
+$nn93	$nn	1	1	dialogos	xls/npc/pack_data.pak/013_C14.MSG#96BEC2F0:p0
+$ni072	$ni	1	1	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#D5C75C3D:p1
+$ni077	$ni	1	1	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#86FACA82:p0
+$nc023	$nc	1	1	dialogos	xls/npc/pack_data.pak/020_D02.MSG#E348CE1C:p0
+$ni57	$ni	1	1	dialogos	xls/npc/pack_data.pak/020_D02.MSG#695BBEAF:p0
+$ni96	$ni	1	1	dialogos	xls/npc/pack_data.pak/020_D02.MSG#695BBEAF:p0
+$nc3	$nc	1	1	dialogos	xls/npc/pack_data.pak/020_D02.MSG#1E5C8E39:p2
+$ni049	$ni	1	1	dialogos	xls/npc/pack_data.pak/022_D04.MSG#DB74640E:p3
+$ni090	$ni	1	1	dialogos	xls/npc/pack_data.pak/023_D05.MSG#30DAFD24:p3
+$ni07	$ni	1	1	dialogos	xls/npc/pack_data.pak/026_D08.MSG#031A384E:p1
+$nc056	$nc	1	1	dialogos	xls/npc/pack_data.pak/028_D10.MSG#B72A8481:p0
+$ni050	$ni	1	1	dialogos	xls/npc/pack_data.pak/028_D10.MSG#DBB974DE:p2
+$ni079	$ni	1	1	dialogos	xls/npc/pack_data.pak/033_D14.MSG#C208F5C8:p5
+$nw027	$nw	1	1	dialogos	xls/npc/pack_data.pak/033_D14.MSG#327C3F78:p0
+$ni066	$ni	1	1	dialogos	xls/npc/pack_data.pak/033_D14.MSG#D3515E34:p0
+$ni82	$ni	1	1	dialogos	xls/npc/pack_data.pak/042_H04.MSG#44A091CE:p0
+$ni95	$ni	1	1	dialogos	xls/npc/pack_data.pak/042_H04.MSG#06FC07C3:p0
+$nc046	$nc	1	1	dialogos	xls/npc/pack_data.pak/043_H05.MSG#EE5B4727:p0
+$ni067	$ni	1	1	dialogos	xls/npc/pack_data.pak/045_H07.MSG#A0B0D833:p2
+$nn40	$nn	1	1	dialogos	xls/npc/pack_data.pak/046_H08.MSG#D7B0F7EF:p1
+$ni068	$ni	1	1	dialogos	xls/npc/pack_data.pak/048_H11.MSG#709B5769:p1
+$ni069	$ni	1	1	dialogos	xls/npc/pack_data.pak/049_H12.MSG#5F10CFE7:p0
+$ni27	$ni	1	1	dialogos	xls/npc/pack_data.pak/050_H13.MSG#0259C178:p1
+$ni80	$ni	1	1	dialogos	xls/npc/pack_data.pak/055_H19.MSG#58223EFA:p1
+$nn303	$nn	1	1	dialogos	xls/npc/pack_data.pak/060_T01.MSG#E3AC393B:p0
+$nn307	$nn	1	1	dialogos	xls/npc/pack_data.pak/060_T01.MSG#94AB09AD:p0
+$ni039	$ni	1	1	dialogos	xls/npc/pack_data.pak/060_T01.MSG#94AB09AD:p1
+$ni030	$ni	1	1	dialogos	xls/npc/pack_data.pak/060_T01.MSG#94AB09AD:p2
+$nn101	$nn	1	1	dialogos	xls/npc/pack_data.pak/060_T01.MSG#3C3AEC31:p0
+$nn102	$nn	1	1	dialogos	xls/npc/pack_data.pak/060_T01.MSG#A25E7992:p0
+$nn103	$nn	1	1	dialogos	xls/npc/pack_data.pak/060_T01.MSG#D5594904:p0
+$nn07	$nn	1	1	dialogos	xls/npc/pack_data.pak/060_T01.MSG#9699888F:p0
+$ni098	$ni	1	1	dialogos	xls/npc/pack_data.pak/060_T01.MSG#05E4541D:p0
+$nc049	$nc	1	1	dialogos	xls/npc/pack_data.pak/062_T02.MSG#C7183BF0:p2
+$ni037	$ni	1	1	dialogos	xls/npc/pack_data.pak/062_T02.MSG#E2973A7C:p1
+$ni027	$ni	1	1	dialogos	xls/npc/pack_data.pak/062_T02.MSG#7C0F7405:p0
+$nn77	$nn	1	1	dialogos	xls/npc/pack_data.pak/065_T04.MSG#CA744514:p1
+$ni055	$ni	1	1	dialogos	xls/npc/pack_data.pak/065_T04.MSG#8852749F:p0
+$ni040	$ni	1	1	dialogos	xls/npc/pack_data.pak/066_T05.MSG#8F314F87:p2
+$nn121	$nn	1	1	dialogos	xls/npc/pack_data.pak/066_T05.MSG#7A20E82C:p0
+$ni085	$ni	1	1	dialogos	xls/npc/pack_data.pak/066_T05.MSG#3D598A4F:p0
+$ni086	$ni	1	1	dialogos	xls/npc/pack_data.pak/066_T05.MSG#A33D1FEC:p0
+$ni087	$ni	1	1	dialogos	xls/npc/pack_data.pak/066_T05.MSG#D43A2F7A:p0
+$ni088	$ni	1	1	dialogos	xls/npc/pack_data.pak/066_T05.MSG#4D337EC0:p0
+$nc007	$nc	1	1	dialogos	xls/npc/pack_data.pak/071_T08.MSG#68EF7F1D:p0
+$ni003	$ni	1	1	dialogos	xls/npc/pack_data.pak/071_T08.MSG#C8BE1271:p0
+$nn313	$nn	1	1	dialogos	xls/npc/pack_data.pak/072_T09.MSG#E438BC16:p0
+$ni045	$ni	1	1	dialogos	xls/npc/pack_data.pak/072_T09.MSG#416A5698:p1
+$nw19	$nw	1	1	dialogos	xls/npc/pack_data.pak/072_T09.MSG#43B59F75:p1

@@ -1,0 +1,591 @@
+code	status	uses_in_texts	file	key	table	buffer_characters
+$nn0	text	87	rom/sys/arm9.bin	0x02103446	rom/sys/arm9.bin@0x104DBC	
+$nn1	text	206	rom/sys/arm9.bin	0x02103A98	rom/sys/arm9.bin@0x104DC0	
+$nn2	text	24	rom/sys/arm9.bin	0x02103600	rom/sys/arm9.bin@0x104DC4	
+$nn3	text	63	rom/sys/arm9.bin	0x02103AA4	rom/sys/arm9.bin@0x104DC8	
+$nn4	text	32	rom/sys/arm9.bin	0x021034BC	rom/sys/arm9.bin@0x104DCC	
+$nn5	text	69	rom/sys/arm9.bin	0x021037E0	rom/sys/arm9.bin@0x104DD0	
+$nn6	text	159	rom/sys/arm9.bin	0x021037EA	rom/sys/arm9.bin@0x104DD4	
+$nn7	text	112	rom/sys/arm9.bin	0x02103ABC	rom/sys/arm9.bin@0x104DD8	
+$nn8	text	595	rom/sys/arm9.bin	0x0210356C	rom/sys/arm9.bin@0x104DDC	
+$nn9	text	46	rom/sys/arm9.bin	0x0210355C	rom/sys/arm9.bin@0x104DE0	
+$nn10	text	123	rom/sys/arm9.bin	0x02103504	rom/sys/arm9.bin@0x104DE4	
+$nn11	text	17	rom/sys/arm9.bin	0x02103772	rom/sys/arm9.bin@0x104DE8	
+$nn12	text	20	rom/sys/arm9.bin	0x02103790	rom/sys/arm9.bin@0x104DEC	
+$nn13	text	30	rom/sys/arm9.bin	0x021037A4	rom/sys/arm9.bin@0x104DF0	
+$nn14	text	7	rom/sys/arm9.bin	0x0210354C	rom/sys/arm9.bin@0x104DF4	
+$nn15	text	2	rom/sys/arm9.bin	0x021037AE	rom/sys/arm9.bin@0x104DF8	
+$nn16	text	289	rom/sys/arm9.bin	0x02103584	rom/sys/arm9.bin@0x104DFC	
+$nn17	text	17	rom/sys/arm9.bin	0x021037B8	rom/sys/arm9.bin@0x104E00	
+$nn18	text	53	rom/sys/arm9.bin	0x02103AE0	rom/sys/arm9.bin@0x104E04	
+$nn19	text	16	rom/sys/arm9.bin	0x021037C2	rom/sys/arm9.bin@0x104E08	
+$nn20	text	6	rom/sys/arm9.bin	0x02103F3C	rom/sys/arm9.bin@0x104E0C	
+$nn21	text	37	rom/sys/arm9.bin	0x02103554	rom/sys/arm9.bin@0x104E10	
+$nn22	text	48	rom/sys/arm9.bin	0x021037CC	rom/sys/arm9.bin@0x104E14	
+$nn23	text	34	rom/sys/arm9.bin	0x021033F4	rom/sys/arm9.bin@0x104E18	
+$nn24	text	133	rom/sys/arm9.bin	0x021036E6	rom/sys/arm9.bin@0x104E1C	
+$nn25	text	66	rom/sys/arm9.bin	0x021036D2	rom/sys/arm9.bin@0x104E20	
+$nn26	text	24	rom/sys/arm9.bin	0x0210347C	rom/sys/arm9.bin@0x104E24	
+$nn27	text	145	rom/sys/arm9.bin	0x021035AC	rom/sys/arm9.bin@0x104E28	
+$nn28	text	78	rom/sys/arm9.bin	0x02103B10	rom/sys/arm9.bin@0x104E2C	
+$nn29	text	155	rom/sys/arm9.bin	0x021034EC	rom/sys/arm9.bin@0x104E30	
+$nn30	text	66	rom/sys/arm9.bin	0x02103452	rom/sys/arm9.bin@0x104E34	
+$nn31	text	41	rom/sys/arm9.bin	0x02103812	rom/sys/arm9.bin@0x104E38	
+$nn32	text	19	rom/sys/arm9.bin	0x021037F4	rom/sys/arm9.bin@0x104E3C	
+$nn33	text	5	rom/sys/arm9.bin	0x02103B34	rom/sys/arm9.bin@0x104E40	
+$nn34	text	193	rom/sys/arm9.bin	0x021035B4	rom/sys/arm9.bin@0x104E44	
+$nn35	text	40	rom/sys/arm9.bin	0x021035BC	rom/sys/arm9.bin@0x104E48	
+$nn36	text	5	rom/sys/arm9.bin	0x02103808	rom/sys/arm9.bin@0x104E4C	
+$nn37	text	14	rom/sys/arm9.bin	0x02103B40	rom/sys/arm9.bin@0x104E50	
+$nn38	text	47	rom/sys/arm9.bin	0x0210361E	rom/sys/arm9.bin@0x104E54	
+$nn39	text	99	rom/sys/arm9.bin	0x02103B4C	rom/sys/arm9.bin@0x104E58	
+$nn40	text	58	rom/sys/arm9.bin	0x021042B4	rom/sys/arm9.bin@0x104E5C	
+$nn41	text	14	rom/sys/arm9.bin	0x0210348C	rom/sys/arm9.bin@0x104E60	
+$nn42	text	346	rom/sys/arm9.bin	0x02103B58	rom/sys/arm9.bin@0x104E64	
+$nn43	text	0	rom/sys/arm9.bin	0x021035CC	rom/sys/arm9.bin@0x104E68	
+$nn44	text	4	rom/sys/arm9.bin	0x021042C6	rom/sys/arm9.bin@0x104E6C	
+$nn45	text	15	rom/sys/arm9.bin	0x02103D80	rom/sys/arm9.bin@0x104E70	
+$nn46	text	21	rom/sys/arm9.bin	0x021037FE	rom/sys/arm9.bin@0x104E74	
+$nn47	text	64	rom/sys/arm9.bin	0x02103826	rom/sys/arm9.bin@0x104E78	
+$nn48	text	63	rom/sys/arm9.bin	0x02103458	rom/sys/arm9.bin@0x104E7C	
+$nn49	text	233	rom/sys/arm9.bin	0x021035A4	rom/sys/arm9.bin@0x104E80	
+$nn50	text	0	rom/sys/arm9.bin	0x02103B70	rom/sys/arm9.bin@0x104E84	
+$nn51	text	28	rom/sys/arm9.bin	0x02103B7C	rom/sys/arm9.bin@0x104E88	
+$nn52	text	191	rom/sys/arm9.bin	0x02103470	rom/sys/arm9.bin@0x104E8C	
+$nn53	text	9	rom/sys/arm9.bin	0x02103B88	rom/sys/arm9.bin@0x104E90	
+$nn54	text	22	rom/sys/arm9.bin	0x02103786	rom/sys/arm9.bin@0x104E94	
+$nn55	text	26	rom/sys/arm9.bin	0x02103864	rom/sys/arm9.bin@0x104E98	
+$nn56	text	36	rom/sys/arm9.bin	0x02103574	rom/sys/arm9.bin@0x104E9C	
+$nn57	text	0	rom/sys/arm9.bin	0x02103AD4	rom/sys/arm9.bin@0x104EA0	
+$nn58	text	11	rom/sys/arm9.bin	0x02103B4C	rom/sys/arm9.bin@0x104EA4	
+$nn59	text	27	rom/sys/arm9.bin	0x02103870	rom/sys/arm9.bin@0x104EA8	
+$nn60	text	52	rom/sys/arm9.bin	0x0210387C	rom/sys/arm9.bin@0x104EAC	
+$nn61	text	14	rom/sys/arm9.bin	0x02103888	rom/sys/arm9.bin@0x104EB0	
+$nn62	text	8	rom/sys/arm9.bin	0x021038A0	rom/sys/arm9.bin@0x104EB4	
+$nn63	text	19	rom/sys/arm9.bin	0x021035F6	rom/sys/arm9.bin@0x104EB8	
+$nn64	text	130	rom/sys/arm9.bin	0x0210377C	rom/sys/arm9.bin@0x104EBC	
+$nn65	text	72	rom/sys/arm9.bin	0x021038AC	rom/sys/arm9.bin@0x104EC0	
+$nn66	text	10	rom/sys/arm9.bin	0x02103BB2	rom/sys/arm9.bin@0x104EC4	
+$nn67	text	11	rom/sys/arm9.bin	0x0210360A	rom/sys/arm9.bin@0x104EC8	
+$nn68	text	14	rom/sys/arm9.bin	0x0210374A	rom/sys/arm9.bin@0x104ECC	
+$nn69	text	6	rom/sys/arm9.bin	0x0210351C	rom/sys/arm9.bin@0x104ED0	
+$nn70	text	0	rom/sys/arm9.bin	0x02103718	rom/sys/arm9.bin@0x104ED4	
+$nn71	text	10	rom/sys/arm9.bin	0x02103A50	rom/sys/arm9.bin@0x104ED8	
+$nn72	text	6	rom/sys/arm9.bin	0x0210368C	rom/sys/arm9.bin@0x104EDC	
+$nn73	text	19	rom/sys/arm9.bin	0x02103736	rom/sys/arm9.bin@0x104EE0	
+$nn74	text	44	rom/sys/arm9.bin	0x02103722	rom/sys/arm9.bin@0x104EE4	
+$nn75	text	26	rom/sys/arm9.bin	0x0210365A	rom/sys/arm9.bin@0x104EE8	
+$nn76	text	0	rom/sys/arm9.bin	0x02103696	rom/sys/arm9.bin@0x104EEC	
+$nn77	text	32	rom/sys/arm9.bin	0x02103678	rom/sys/arm9.bin@0x104EF0	
+$nn78	text	5	rom/sys/arm9.bin	0x021034FC	rom/sys/arm9.bin@0x104EF4	
+$nn79	text	95	rom/sys/arm9.bin	0x021038D0	rom/sys/arm9.bin@0x104EF8	
+$nn80	text	3	rom/sys/arm9.bin	0x02103514	rom/sys/arm9.bin@0x104EFC	
+$nn81	text	7	rom/sys/arm9.bin	0x0210350C	rom/sys/arm9.bin@0x104F00	
+$nn82	text	51	rom/sys/arm9.bin	0x02103632	rom/sys/arm9.bin@0x104F04	
+$nn83	text	68	rom/sys/arm9.bin	0x0210352C	rom/sys/arm9.bin@0x104F08	
+$nn84	text	3	rom/sys/arm9.bin	0x021036A0	rom/sys/arm9.bin@0x104F0C	
+$nn85	text	7	rom/sys/arm9.bin	0x021038DC	rom/sys/arm9.bin@0x104F10	
+$nn86	text	93	rom/sys/arm9.bin	0x021036DC	rom/sys/arm9.bin@0x104F14	
+$nn87	text	72	rom/sys/arm9.bin	0x02103534	rom/sys/arm9.bin@0x104F18	
+$nn88	text	232	rom/sys/arm9.bin	0x021038E8	rom/sys/arm9.bin@0x104F1C	
+$nn89	text	54	rom/sys/arm9.bin	0x021034CC	rom/sys/arm9.bin@0x104F20	
+$nn90	text	18	rom/sys/arm9.bin	0x0210381C	rom/sys/arm9.bin@0x104F24	
+$nn91	text	37	rom/sys/arm9.bin	0x021038F4	rom/sys/arm9.bin@0x104F28	
+$nn92	text	6	rom/sys/arm9.bin	0x021042EC	rom/sys/arm9.bin@0x104F2C	
+$nn93	text	18	rom/sys/arm9.bin	0x0210346A	rom/sys/arm9.bin@0x104F30	
+$nn94	text	8	rom/sys/arm9.bin	0x0210372C	rom/sys/arm9.bin@0x104F34	
+$nn95	text	8	rom/sys/arm9.bin	0x021034C4	rom/sys/arm9.bin@0x104F38	
+$nn96	text	2	rom/sys/arm9.bin	0x02103628	rom/sys/arm9.bin@0x104F3C	
+$nn97	text	3	rom/sys/arm9.bin	0x0210390C	rom/sys/arm9.bin@0x104F40	
+$nn98	text	0	rom/sys/arm9.bin	0x02104300	rom/sys/arm9.bin@0x104F44	
+$nn99	text	0	rom/sys/arm9.bin	0x02104420	rom/sys/arm9.bin@0x104F48	
+$nn100	text	0	rom/sys/arm9.bin	0x021043DE	rom/sys/arm9.bin@0x104F4C	
+$nn101	text	1	rom/sys/arm9.bin	0x02103918	rom/sys/arm9.bin@0x104F50	
+$nn102	text	1	rom/sys/arm9.bin	0x02103844	rom/sys/arm9.bin@0x104F54	
+$nn103	text	1	rom/sys/arm9.bin	0x0210366E	rom/sys/arm9.bin@0x104F58	
+$nn104	text	5	rom/sys/arm9.bin	0x021033F8	rom/sys/arm9.bin@0x104F5C	
+$nn105	text	30	rom/sys/arm9.bin	0x021037D6	rom/sys/arm9.bin@0x104F60	
+$nn106	text	4	rom/sys/arm9.bin	0x021036C8	rom/sys/arm9.bin@0x104F64	
+$nn107	text	34	rom/sys/arm9.bin	0x021035E4	rom/sys/arm9.bin@0x104F68	
+$nn108	text	80	rom/sys/arm9.bin	0x021034B4	rom/sys/arm9.bin@0x104F6C	
+$nn109	text	65	rom/sys/arm9.bin	0x02103AB0	rom/sys/arm9.bin@0x104F70	
+$nn110	text	23	rom/sys/arm9.bin	0x02103416	rom/sys/arm9.bin@0x104F74	
+$nn111	text	10	rom/sys/arm9.bin	0x02103DDC	rom/sys/arm9.bin@0x104F78	
+$nn112	text	0	rom/sys/arm9.bin	0x02103BF8	rom/sys/arm9.bin@0x104F7C	
+$nn113	text	19	rom/sys/arm9.bin	0x021036AA	rom/sys/arm9.bin@0x104F80	
+$nn114	text	3	rom/sys/arm9.bin	0x02103704	rom/sys/arm9.bin@0x104F84	
+$nn115	text	3	rom/sys/arm9.bin	0x0210343A	rom/sys/arm9.bin@0x104F88	
+$nn116	text	8	rom/sys/arm9.bin	0x02104050	rom/sys/arm9.bin@0x104F8C	
+$nn117	text	0	rom/sys/arm9.bin	0x02104062	rom/sys/arm9.bin@0x104F90	
+$nn118	text	6	rom/sys/arm9.bin	0x02104086	rom/sys/arm9.bin@0x104F94	
+$nn119	text	0	rom/sys/arm9.bin	0x021034DC	rom/sys/arm9.bin@0x104F98	
+$nn120	text	0	rom/sys/arm9.bin	0x02103960	rom/sys/arm9.bin@0x104F9C	
+$nn121	text	1	rom/sys/arm9.bin	0x0210396C	rom/sys/arm9.bin@0x104FA0	
+$nn122	text	0	rom/sys/arm9.bin	0x021034D4	rom/sys/arm9.bin@0x104FA4	
+$nn123	text	40	rom/sys/arm9.bin	0x0210370E	rom/sys/arm9.bin@0x104FA8	
+$nn124	text	8	rom/sys/arm9.bin	0x021035D4	rom/sys/arm9.bin@0x104FAC	
+$nn125	text	55	rom/sys/arm9.bin	0x02103948	rom/sys/arm9.bin@0x104FB0	
+$nn126	text	46	rom/sys/arm9.bin	0x021039A8	rom/sys/arm9.bin@0x104FB4	
+$nn127	text	113	rom/sys/arm9.bin	0x02103646	rom/sys/arm9.bin@0x104FB8	
+$nn128	text	6	rom/sys/arm9.bin	0x02103E4C	rom/sys/arm9.bin@0x104FBC	
+$nn129	text	4	rom/sys/arm9.bin	0x02103524	rom/sys/arm9.bin@0x104FC0	
+$nn130	text	3	rom/sys/arm9.bin	0x021035CC	rom/sys/arm9.bin@0x104FC4	
+$nn131	text	3	rom/sys/arm9.bin	0x02103514	rom/sys/arm9.bin@0x104FC8	
+$nn132	text	4	rom/sys/arm9.bin	0x0210363C	rom/sys/arm9.bin@0x104FCC	
+$nn133	text	3	rom/sys/arm9.bin	0x021034AC	rom/sys/arm9.bin@0x104FD0	
+$nn134	text	1	rom/sys/arm9.bin	0x021043F4	rom/sys/arm9.bin@0x104FD4	
+$nn135	text	0	rom/sys/arm9.bin	0x021039CC	rom/sys/arm9.bin@0x104FD8	
+$nn136	text	0	rom/sys/arm9.bin	0x02103AEC	rom/sys/arm9.bin@0x104FDC	
+$nn137	text	0	rom/sys/arm9.bin	0x02103D2C	rom/sys/arm9.bin@0x104FE0	
+$nn138	text	32	rom/sys/arm9.bin	0x021039E4	rom/sys/arm9.bin@0x104FE4	
+$nn139	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x104FE8	
+$nn140	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x104FEC	
+$nn141	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x104FF0	
+$nn142	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x104FF4	
+$nn143	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x104FF8	
+$nn144	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x104FFC	
+$nn145	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105000	
+$nn146	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105004	
+$nn147	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105008	
+$nn148	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10500C	
+$nn149	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105010	
+$nn150	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105014	
+$nn151	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105018	
+$nn152	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10501C	
+$nn153	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105020	
+$nn154	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105024	
+$nn155	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105028	
+$nn156	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10502C	
+$nn157	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105030	
+$nn158	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105034	
+$nn159	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105038	
+$nn160	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10503C	
+$nn161	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105040	
+$nn162	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105044	
+$nn163	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105048	
+$nn164	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10504C	
+$nn165	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105050	
+$nn166	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105054	
+$nn167	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105058	
+$nn168	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10505C	
+$nn169	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105060	
+$nn170	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105064	
+$nn171	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105068	
+$nn172	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10506C	
+$nn173	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105070	
+$nn174	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105074	
+$nn175	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105078	
+$nn176	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10507C	
+$nn177	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105080	
+$nn178	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105084	
+$nn179	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105088	
+$nn180	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10508C	
+$nn181	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105090	
+$nn182	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105094	
+$nn183	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105098	
+$nn184	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10509C	
+$nn185	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050A0	
+$nn186	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050A4	
+$nn187	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050A8	
+$nn188	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050AC	
+$nn189	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050B0	
+$nn190	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050B4	
+$nn191	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050B8	
+$nn192	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050BC	
+$nn193	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050C0	
+$nn194	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050C4	
+$nn195	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050C8	
+$nn196	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050CC	
+$nn197	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050D0	
+$nn198	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050D4	
+$nn199	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050D8	
+$nn200	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1050DC	
+$nn201	text	23	rom/sys/arm9.bin	0x021041A6	rom/sys/arm9.bin@0x1050E0	
+$nn202	text	2	rom/sys/arm9.bin	0x02103CA0	rom/sys/arm9.bin@0x1050E4	
+$nn203	text	9	rom/sys/arm9.bin	0x021041CA	rom/sys/arm9.bin@0x1050E8	
+$nn204	text	4	rom/sys/arm9.bin	0x02104378	rom/sys/arm9.bin@0x1050EC	
+$nn205	text	15	rom/sys/arm9.bin	0x02103428	rom/sys/arm9.bin@0x1050F0	
+$nn206	text	9	rom/sys/arm9.bin	0x02103EDC	rom/sys/arm9.bin@0x1050F4	
+$nn207	text	38	rom/sys/arm9.bin	0x02103CBC	rom/sys/arm9.bin@0x1050F8	
+$nn208	text	19	rom/sys/arm9.bin	0x021041EE	rom/sys/arm9.bin@0x1050FC	
+$nn209	text	3	rom/sys/arm9.bin	0x02104468	rom/sys/arm9.bin@0x105100	
+$nn210	text	4	rom/sys/arm9.bin	0x02104200	rom/sys/arm9.bin@0x105104	
+$nn211	text	0	rom/sys/arm9.bin	0x02103EEC	rom/sys/arm9.bin@0x105108	
+$nn212	text	3	rom/sys/arm9.bin	0x0210438C	rom/sys/arm9.bin@0x10510C	
+$nn213	text	0	rom/sys/arm9.bin	0x02103404	rom/sys/arm9.bin@0x105110	
+$nn214	text	0	rom/sys/arm9.bin	0x02103494	rom/sys/arm9.bin@0x105114	
+$nn215	text	0	rom/sys/arm9.bin	0x02103A80	rom/sys/arm9.bin@0x105118	
+$nn216	text	0	rom/sys/arm9.bin	0x02104212	rom/sys/arm9.bin@0x10511C	
+$nn217	text	0	rom/sys/arm9.bin	0x02103CF4	rom/sys/arm9.bin@0x105120	
+$nn218	text	0	rom/sys/arm9.bin	0x02103D02	rom/sys/arm9.bin@0x105124	
+$nn219	text	0	rom/sys/arm9.bin	0x02104224	rom/sys/arm9.bin@0x105128	
+$nn220	text	0	rom/sys/arm9.bin	0x02103D1E	rom/sys/arm9.bin@0x10512C	
+$nn221	text	0	rom/sys/arm9.bin	0x02103D3A	rom/sys/arm9.bin@0x105130	
+$nn222	text	0	rom/sys/arm9.bin	0x021033E6	rom/sys/arm9.bin@0x105134	
+$nn223	text	8	rom/sys/arm9.bin	0x02103AC8	rom/sys/arm9.bin@0x105138	
+$nn224	text	0	rom/sys/arm9.bin	0x02104248	rom/sys/arm9.bin@0x10513C	
+$nn225	text	0	rom/sys/arm9.bin	0x021036DC	rom/sys/arm9.bin@0x105140	
+$nn226	text	0	rom/sys/arm9.bin	0x0210426C	rom/sys/arm9.bin@0x105144	
+$nn227	text	0	rom/sys/arm9.bin	0x02103B4C	rom/sys/arm9.bin@0x105148	
+$nn228	not_exported	0	rom/sys/arm9.bin	0x02103564	rom/sys/arm9.bin@0x10514C	
+$nn229	not_exported	0	rom/sys/arm9.bin	0x0210358C	rom/sys/arm9.bin@0x105150	
+$nn230	not_exported	0	rom/sys/arm9.bin	0x02103594	rom/sys/arm9.bin@0x105154	
+$nn231	not_exported	0	rom/sys/arm9.bin	0x021034F4	rom/sys/arm9.bin@0x105158	
+$nn232	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10515C	
+$nn233	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105160	
+$nn234	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105164	
+$nn235	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105168	
+$nn236	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10516C	
+$nn237	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105170	
+$nn238	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105174	
+$nn239	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105178	
+$nn240	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10517C	
+$nn241	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105180	
+$nn242	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105184	
+$nn243	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105188	
+$nn244	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10518C	
+$nn245	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105190	
+$nn246	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105194	
+$nn247	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105198	
+$nn248	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10519C	
+$nn249	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051A0	
+$nn250	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051A4	
+$nn251	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051A8	
+$nn252	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051AC	
+$nn253	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051B0	
+$nn254	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051B4	
+$nn255	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051B8	
+$nn256	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051BC	
+$nn257	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051C0	
+$nn258	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051C4	
+$nn259	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051C8	
+$nn260	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051CC	
+$nn261	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051D0	
+$nn262	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051D4	
+$nn263	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051D8	
+$nn264	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051DC	
+$nn265	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051E0	
+$nn266	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051E4	
+$nn267	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051E8	
+$nn268	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051EC	
+$nn269	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051F0	
+$nn270	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051F4	
+$nn271	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051F8	
+$nn272	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x1051FC	
+$nn273	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105200	
+$nn274	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105204	
+$nn275	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105208	
+$nn276	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10520C	
+$nn277	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105210	
+$nn278	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105214	
+$nn279	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105218	
+$nn280	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10521C	
+$nn281	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105220	
+$nn282	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105224	
+$nn283	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105228	
+$nn284	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10522C	
+$nn285	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105230	
+$nn286	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105234	
+$nn287	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105238	
+$nn288	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10523C	
+$nn289	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105240	
+$nn290	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105244	
+$nn291	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105248	
+$nn292	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10524C	
+$nn293	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105250	
+$nn294	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105254	
+$nn295	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105258	
+$nn296	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10525C	
+$nn297	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105260	
+$nn298	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105264	
+$nn299	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x105268	
+$nn300	empty	0	rom/sys/arm9.bin	0x021033E4	rom/sys/arm9.bin@0x10526C	
+$nn301	text	12	rom/sys/arm9.bin	0x02103AF8	rom/sys/arm9.bin@0x105270	
+$nn302	text	13	rom/sys/arm9.bin	0x02103B04	rom/sys/arm9.bin@0x105274	
+$nn303	text	1	rom/sys/arm9.bin	0x02104290	rom/sys/arm9.bin@0x105278	
+$nn304	text	2	rom/sys/arm9.bin	0x02103B1C	rom/sys/arm9.bin@0x10527C	
+$nn305	text	5	rom/sys/arm9.bin	0x02104498	rom/sys/arm9.bin@0x105280	
+$nn306	text	27	rom/sys/arm9.bin	0x02103F6C	rom/sys/arm9.bin@0x105284	
+$nn307	text	1	rom/sys/arm9.bin	0x02103D64	rom/sys/arm9.bin@0x105288	
+$nn308	text	33	rom/sys/arm9.bin	0x0210353C	rom/sys/arm9.bin@0x10528C	
+$nn309	text	62	rom/sys/arm9.bin	0x021033F0	rom/sys/arm9.bin@0x105290	
+$nn310	text	42	rom/sys/arm9.bin	0x021035C4	rom/sys/arm9.bin@0x105294	
+$nn311	text	21	rom/sys/arm9.bin	0x02103F8C	rom/sys/arm9.bin@0x105298	
+$nn312	text	0	rom/sys/arm9.bin	0x021035DC	rom/sys/arm9.bin@0x10529C	
+$nn313	text	1	rom/sys/arm9.bin	0x02103B64	rom/sys/arm9.bin@0x1052A0	
+$nn314	text	0	rom/sys/arm9.bin	0x02103D8E	rom/sys/arm9.bin@0x1052A4	
+$nn315	text	0	rom/sys/arm9.bin	0x0210383A	rom/sys/arm9.bin@0x1052A8	
+$nn316	text	4	rom/sys/arm9.bin	0x0210379A	rom/sys/arm9.bin@0x1052AC	
+$nn317	text	30	rom/sys/arm9.bin	0x021035EC	rom/sys/arm9.bin@0x1052B0	
+$nn318	text	5	rom/sys/arm9.bin	0x0210359C	rom/sys/arm9.bin@0x1052B4	
+$nn319	text	0	rom/sys/arm9.bin	0x02103894	rom/sys/arm9.bin@0x1052B8	
+$nn320	text	6	rom/sys/arm9.bin	0x02103F9C	rom/sys/arm9.bin@0x1052BC	
+$nn321	text	2	rom/sys/arm9.bin	0x02103B96	rom/sys/arm9.bin@0x1052C0	
+$nn322	text	4	rom/sys/arm9.bin	0x021038B8	rom/sys/arm9.bin@0x1052C4	
+$nn323	text	16	rom/sys/arm9.bin	0x02103614	rom/sys/arm9.bin@0x1052C8	
+$nn324	text	3	rom/sys/arm9.bin	0x02103FC0	rom/sys/arm9.bin@0x1052CC	
+$nn325	text	6	rom/sys/arm9.bin	0x02103BC0	rom/sys/arm9.bin@0x1052D0	
+$nn326	text	26	rom/sys/arm9.bin	0x02103664	rom/sys/arm9.bin@0x1052D4	
+$nn327	text	10	rom/sys/arm9.bin	0x021038C4	rom/sys/arm9.bin@0x1052D8	
+$nn328	not_exported	0	rom/sys/arm9.bin	0x021034A4	rom/sys/arm9.bin@0x1052DC	
+$nn329	not_exported	0	rom/sys/arm9.bin	0x02103484	rom/sys/arm9.bin@0x1052E0	
+$nn330	not_exported	0	rom/sys/arm9.bin	0x0210349C	rom/sys/arm9.bin@0x1052E4	
+$nc0	text	36	rom/sys/arm9.bin	0x02103440	rom/sys/arm9.bin@0x104974	
+$nc1	text	100	rom/sys/arm9.bin	0x021036F0	rom/sys/arm9.bin@0x104978	
+$nc2	text	15	rom/sys/arm9.bin	0x02103900	rom/sys/arm9.bin@0x10497C	
+$nc3	text	38	rom/sys/arm9.bin	0x02103FE4	rom/sys/arm9.bin@0x104980	
+$nc4	text	15	rom/sys/arm9.bin	0x02103682	rom/sys/arm9.bin@0x104984	
+$nc5	text	34	rom/sys/arm9.bin	0x02103DBC	rom/sys/arm9.bin@0x104988	
+$nc6	text	0	rom/sys/arm9.bin	0x02103FF6	rom/sys/arm9.bin@0x10498C	
+$nc7	text	1	rom/sys/arm9.bin	0x02103BEA	rom/sys/arm9.bin@0x104990	
+$nc8	text	24	rom/sys/arm9.bin	0x02103930	rom/sys/arm9.bin@0x104994	
+$nc9	text	9	rom/sys/arm9.bin	0x02104008	rom/sys/arm9.bin@0x104998	
+$nc10	text	7	rom/sys/arm9.bin	0x0210393C	rom/sys/arm9.bin@0x10499C	
+$nc11	text	0	rom/sys/arm9.bin	0x02103DCC	rom/sys/arm9.bin@0x1049A0	
+$nc12	text	7	rom/sys/arm9.bin	0x02103C06	rom/sys/arm9.bin@0x1049A4	
+$nc13	text	4	rom/sys/arm9.bin	0x02103740	rom/sys/arm9.bin@0x1049A8	
+$nc14	text	4	rom/sys/arm9.bin	0x02104074	rom/sys/arm9.bin@0x1049AC	
+$nc15	text	0	rom/sys/arm9.bin	0x02104328	rom/sys/arm9.bin@0x1049B0	
+$nc16	text	0	rom/sys/arm9.bin	0x021040CE	rom/sys/arm9.bin@0x1049B4	
+$nc17	text	9	rom/sys/arm9.bin	0x02103990	rom/sys/arm9.bin@0x1049B8	
+$nc18	text	0	rom/sys/arm9.bin	0x02103E1C	rom/sys/arm9.bin@0x1049BC	
+$nc19	text	0	rom/sys/arm9.bin	0x02104128	rom/sys/arm9.bin@0x1049C0	
+$nc20	text	2	rom/sys/arm9.bin	0x02103BA4	rom/sys/arm9.bin@0x1049C4	
+$nc21	text	0	rom/sys/arm9.bin	0x02103C68	rom/sys/arm9.bin@0x1049C8	
+$nc22	text	0	rom/sys/arm9.bin	0x02104450	rom/sys/arm9.bin@0x1049CC	
+$nc23	text	1	rom/sys/arm9.bin	0x0210440A	rom/sys/arm9.bin@0x1049D0	
+$nc24	text	0	rom/sys/arm9.bin	0x02103EAC	rom/sys/arm9.bin@0x1049D4	
+$nc25	text	6	rom/sys/arm9.bin	0x021039FC	rom/sys/arm9.bin@0x1049D8	
+$nc26	text	7	rom/sys/arm9.bin	0x021036FA	rom/sys/arm9.bin@0x1049DC	
+$nc27	text	4	rom/sys/arm9.bin	0x021041DC	rom/sys/arm9.bin@0x1049E0	
+$nc28	text	6	rom/sys/arm9.bin	0x021034E4	rom/sys/arm9.bin@0x1049E4	
+$nc29	text	7	rom/sys/arm9.bin	0x0210357C	rom/sys/arm9.bin@0x1049E8	
+$nc30	text	2	rom/sys/arm9.bin	0x02103CCA	rom/sys/arm9.bin@0x1049EC	
+$nc31	text	0	rom/sys/arm9.bin	0x02103A74	rom/sys/arm9.bin@0x1049F0	
+$nc32	text	0	rom/sys/arm9.bin	0x02103768	rom/sys/arm9.bin@0x1049F4	
+$nc33	text	5	rom/sys/arm9.bin	0x02103F2C	rom/sys/arm9.bin@0x1049F8	
+$nc34	text	0	rom/sys/arm9.bin	0x02103D10	rom/sys/arm9.bin@0x1049FC	
+$nc35	text	3	rom/sys/arm9.bin	0x02104236	rom/sys/arm9.bin@0x104A00	
+$nc36	text	0	rom/sys/arm9.bin	0x0210425A	rom/sys/arm9.bin@0x104A04	
+$nc37	text	0	rom/sys/arm9.bin	0x02104480	rom/sys/arm9.bin@0x104A08	
+$nc38	text	0	rom/sys/arm9.bin	0x02103F4C	rom/sys/arm9.bin@0x104A0C	
+$nc39	text	7	rom/sys/arm9.bin	0x0210427E	rom/sys/arm9.bin@0x104A10	
+$nc40	text	0	rom/sys/arm9.bin	0x02103D56	rom/sys/arm9.bin@0x104A14	
+$nc41	text	0	rom/sys/arm9.bin	0x02103F5C	rom/sys/arm9.bin@0x104A18	
+$nc42	text	0	rom/sys/arm9.bin	0x021042A2	rom/sys/arm9.bin@0x104A1C	
+$nc43	text	13	rom/sys/arm9.bin	0x02103F7C	rom/sys/arm9.bin@0x104A20	
+$nc44	text	3	rom/sys/arm9.bin	0x021044B0	rom/sys/arm9.bin@0x104A24	
+$nc45	text	4	rom/sys/arm9.bin	0x02103682	rom/sys/arm9.bin@0x104A28	
+$nc46	text	1	rom/sys/arm9.bin	0x021043B4	rom/sys/arm9.bin@0x104A2C	
+$nc47	text	0	rom/sys/arm9.bin	0x02103830	rom/sys/arm9.bin@0x104A30	
+$nc48	text	7	rom/sys/arm9.bin	0x02103DCC	rom/sys/arm9.bin@0x104A34	
+$nc49	text	1	rom/sys/arm9.bin	0x02103858	rom/sys/arm9.bin@0x104A38	
+$nc50	text	5	rom/sys/arm9.bin	0x021042D8	rom/sys/arm9.bin@0x104A3C	
+$nc51	text	7	rom/sys/arm9.bin	0x02103FAE	rom/sys/arm9.bin@0x104A40	
+$nc52	text	3	rom/sys/arm9.bin	0x02103768	rom/sys/arm9.bin@0x104A44	
+$nc53	text	0	rom/sys/arm9.bin	0x0210384E	rom/sys/arm9.bin@0x104A48	
+$nc54	text	13	rom/sys/arm9.bin	0x02103D9C	rom/sys/arm9.bin@0x104A4C	
+$nc55	text	5	rom/sys/arm9.bin	0x02103BCE	rom/sys/arm9.bin@0x104A50	
+$nc56	text	1	rom/sys/arm9.bin	0x02103BDC	rom/sys/arm9.bin@0x104A54	
+$nc57	text	4	rom/sys/arm9.bin	0x021042A2	rom/sys/arm9.bin@0x104A58	
+$nc58	text	9	rom/sys/arm9.bin	0x02103DAC	rom/sys/arm9.bin@0x104A5C	
+$nc59	text	0	rom/sys/arm9.bin	0x02103464	rom/sys/arm9.bin@0x104A60	
+$nc60	text	2	rom/sys/arm9.bin	0x02103FD2	rom/sys/arm9.bin@0x104A64	
+$nc61	not_exported	0	rom/sys/arm9.bin	0x02103410	rom/sys/arm9.bin@0x104A68	
+$nc62	not_exported	0	rom/sys/arm9.bin	0x02103422	rom/sys/arm9.bin@0x104A6C	
+$nc63	not_exported	0	rom/sys/arm9.bin	0x02103476	rom/sys/arm9.bin@0x104A70	
+$nc64	not_exported	0	rom/sys/arm9.bin	0x02103434	rom/sys/arm9.bin@0x104A74	
+$nc65	not_exported	0	rom/sys/arm9.bin	0x0210341C	rom/sys/arm9.bin@0x104A78	
+$nc66	not_exported	0	rom/sys/arm9.bin	0x0210340A	rom/sys/arm9.bin@0x104A7C	
+$nc67	not_exported	0	rom/sys/arm9.bin	0x0210344C	rom/sys/arm9.bin@0x104A80	
+$nc68	not_exported	0	rom/sys/arm9.bin	0x0210342E	rom/sys/arm9.bin@0x104A84	
+$nc69	not_exported	0	rom/sys/arm9.bin	0x021033FE	rom/sys/arm9.bin@0x104A88	
+$nc70	not_exported	0	rom/sys/arm9.bin	0x0210345E	rom/sys/arm9.bin@0x104A8C	
+$ni0	text	10	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c195	rom/sys/arm9.bin@0xE5E70 -> 018_ITEMLIST.ARR record 29	
+$ni1	text	8	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c5124	rom/sys/arm9.bin@0xE5E72 -> 018_ITEMLIST.ARR record 706	
+$ni2	text	10	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1818	rom/sys/arm9.bin@0xE5E74 -> 018_ITEMLIST.ARR record 239	
+$ni3	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c4927	rom/sys/arm9.bin@0xE5E76 -> 018_ITEMLIST.ARR record 665	
+$ni4	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1801	rom/sys/arm9.bin@0xE5E78 -> 018_ITEMLIST.ARR record 237	
+$ni5	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1349	rom/sys/arm9.bin@0xE5E7A -> 018_ITEMLIST.ARR record 180	
+$ni6	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2402	rom/sys/arm9.bin@0xE5E7C -> 018_ITEMLIST.ARR record 319	
+$ni7	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2596	rom/sys/arm9.bin@0xE5E7E -> 018_ITEMLIST.ARR record 347	
+$ni8	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c163	rom/sys/arm9.bin@0xE5E80 -> 018_ITEMLIST.ARR record 25	
+$ni9	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2447	rom/sys/arm9.bin@0xE5E82 -> 018_ITEMLIST.ARR record 326	
+$ni10	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1824	rom/sys/arm9.bin@0xE5E84 -> 018_ITEMLIST.ARR record 240	
+$ni11	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c234	rom/sys/arm9.bin@0xE5E86 -> 018_ITEMLIST.ARR record 34	
+$ni12	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3903	rom/sys/arm9.bin@0xE5E88 -> 018_ITEMLIST.ARR record 524	
+$ni13	text	5	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2297	rom/sys/arm9.bin@0xE5E8A -> 018_ITEMLIST.ARR record 307	
+$ni14	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2898	rom/sys/arm9.bin@0xE5E8C -> 018_ITEMLIST.ARR record 388	
+$ni15	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2906	rom/sys/arm9.bin@0xE5E8E -> 018_ITEMLIST.ARR record 389	
+$ni16	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2921	rom/sys/arm9.bin@0xE5E90 -> 018_ITEMLIST.ARR record 391	
+$ni17	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2943	rom/sys/arm9.bin@0xE5E92 -> 018_ITEMLIST.ARR record 394	
+$ni18	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2955	rom/sys/arm9.bin@0xE5E94 -> 018_ITEMLIST.ARR record 396	
+$ni19	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2970	rom/sys/arm9.bin@0xE5E96 -> 018_ITEMLIST.ARR record 398	
+$ni20	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3000	rom/sys/arm9.bin@0xE5E98 -> 018_ITEMLIST.ARR record 402	
+$ni21	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3023	rom/sys/arm9.bin@0xE5E9A -> 018_ITEMLIST.ARR record 405	
+$ni22	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3032	rom/sys/arm9.bin@0xE5E9C -> 018_ITEMLIST.ARR record 406	
+$ni23	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3036	rom/sys/arm9.bin@0xE5E9E -> 018_ITEMLIST.ARR record 407	
+$ni24	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3066	rom/sys/arm9.bin@0xE5EA0 -> 018_ITEMLIST.ARR record 411	
+$ni25	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3075	rom/sys/arm9.bin@0xE5EA2 -> 018_ITEMLIST.ARR record 412	
+$ni26	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2472	rom/sys/arm9.bin@0xE5EA4 -> 018_ITEMLIST.ARR record 329	
+$ni27	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c4072	rom/sys/arm9.bin@0xE5EA6 -> 018_ITEMLIST.ARR record 547	
+$ni28	text	10	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1365	rom/sys/arm9.bin@0xE5EA8 -> 018_ITEMLIST.ARR record 182	
+$ni29	text	0	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c341	rom/sys/arm9.bin@0xE5EAA -> 018_ITEMLIST.ARR record 48	
+$ni30	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c4952	rom/sys/arm9.bin@0xE5EAC -> 018_ITEMLIST.ARR record 668	
+$ni31	text	6	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c273	rom/sys/arm9.bin@0xE5EAE -> 018_ITEMLIST.ARR record 39	
+$ni32	text	13	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1630	rom/sys/arm9.bin@0xE5EB0 -> 018_ITEMLIST.ARR record 213	
+$ni33	text	32	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c5128	rom/sys/arm9.bin@0xE5EB2 -> 018_ITEMLIST.ARR record 707	
+$ni34	text	12	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c320	rom/sys/arm9.bin@0xE5EB4 -> 018_ITEMLIST.ARR record 45	
+$ni35	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2624	rom/sys/arm9.bin@0xE5EB6 -> 018_ITEMLIST.ARR record 351	
+$ni36	text	5	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1668	rom/sys/arm9.bin@0xE5EB8 -> 018_ITEMLIST.ARR record 218	
+$ni37	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c202	rom/sys/arm9.bin@0xE5EBA -> 018_ITEMLIST.ARR record 30	
+$ni38	text	22	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2148	rom/sys/arm9.bin@0xE5EBC -> 018_ITEMLIST.ARR record 285	
+$ni39	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c4944	rom/sys/arm9.bin@0xE5EBE -> 018_ITEMLIST.ARR record 667	
+$ni40	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c465	rom/sys/arm9.bin@0xE5EC0 -> 018_ITEMLIST.ARR record 64	
+$ni41	text	6	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2633	rom/sys/arm9.bin@0xE5EC2 -> 018_ITEMLIST.ARR record 352	
+$ni42	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2412	rom/sys/arm9.bin@0xE5EC4 -> 018_ITEMLIST.ARR record 321	
+$ni43	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2611	rom/sys/arm9.bin@0xE5EC6 -> 018_ITEMLIST.ARR record 349	
+$ni44	text	5	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c212	rom/sys/arm9.bin@0xE5EC8 -> 018_ITEMLIST.ARR record 31	
+$ni45	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c176	rom/sys/arm9.bin@0xE5ECA -> 018_ITEMLIST.ARR record 27	
+$ni46	text	6	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2375	rom/sys/arm9.bin@0xE5ECC -> 018_ITEMLIST.ARR record 316	
+$ni47	text	15	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c711	rom/sys/arm9.bin@0xE5ECE -> 018_ITEMLIST.ARR record 99	
+$ni48	text	6	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2162	rom/sys/arm9.bin@0xE5ED0 -> 018_ITEMLIST.ARR record 287	
+$ni49	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2394	rom/sys/arm9.bin@0xE5ED2 -> 018_ITEMLIST.ARR record 318	
+$ni50	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c571	rom/sys/arm9.bin@0xE5ED4 -> 018_ITEMLIST.ARR record 80	
+$ni51	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2487	rom/sys/arm9.bin@0xE5ED6 -> 018_ITEMLIST.ARR record 331	
+$ni52	text	5	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2210	rom/sys/arm9.bin@0xE5ED8 -> 018_ITEMLIST.ARR record 295	
+$ni53	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c221	rom/sys/arm9.bin@0xE5EDA -> 018_ITEMLIST.ARR record 32	
+$ni54	text	9	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3983	rom/sys/arm9.bin@0xE5EDC -> 018_ITEMLIST.ARR record 534	
+$ni55	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c51	rom/sys/arm9.bin@0xE5EDE -> 018_ITEMLIST.ARR record 9	
+$ni56	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c37	rom/sys/arm9.bin@0xE5EE0 -> 018_ITEMLIST.ARR record 7	
+$ni57	text	4	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1	rom/sys/arm9.bin@0xE5EE2 -> 018_ITEMLIST.ARR record 1	
+$ni58	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1359	rom/sys/arm9.bin@0xE5EE4 -> 018_ITEMLIST.ARR record 181	
+$ni59	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c580	rom/sys/arm9.bin@0xE5EE6 -> 018_ITEMLIST.ARR record 81	
+$ni60	text	26	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c5072	rom/sys/arm9.bin@0xE5EE8 -> 018_ITEMLIST.ARR record 699	
+$ni61	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1387	rom/sys/arm9.bin@0xE5EEA -> 018_ITEMLIST.ARR record 185	
+$ni62	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2223	rom/sys/arm9.bin@0xE5EEC -> 018_ITEMLIST.ARR record 297	
+$ni63	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2227	rom/sys/arm9.bin@0xE5EEE -> 018_ITEMLIST.ARR record 298	
+$ni64	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2648	rom/sys/arm9.bin@0xE5EF0 -> 018_ITEMLIST.ARR record 354	
+$ni65	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c5006	rom/sys/arm9.bin@0xE5EF2 -> 018_ITEMLIST.ARR record 676	
+$ni66	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c5013	rom/sys/arm9.bin@0xE5EF4 -> 018_ITEMLIST.ARR record 677	
+$ni67	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3146	rom/sys/arm9.bin@0xE5EF6 -> 018_ITEMLIST.ARR record 421	
+$ni68	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c4511	rom/sys/arm9.bin@0xE5EF8 -> 018_ITEMLIST.ARR record 608	
+$ni69	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c297	rom/sys/arm9.bin@0xE5EFA -> 018_ITEMLIST.ARR record 42	
+$ni70	text	10	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c4603	rom/sys/arm9.bin@0xE5EFC -> 018_ITEMLIST.ARR record 619	
+$ni71	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1760	rom/sys/arm9.bin@0xE5EFE -> 018_ITEMLIST.ARR record 232	
+$ni72	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c5086	rom/sys/arm9.bin@0xE5F00 -> 018_ITEMLIST.ARR record 701	
+$ni73	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1808	rom/sys/arm9.bin@0xE5F02 -> 018_ITEMLIST.ARR record 238	
+$ni74	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1824	rom/sys/arm9.bin@0xE5F04 -> 018_ITEMLIST.ARR record 240	
+$ni75	text	3	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1831	rom/sys/arm9.bin@0xE5F06 -> 018_ITEMLIST.ARR record 241	
+$ni76	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3226	rom/sys/arm9.bin@0xE5F08 -> 018_ITEMLIST.ARR record 432	
+$ni77	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c4322	rom/sys/arm9.bin@0xE5F0A -> 018_ITEMLIST.ARR record 583	
+$ni78	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1662	rom/sys/arm9.bin@0xE5F0C -> 018_ITEMLIST.ARR record 217	
+$ni79	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3997	rom/sys/arm9.bin@0xE5F0E -> 018_ITEMLIST.ARR record 536	
+$ni80	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2655	rom/sys/arm9.bin@0xE5F10 -> 018_ITEMLIST.ARR record 355	
+$ni81	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c7301	rom/sys/arm9.bin@0xE5F12 -> 018_ITEMLIST.ARR record 998	
+$ni82	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2455	rom/sys/arm9.bin@0xE5F14 -> 018_ITEMLIST.ARR record 327	
+$ni83	text	4	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1492	rom/sys/arm9.bin@0xE5F16 -> 018_ITEMLIST.ARR record 198	
+$ni84	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1793	rom/sys/arm9.bin@0xE5F18 -> 018_ITEMLIST.ARR record 236	
+$ni85	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2314	rom/sys/arm9.bin@0xE5F1A -> 018_ITEMLIST.ARR record 309	
+$ni86	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2323	rom/sys/arm9.bin@0xE5F1C -> 018_ITEMLIST.ARR record 310	
+$ni87	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2332	rom/sys/arm9.bin@0xE5F1E -> 018_ITEMLIST.ARR record 311	
+$ni88	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2339	rom/sys/arm9.bin@0xE5F20 -> 018_ITEMLIST.ARR record 312	
+$ni89	text	2	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2307	rom/sys/arm9.bin@0xE5F22 -> 018_ITEMLIST.ARR record 308	
+$ni90	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c3915	rom/sys/arm9.bin@0xE5F24 -> 018_ITEMLIST.ARR record 526	
+$ni91	text	4	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2346	rom/sys/arm9.bin@0xE5F26 -> 018_ITEMLIST.ARR record 313	
+$ni92	text	4	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2356	rom/sys/arm9.bin@0xE5F28 -> 018_ITEMLIST.ARR record 314	
+$ni93	text	5	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c2366	rom/sys/arm9.bin@0xE5F2A -> 018_ITEMLIST.ARR record 315	
+$ni94	text	6	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c5034	rom/sys/arm9.bin@0xE5F2C -> 018_ITEMLIST.ARR record 690	
+$ni95	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1644	rom/sys/arm9.bin@0xE5F2E -> 018_ITEMLIST.ARR record 215	
+$ni96	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c6	rom/sys/arm9.bin@0xE5F30 -> 018_ITEMLIST.ARR record 2	
+$ni97	text	9	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c151	rom/sys/arm9.bin@0xE5F32 -> 018_ITEMLIST.ARR record 23	
+$ni98	text	1	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c5117	rom/sys/arm9.bin@0xE5F34 -> 018_ITEMLIST.ARR record 705	
+$ni99	text	4	pak/xls/data/pack_data.pak/019_ITEMLIST.NAM	c1996	rom/sys/arm9.bin@0xE5F36 -> 018_ITEMLIST.ARR record 264	
+$ne0	text	0	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c5	rom/sys/arm9.bin@0xE5C34 -> 008_ENE_MONSTER.ARR record 1	11
+$ne1	text	0	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c12	rom/sys/arm9.bin@0xE5C36 -> 008_ENE_MONSTER.ARR record 2	11
+$ne2	text	0	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c21	rom/sys/arm9.bin@0xE5C38 -> 008_ENE_MONSTER.ARR record 3	11
+$ne3	text	0	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c28	rom/sys/arm9.bin@0xE5C3A -> 008_ENE_MONSTER.ARR record 4	11
+$ne4	text	21	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c40	rom/sys/arm9.bin@0xE5C3C -> 008_ENE_MONSTER.ARR record 6	11
+$ne5	text	1	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c1441	rom/sys/arm9.bin@0xE5C3E -> 008_ENE_MONSTER.ARR record 217	11
+$ne6	text	3	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c1616	rom/sys/arm9.bin@0xE5C40 -> 008_ENE_MONSTER.ARR record 244	11
+$ne7	text	0	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c2595	rom/sys/arm9.bin@0xE5C42 -> 008_ENE_MONSTER.ARR record 417	11
+$ne8	text	0	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c2673	rom/sys/arm9.bin@0xE5C44 -> 008_ENE_MONSTER.ARR record 443	11
+$ne9	text	0	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c2692	rom/sys/arm9.bin@0xE5C46 -> 008_ENE_MONSTER.ARR record 447	11
+$ne10	text	0	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c2772	rom/sys/arm9.bin@0xE5C48 -> 008_ENE_MONSTER.ARR record 467	11
+$ne11	text	11	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c2326	rom/sys/arm9.bin@0xE5C4A -> 008_ENE_MONSTER.ARR record 366	11
+$ne12	text	5	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c654	rom/sys/arm9.bin@0xE5C4C -> 008_ENE_MONSTER.ARR record 96	11
+$ne13	text	10	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c1053	rom/sys/arm9.bin@0xE5C4E -> 008_ENE_MONSTER.ARR record 158	11
+$ne14	text	2	pak/xls/data/pack_data.pak/009_ENE_MONSTER.NAM	c143	rom/sys/arm9.bin@0xE5C50 -> 008_ENE_MONSTER.ARR record 21	11
+$nw0	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c1	rom/sys/arm9.bin@0xE65F4	11
+$nw1	text	18	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c11	rom/sys/arm9.bin@0xE6604	11
+$nw2	text	2	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c16	rom/sys/arm9.bin@0xE6614	11
+$nw3	text	16	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c22	rom/sys/arm9.bin@0xE6624	11
+$nw4	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c28	rom/sys/arm9.bin@0xE6634	11
+$nw5	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c37	rom/sys/arm9.bin@0xE6644	11
+$nw6	text	8	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c44	rom/sys/arm9.bin@0xE6654	11
+$nw7	text	6	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c51	rom/sys/arm9.bin@0xE6664	11
+$nw8	text	2	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c57	rom/sys/arm9.bin@0xE6674	11
+$nw9	text	4	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c64	rom/sys/arm9.bin@0xE6684	11
+$nw10	text	2	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c74	rom/sys/arm9.bin@0xE6694	11
+$nw11	text	44	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c82	rom/sys/arm9.bin@0xE66A4	11
+$nw12	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c87	rom/sys/arm9.bin@0xE66B4	11
+$nw13	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c93	rom/sys/arm9.bin@0xE66C4	11
+$nw14	text	2	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c99	rom/sys/arm9.bin@0xE66D4	11
+$nw15	text	3	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c105	rom/sys/arm9.bin@0xE66E4	11
+$nw16	text	9	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c110	rom/sys/arm9.bin@0xE66F4	11
+$nw17	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c118	rom/sys/arm9.bin@0xE6704	11
+$nw18	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c127	rom/sys/arm9.bin@0xE6714	11
+$nw19	text	9	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c136	rom/sys/arm9.bin@0xE6724	11
+$nw20	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c142	rom/sys/arm9.bin@0xE6734	11
+$nw21	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c151	rom/sys/arm9.bin@0xE6744	11
+$nw22	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c161	rom/sys/arm9.bin@0xE6754	11
+$nw23	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c169	rom/sys/arm9.bin@0xE6764	11
+$nw24	text	17	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c177	rom/sys/arm9.bin@0xE6774	11
+$nw25	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c185	rom/sys/arm9.bin@0xE6784	11
+$nw26	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c194	rom/sys/arm9.bin@0xE6794	11
+$nw27	text	1	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c203	rom/sys/arm9.bin@0xE67A4	11
+$nw28	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c212	rom/sys/arm9.bin@0xE67B4	11
+$nw29	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c221	rom/sys/arm9.bin@0xE67C4	11
+$nw30	text	0	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c227	rom/sys/arm9.bin@0xE67D4	11
+$nw31	text	15	pak/xls/data/pack_data.pak/049_WANTED_DATA.NAM	c236	rom/sys/arm9.bin@0xE67E4	11
+$nt0	empty	9	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c0	rom/sys/arm9.bin@0xE5C74	15
+$nt1	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c1	rom/sys/arm9.bin@0xE5C76	15
+$nt2	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c10	rom/sys/arm9.bin@0xE5C78	15
+$nt3	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c20	rom/sys/arm9.bin@0xE5C7A	15
+$nt4	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c28	rom/sys/arm9.bin@0xE5C7C	15
+$nt5	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c36	rom/sys/arm9.bin@0xE5C7E	15
+$nt6	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c44	rom/sys/arm9.bin@0xE5C80	15
+$nt7	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c52	rom/sys/arm9.bin@0xE5C82	15
+$nt8	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c60	rom/sys/arm9.bin@0xE5C84	15
+$nt9	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c68	rom/sys/arm9.bin@0xE5C86	15
+$nt10	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c76	rom/sys/arm9.bin@0xE5C88	15
+$nt11	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c86	rom/sys/arm9.bin@0xE5C8A	15
+$nt12	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c96	rom/sys/arm9.bin@0xE5C8C	15
+$nt13	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c109	rom/sys/arm9.bin@0xE5C8E	15
+$nt14	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c117	rom/sys/arm9.bin@0xE5C90	15
+$nt15	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c126	rom/sys/arm9.bin@0xE5C92	15
+$nt16	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c133	rom/sys/arm9.bin@0xE5C94	15
+$nt17	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c139	rom/sys/arm9.bin@0xE5C96	15
+$nt18	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c147	rom/sys/arm9.bin@0xE5C98	15
+$nt19	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c152	rom/sys/arm9.bin@0xE5C9A	15
+$nt20	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c159	rom/sys/arm9.bin@0xE5C9C	15
+$nt21	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c167	rom/sys/arm9.bin@0xE5C9E	15
+$nt22	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c177	rom/sys/arm9.bin@0xE5CA0	15
+$nt23	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c186	rom/sys/arm9.bin@0xE5CA2	15
+$nt24	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c194	rom/sys/arm9.bin@0xE5CA4	15
+$nt25	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c203	rom/sys/arm9.bin@0xE5CA6	15
+$nt26	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c212	rom/sys/arm9.bin@0xE5CA8	15
+$nt27	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c221	rom/sys/arm9.bin@0xE5CAA	15
+$nt28	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c231	rom/sys/arm9.bin@0xE5CAC	15
+$nt29	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c241	rom/sys/arm9.bin@0xE5CAE	15
+$nt30	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c247	rom/sys/arm9.bin@0xE5CB0	15
+$nt31	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c251	rom/sys/arm9.bin@0xE5CB2	15
+$nt32	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c255	rom/sys/arm9.bin@0xE5CB4	15
+$nt33	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c264	rom/sys/arm9.bin@0xE5CB6	15
+$nt34	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c272	rom/sys/arm9.bin@0xE5CB8	15
+$nt35	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c281	rom/sys/arm9.bin@0xE5CBA	15
+$nt36	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c287	rom/sys/arm9.bin@0xE5CBC	15
+$nt37	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c294	rom/sys/arm9.bin@0xE5CBE	15
+$nt38	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c299	rom/sys/arm9.bin@0xE5CC0	15
+$nt39	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c309	rom/sys/arm9.bin@0xE5CC2	15
+$nt40	text	0	pak/xls/data/pack_data.pak/046_SYSWORD_TOORINA.NAM	c316	rom/sys/arm9.bin@0xE5CC4	15

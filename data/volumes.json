@@ -1,0 +1,81 @@
+{
+ "_provenance": {
+  "tool": "07_volumes.py",
+  "toolkit_version": "1.0.0",
+  "generated_utc": "2026-12-12T00:19:02Z",
+  "source": {
+   "rom_sha256": "a22662355b6437727de54cb9ffb06284b5b9eea9e62a9e7b99806440de062ff5",
+   "manifest_sha256": "2e87ef6188fac540ff1784c9aad25e81c54e00f3efcfbe89cbd7ee7c0e58692b",
+   "code": "BM9J",
+   "title": "METALMAX3"
+  }
+ },
+ "original": {
+  "texto_simples": {
+   "registros": 288,
+   "caracteres": 6109,
+   "bytes_utf8": 9795,
+   "restos_origem": 1632
+  },
+  "executavel": {
+   "registros": 1281,
+   "caracteres": 16254,
+   "bytes_utf8": 34211,
+   "restos_origem": 7842
+  },
+  "menu_interface": {
+   "registros": 6,
+   "caracteres": 132,
+   "bytes_utf8": 216,
+   "restos_origem": 42
+  },
+  "scripts": {
+   "registros": 686,
+   "caracteres": 11071,
+   "bytes_utf8": 13103,
+   "restos_origem": 692
+  },
+  "mensagens_sistema": {
+   "registros": 1828,
+   "caracteres": 29538,
+   "bytes_utf8": 87780,
+   "restos_origem": 24790
+  },
+  "tabelas": {
+   "registros": 2412,
+   "caracteres": 19268,
+   "bytes_utf8": 57396,
+   "restos_origem": 16089
+  },
+  "descricoes": {
+   "registros": 1543,
+   "caracteres": 31016,
+   "bytes_utf8": 93010,
+   "restos_origem": 26661
+  },
+  "listas_internas": {
+   "registros": 390,
+   "caracteres": 2727,
+   "bytes_utf8": 2727,
+   "restos_origem": 0
+  },
+  "creditos": {
+   "registros": 496,
+   "caracteres": 5340,
+   "bytes_utf8": 11986,
+   "restos_origem": 1519
+  },
+  "dialogos": {
+   "registros": 16582,
+   "caracteres": 312558,
+   "bytes_utf8": 937327,
+   "restos_origem": 239941
+  },
+  "nomes_falantes": {
+   "registros": 334,
+   "caracteres": 1770,
+   "bytes_utf8": 5288,
+   "restos_origem": 1592
+  }
+ }
+}

@@ -1,0 +1,234 @@
+# Putting a translation back into the game
+
+This is the second half of the toolkit: from translated `.po` files to a new ROM and a patch.
+
+```
+ROM ─00─▶ extracted files ─02─▶ texts ─03─▶ .pot ─(translate)─▶ .po ─14─▶ checked ─15─▶ new ROM + .bps/.xdelta
+                                 └─13─▶ map of the tables that point into the .NAM pools ──────────▲
+```
+
+Everything runs on your own copy of the game. The original ROM is only read. Nothing is sent anywhere.
+
+## 1. Steps
+
+```powershell
+python -X utf8 -B tools/00_extrair_rom.py "D:\dumps\mm3.nds"
+python -X utf8 -B tools/02_exportar.py
+python -X utf8 -B tools/03_gerar_pot.py
+python -X utf8 -B tools/13_referencias_nam.py          # about 1 min; needed before 14/15
+# translate saida/locale/ja_JP/**/*.pot into .po files (Poedit, Weblate, Lokalize...)
+python -X utf8 -B tools/14_validar_traducao.py D:\my_translation --rom="D:\dumps\mm3.nds"
+python -X utf8 -B tools/15_montar_rom.py D:\my_translation --rom="D:\dumps\mm3.nds" --out=D:\build\mm3_xx.nds --bps --xdelta
+```
+
+- **14** checks every entry and then does a full build **in memory** (dry run). It writes
+  `saida/validacao/problemas.tsv` and `resumo.json` and exits with code 1 if there is any error. The old reports
+  are removed when it starts; if it stops on an unexpected error, `resumo.json` says `status: failed` and why.
+  `resumo.json` also says which **validation levels** ran (`level`) and which did not (`not_checked`):
+
+  | Level | What it means | Needs |
+  |---|---|---|
+  | `text` | keys, originals, control codes, fonts, widths | the export (02) |
+  | `structural` | provenance of every input, extraction folders, `--files` against the ROM | the extraction (00) |
+  | `dry_run` | every changed file rebuilt in memory and read back | `--rom` |
+  | `build` | (step 15) the ROM written to disk and read back | step 15 |
+  | `patches_verified` | (step 15) each patch applied to the original gives the new ROM | `--bps` / `--xdelta` |
+  | `gameplay` | the game shows it right | a person playing: never automated |
+
+  Without `--rom`, only the text level runs: that is **not** a confirmation that the build works.
+- **15** runs the same checks and builds everything in a temporary folder next to `--out`. There it reads the new
+  ROM back and applies each patch to the original, which must give the new ROM byte for byte. Only then does it
+  move the files to their names, the report last (a report next to the ROM means the delivery finished). If a move
+  fails half way, the outputs this run already moved are removed again. It refuses to start if any output already
+  exists or is the original ROM.
+  `--bps` and `--xdelta` also write the patches. `<out>.report.json` lists what was written where.
+- You can translate a part of the game: entries with an empty `msgstr` and entries marked `fuzzy` are skipped.
+- TSV also works.
+  - Columns `origem`, `arquivo`, `chave`, `traducao` (optional `original`); English names
+    `origin`, `file`, `key`, `translation`, `source` are accepted too.
+  - Encoding: UTF-8, with or without BOM, or UTF-16 with BOM (the formats spreadsheet programs save).
+  - Write a line break as `\n` or as a real line break inside a quoted cell, and a page break as `\0`.
+  - An empty `traducao` is skipped; `<!empty>` means an empty string on purpose.
+  - Provenance is **optional** for a TSV, so a table made by any other tool works. To have it checked like a
+    `.po`, add a `source_sha256` column (the SHA-256 of your original ROM, the same on every row) or a side file
+    `<name>.tsv.source.json` with `{"rom_sha256": "…", "export_sha256": "…"}` (`export_sha256` = SHA-256 of
+    `saida/textos_origem/todos.tsv`). Without them, step 14 reports "provenance not verifiable" as a warning, and
+    still compares the `original` column if there is one.
+- Graphics edited with step 17 are added with `--files=<folder>` ([GRAPHICS.md](GRAPHICS.md)).
+- One command for everything: `tools/mm3.py` ([TRANSLATOR_TOOLS.md](TRANSLATOR_TOOLS.md)).
+
+### Provenance: one ROM from end to end
+
+Every report and template names the ROM it came from (SHA-256) and the toolkit version:
+
+- the extraction manifest (step 00);
+- the export summary (02);
+- the `.pot` headers (`X-Source-SHA256`, `X-Toolkit-Version`);
+- the reference map (13);
+- the reports of 14 and 15, and the graphics manifest (17).
+
+Step 14 compares them all with `--rom`. It reads the manifest of **every** source folder (`rom`, `pak`):
+folders from different extractions, a folder without a manifest, files that the manifest does not list (left by an
+older extraction) and missing files are reported. Step 00 refuses to extract into a folder that already holds an
+extraction, so old and new files cannot mix; it deletes nothing. Graphics from step 17 (`--files`) are checked
+against the file inside the ROM given with `--rom`. A mismatch is an error, because keys and offsets from another dump or
+version would write to the wrong place. `--allow-other-source` turns it into a warning, for when you know why.
+A `msgid` that differs from your extraction is also an error (`--allow-changed-msgid` to accept it).
+
+## 2. What the checks catch (step 14)
+
+| Problem | Level |
+|---|---|
+| File or key that does not exist in your extraction (`.po` from another version) | error |
+| ROM, extraction, export, reference map or `.po` header from different ROMs (SHA-256) | error (`--allow-other-source`: warning) |
+| `msgid` different from your extraction | error (`--allow-changed-msgid`: warning) |
+| Control codes: the window/page sequence (`$WZ $WW $WP $WC $WQ $WT $WO`, `@wN`, `@k`, `@x…`, `@y…`) changed | error |
+| Choices `$WSA(…)`/`$WSB(…)`: missing, added, or with another number of options | error |
+| Substitutions (`$_N`, names, numbers) missing or added | error. Reordering is allowed: they are filled by index. `$nn003` and `$nn3` count as the same code. |
+| `printf` codes (`%d`, `%s`…) in another order | error (they are filled by position) |
+| Unknown or broken `$`/`@` code | error |
+| Number of pages (`\0`) changed | error |
+| Character that the font which draws this text cannot draw (after the glyphs of `--glyphs`, which are really added to the fonts during the check) | error |
+| Line wider than the screen (256 pixels) in the font that draws it | error (warning when that font is only a guess) |
+| Line wider than the widest original line of its group | warning |
+| Line that may pass that width after a name or number is substituted (6 characters assumed) | warning |
+| Script literal (`.NUT`) with a character Shift-JIS cannot hold (accented Latin letters) | error |
+| Enemy, WANTED or title name longer than the buffer of its code (`$ne`, `$nw`: 11 characters; `$nt`: 15) | warning |
+| Executable string longer than its slot | error (`--allow-exe-repack`: laid out again when safe, [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md)) |
+| Executable string flagged `suspeito` (may be data) — accept with `--allow-suspicious` after checking it in game | error |
+| Executable string with no direct pointer (`sem_ponteiro_direto`) — use in game unconfirmed | warning |
+| Debug-menu script literal | warning |
+| `.NAM` string that grows but has no known reference table | error (in the dry run) |
+| `.NAM` pool that would pass the 64 KiB reach of its u16 offsets | error (in the dry run) |
+| Empty translation | error |
+| File rebuilt by step 17 that does not match its original, or that the translation also changes | error |
+
+### Fonts and widths
+
+| Font | Draws | Evidence |
+|---|---|---|
+| `LC12.NFTR` (12×11, 1 bpp) | the general text: dialogue, menus, messages | hypothesis (size and position in the font table). Step 14 measures and checks with it |
+| `017_WTD16.NFTR` (16×16, 2 bpp) | WANTED names in lists (`049_WANTED_DATA.NAM`) | hypothesis (its name only): problems there are **warnings** |
+| `006_ITEM.NFTR` (13×14, 2 bpp) | named "Item" in the ARM9 font table; which screens use it is not known | hypothesis: a character missing there is a **warning** |
+| `debug_LC_10.NFTR` (9×9) | debug screens | hypothesis |
+
+The four fonts hold the same 7,111 characters, so the original text cannot show which font draws what.
+
+Widths are measured with the advance widths of the font (`CWDH`):
+
+- a line ends at a line break, a new page (`\0`) or `$WP` (a new page in the same window);
+- every choice option is a line of its own;
+- a name code (`$nn12`) counts as a substitution of estimated width.
+
+The limit of each group is the widest original line that still fits the 256-pixel screen:
+
+| Group | Limit (px) |
+|---|---:|
+| dialogue | 233 |
+| system messages | 246 |
+| descriptions | 226 |
+| credits | 209 |
+| speaker and window names | 133 |
+| DS menu title | 85 |
+| WANTED names (`WTD16`) | 144 |
+| name tables | widest original of each file |
+
+Development notes wider than the screen are left out.
+
+What these limits do not know:
+
+- the real window of each screen, which may be narrower than the widest original line;
+- the size of the name buffers in memory.
+
+So a warning means "look at it", and no warning does not mean "fits": test in an emulator.
+
+## 3. How each format is written
+
+| Format | Strategy | Status |
+|---|---|---|
+| `.MSG` dialogue | Full repack of `TEXT` and `NAME`; every label value of `LABL`, every `TCRC` offset and the `NPCT` fields +0 and +24 rewritten | technically validated |
+| `.NAM` pools | In place if the string fits (NUL padding); otherwise appended to the pool and every **known** reference field updated (step 13). If the pool would pass 64 KiB, it is repacked (only when every string has a known reference) | technically validated |
+| `.SET` | Full repack of the strings and the offset table; the trailing ASCII comment is kept | technically validated |
+| `STAFF_LIST.ARR` | Full repack; u16 offsets (64 KiB limit) | technically validated |
+| `.NUT` scripts | Literal replaced (its u32 length changes; Squirrel bytecode has no byte offsets to fix). Shift-JIS only. The `NCPS` container is recompressed (LZ11) | technically validated (structure); in-game effect not confirmed |
+| Executables (ARM9, overlays) | Fixed slot: the new string must fit the old bytes; the rest is filled with NUL. With `--allow-exe-repack`, a longer string moves inside its run and its direct pointers are rewritten ([EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md)) | technically validated (both) |
+| Banner | Fixed 128-character slots; CRC16s recomputed | technically validated |
+| `pack_data.pak` | Member table rewritten, data re-laid out keeping the original alignment; names untouched | technically validated |
+| ARM9 | Recompressed with BLZ to **exactly** its original size, so nothing else in the ROM moves and its first 0x4000 bytes (secure area, with a header checksum that needs the console key) stay identical | technically validated |
+| Overlays | Recompressed to their original size; if that is impossible, stored uncompressed (flag cleared) | technically validated |
+| ROM | Files of a new size go after the used area (0x200 alignment); if that would pass the original 64 MiB, they also reuse the room of the files that moved. FAT and header (used size, capacity, CRC16) updated; everything else byte-identical (checked) | technically validated |
+| `NFTR` fonts | New glyphs appended; existing glyphs, metrics and mappings unchanged (checked) | technically validated; looks unconfirmed |
+| Pictures (`.TEX`, `NCGR`/`NCBR`/`NSCR`/`NCLR`) | Step 17: same size and format, unchanged pixels keep their stored values, new tiles appended when safe ([GRAPHICS.md](GRAPHICS.md)) | technically validated |
+
+"Technically validated" means: tested on the real files by the round trip of step 16 and by the synthetic tests.
+It does **not** mean the game was played with the result. See [TESTING.md](TESTING.md).
+
+### Room in the ROM
+
+The original uses 63.1 of its 64 MiB. The text packages alone (`xls/**`, about 1.6 MB) do not fit in the 875 KiB that
+are left, so writing every file that grew after the used area would pass 64 MiB even for a one-line change. The
+builder therefore places the moved files again, the largest first, each into the smallest hole where it fits: the
+old places of those same files and the end of the ROM. The report lists every move (`moved_files`) and says
+`larger_than_the_original_chip: true` if the build still passes the original size (many new images, for instance).
+Such a ROM declares a bigger chip in its header; emulators normally accept it, flash carts are *pending*.
+
+## 4. The `.NAM` pools and their references
+
+A `.NAM` file is only a list of strings. Other files hold the position where each string starts, in fixed-size
+records: `.ARR` tables in `xls/data` and the ARM9. Step 13 finds those tables from the data alone:
+a run of fields at a constant stride whose values are all string starts of one pool.
+
+- Result on the Japanese ROM: 25 tables (7 in `.ARR` files, 18 in the ARM9), 4,770 of the 4,808 non-empty strings
+  reached. Every field is a u16 **byte** offset.
+- No table was found for `SYSWORD_SUBABILITYNAME` (24 strings), `SYSWORD_SUBCLASSNAME` (7) and the last 6 strings of
+  `MAP_INFOW`; 1 string of `SKILL_TABLE` lost its only field in a dispute (below). These 38 strings can only change
+  in place (same length or shorter; shorter ones are padded with spaces).
+- `SYSWORD_SUBABILITYNAME` has strings of equal length, so any value on that grid matches by chance:
+  it is treated as fixed slots on purpose.
+- Adjacent tables of different pools sometimes run into each other in the ARM9: a small value at the boundary is a
+  valid start in both pools. Those disputed fields (step 13 lists them as `ambiguous`) are **left out of both
+  tables** and never rewritten; the pools involved are never repacked, so those fields keep pointing at the old,
+  still valid text. *Pending:* decide each boundary from the code that reads the arrays.
+- A table found this way is real (its values hit every string start), but **other references may exist**
+  (a constant in code). That is why a longer string is appended and its old slot is kept: a missed reference
+  still shows the original text instead of garbage. Watch for leftover Japanese in game.
+
+## 5. Fonts and new characters
+
+The fonts cover ASCII, kana, kanji and full-width forms, but no accented Latin letters. Give `15` a JSON file:
+
+```json
+{"LC12.NFTR": {"é": {"rows": ["..2.........", ".2..........", "............", ".333........", "3...3.......",
+                              "3...3.......", "33333.......", "3...........", "3...3.......", ".333........",
+                              "............"], "left": 0, "width": 5, "advance": 6}}}
+```
+
+- One entry per font file name (`LC12.NFTR`, `debug_LC_10.NFTR`, `006_ITEM.NFTR`, `017_WTD16.NFTR`).
+- `rows`: one string per pixel row, as wide and tall as the font cell (`LC12`: 12×11, 1 bit per pixel: use
+  `.` and `1`; `ITEM`: 13×14, 2 bits per pixel: `.` `1` `2` `3`).
+- `15` writes `<out>.glyphs.png` so you can look at them. `kit.nftr.compose_accent()` draws a first version
+  from the base letter of the same font; small fonts need hand touches.
+- Pass the same file to `14` with `--glyphs=` so it stops reporting those characters as missing.
+
+## 6. Patches
+
+- `.bps`: one file with the CRC32 of the original ROM, of the result and of the patch. Supported by common
+  patchers (Flips, beat, web ROM patchers).
+- `.xdelta`: VCDIFF (RFC 3284) without secondary compression.
+- Both are checked when they are made: step 15 applies each patch to the original and compares the result with the
+  new ROM.
+- The synthetic tests also decode both formats with a second decoder written separately from the format documents
+  (`tools/testes/test_patches.py`).
+- The Linux CI job applies every VCDIFF test patch with the **xdelta3** program.
+
+## 7. Known limits
+
+See [KNOWN_ISSUES.md](KNOWN_ISSUES.md). In short:
+
+- executable strings grow only inside their run, only with `--allow-exe-repack`, and only where every string of the
+  run has direct pointers alone. A data word that looks like an address would be rewritten too: check in game;
+- script literals are Shift-JIS (no accented Latin letters);
+- widths are checked against the widest original line, not against each real window; name buffers are not
+  measured;
+- larger tile sets (step 17) are not checked against video memory;
+- a build that adds much data can pass the 64 MiB of the original chip.
