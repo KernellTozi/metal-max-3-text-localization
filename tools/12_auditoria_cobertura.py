@@ -26,7 +26,7 @@ import json
 import re
 import sys
 
-from comum import P, SAIDA, arquivos, args_fontes, fontes, proveniencia, gravar_json
+from comum import L, P, SAIDA, arquivos, args_fontes, fontes, proveniencia, gravar_json
 from textdoc import registros as R
 from textdoc import varredura as V
 from textdoc.alfabetos import PERFIS, plausivel
@@ -114,7 +114,7 @@ def main():
     rev_set = {x for x in rev if not x.startswith('re:')}
     rev_re = [re.compile(x[3:]) for x in rev if x.startswith('re:')]
     # Trechos isolados revisados à mão (bytes de código lidos como texto), por deslocamento exato do trecho.
-    trechos = {k: set(v) for k, v in getattr(P, 'RUIDO_TRECHOS', {}).items()}
+    trechos = getattr(P, 'RUIDO_TRECHOS', {})
     linhas, falhas_id = [], []
     for origem, rel, d, _comp in arquivos(sub):
         iv = Intervalos(len(d))
@@ -138,7 +138,7 @@ def main():
                 falhas_id.append(dict(origem=origem, arquivo=rel, chave=r['chave'], deslocamento=r['deslocamento']))
         iv.fechar()
         fortes = mesma = outra = fora = fora_rev = 0
-        ruido_aqui = trechos.get(f'{origem}/{rel}', set())
+        ruido_aqui = L.revisados(trechos.get(f'{origem}/{rel}', ()), d)
         for ini, fim, cods in regioes(rel, d):
             for o, t, codec in varrer(d, ini, fim, cods, P.PERFIL):
                 for p in _posicoes_fortes(o, t, codec, forte):

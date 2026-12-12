@@ -28,7 +28,7 @@ python -X utf8 -B tools/mm3.py names
 What to know:
 
 - **The digits are one decimal number.** The game reads every digit that follows: `$nn003`, `$nn03` and `$nn3` are the same code (the original mixes these forms), and step 14 accepts any of them. Do not put a half-width digit right after a code: it would join the number. Full-width digits are safe.
-- **`$ne` and `$nw` cut long names.** They go through a 24-byte buffer: 11 characters and the end mark. A longer name shows whole in the lists that read the table directly, but a dialogue that inserts it shows only the first 11 characters. `$nt` has a 32-byte buffer (15 characters). Step 14 warns about each name that passes these limits (`$nn`, `$nc` and `$ni` have no such limit in the routine).
+- **`$ne` and `$nw` cut long names.** They go through a 24-byte buffer: 11 UTF-16 units (one for each ordinary character) and the end mark. A longer name shows whole in the lists that read the table directly, but a dialogue that inserts it shows only the first 11 characters. `$nt` copies at most 32 bytes (15 units and the end mark) and adds no end mark of its own: a longer title would be shown with whatever follows it in memory. Step 14 warns about each name that passes these limits, and says so when it could not check them (files missing, another version of the ARM9, damaged tables) (`$nn`, `$nc` and `$ni` have no such limit in the routine).
 - **Many lines start with their speaker**: `$nn012` and an opening quote mark (4,447 pages). Others start with `$_0` (the slot filled with the name of the person who talks). Whether you keep the quotation marks is a style choice; the code must stay.
 - Entries 61–70 of the place table and 228–231, 328–330 of the character table hold only their own number: placeholders.
 
@@ -49,9 +49,13 @@ What to know:
 | `$BN` | 554 | Battle: the name of the acting unit | data |
 | `$BI` | 15 | Battle: the item used | data |
 | `$BD` | 7 | Battle: the damage number | data |
-| `%d`, `%2d`, `%3d`, `%s` | — | C printf formats in executable strings. Keep them in the same order. | data |
+| `%d`, `%2d`, `%3d`, `%s` | — | C printf formats in executable strings. Keep them in the same order, each one in the same option or branch. | data |
 
 **Grammar warning:** a substituted name or number cannot carry gender or plural information by itself. Write sentences that work for any value. The conditional words of other games of the series (`$?s`, `$?m`, `$?r`) **do not occur** in this one, and nothing shows that the program supports them: do not add them.
+
+**One broken code in the original:** `070_T06_SHOP01.MSG`, key `B12ACCD0:p0`, has `$_` with no letter after it. The same line
+in the other shops has `$_I` (the item), so it looks like a typing mistake (hypothesis). Keep `$_` or leave it out; do not
+put an ASCII digit or capital letter right after it.
 
 ## Choices
 

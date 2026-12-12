@@ -279,9 +279,12 @@ class NameCodes(unittest.TestCase):
         bad = T.check([('pak', 'a.MSG', 'K:p0', 'Hi $nn003!', 'Oi, $nn30!')], recs, CODES)
         self.assertTrue([x for x in bad if x[0] == 'error'])
 
-    def test_tables(self):
+    def game(self, **change):
+        """A synthetic ARM9 with the layout that kit/namecodes.py expects, and its pools. change = {file name: bytes}."""
         from kit import namecodes as N
         arm9 = bytearray(0x106000)
+        for at, fmt, v, _ in N.LAYOUT:
+            struct.pack_into(fmt, arm9, at, v)
         for at, n in N.POINTERS.values():
             for i in range(n):
                 struct.pack_into('<I', arm9, at + 4 * i, N.BASE + 0x100 + 4 * i)
@@ -289,24 +292,75 @@ class NameCodes(unittest.TestCase):
         struct.pack_into('<H', arm9, 0xE65F4 + 16 * 5, 24)                      # $nw5 -> byte 24
         ene = bytearray(0x6C * 4)
         struct.pack_into('<H', ene, 0x6C * 2, 10)
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            for rel, d in {N.ARM9: bytes(arm9), N.DATA + '018_ITEMLIST.ARR': bytes(24),
-                           N.DATA + '008_ENE_MONSTER.ARR': lz.pack_ncps(bytes(ene))}.items():
-                (root / rel).parent.mkdir(parents=True, exist_ok=True)
-                (root / rel).write_bytes(d)
-            fs = {'rom': root / 'rom', 'pak': root / 'pak'}
-            rows = {r['code']: r for r in N.resolve(fs)}
-            self.assertEqual(rows['$nn2']['key'], '0x02000108')
-            self.assertEqual(rows['$ne3']['key'], 'c5')
-            self.assertEqual(rows['$nw5']['key'], 'c12')
-            recs = {N.DATA + '049_WANTED_DATA.NAM': {'c12': dict(texto='Boss', info={})}}
-            lim = N.name_limits(fs, recs)
-            self.assertEqual(lim, {(N.DATA + '049_WANTED_DATA.NAM', 'c12'): (11, '$nw5')})
-            o, a = (N.DATA + '049_WANTED_DATA.NAM').split('/', 1)
-            w = T.check([(o, a, 'c12', 'Boss', 'Nome comprido')], recs, CODES, name_limits=lim)
-            self.assertTrue(any(x[0] == 'warning' and 'cut to 11' in x[3] for x in w))
-        self.assertEqual(N.name_limits({'rom': Path('nowhere'), 'pak': Path('nowhere')}, {}), {})
+        pool = 'Foes\0'.encode('utf-16-le') + 'Wolf\0\0'.encode('utf-16-le') + 'Boss\0'.encode('utf-16-le')
+        files = {'arm9.bin': bytes(arm9), '018_ITEMLIST.ARR': bytes(24), '008_ENE_MONSTER.ARR': lz.pack_ncps(bytes(ene)),
+                 '019_ITEMLIST.NAM': b'A\0\0\0', '009_ENE_MONSTER.NAM': pool,
+                 '049_WANTED_DATA.NAM': bytes(24) + pool, '046_SYSWORD_TOORINA.NAM': b'A\0\0\0', **change}
+        root = Path(tempfile.mkdtemp(dir=self.tmp.name))
+        for name, d in files.items():
+            if d is not None:
+                f = root / (N.ARM9 if name == 'arm9.bin' else N.DATA + name)
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes(d)
+        return {'rom': root / 'rom', 'pak': root / 'pak'}, arm9
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def recs(self, **names):
+        from kit import namecodes as N
+        return {N.DATA + f: {k: dict(texto='Boss', info={}) for k in ks} for f, ks in
+                {'049_WANTED_DATA.NAM': ['c12'], '009_ENE_MONSTER.NAM': ['c5'], '046_SYSWORD_TOORINA.NAM': ['c0']}.items()}
+
+    def test_tables(self):
+        from kit import namecodes as N
+        fs, _ = self.game()
+        rows = {r['code']: r for r in N.resolve(fs)}
+        self.assertEqual(rows['$nn2']['key'], '0x02000108')
+        self.assertEqual(rows['$ne3']['key'], 'c5')
+        self.assertEqual(rows['$nw5']['key'], 'c12')
+        res = N.name_limits(fs, self.recs())
+        self.assertEqual((res.status, res.reason), ('checked', ''))
+        self.assertEqual(res.limits[N.DATA + '049_WANTED_DATA.NAM', 'c12'], (11, '$nw5'))
+        o, a = (N.DATA + '049_WANTED_DATA.NAM').split('/', 1)
+        w = T.check([(o, a, 'c12', 'Boss', 'Nome comprido')], self.recs(), CODES, name_limits=res.limits)
+        self.assertTrue(any(x[0] == 'warning' and 'cut to 11' in x[3] for x in w))
+
+    def test_every_failure_has_its_own_status(self):
+        from kit import namecodes as N
+        _, arm9 = self.game()
+
+        def patched(at, fmt, v):
+            d = bytearray(arm9)
+            struct.pack_into(fmt, d, at, v)
+            return {'arm9.bin': bytes(d)}
+        odd, middle, far = (patched(0xE65F4, '<H', v) for v in (3, 26, 0x900))
+        cases = [('unavailable', {'arm9.bin': None}), ('unavailable', {'009_ENE_MONSTER.NAM': None}),
+                 ('incompatible', patched(0x25EE0, '<I', 0x020E6600)),                   # the code uses another table
+                 ('incompatible', patched(0xFAB20, '<I', 32)),                            # another buffer size
+                 ('incompatible', {'arm9.bin': bytes(0x1000)}),                          # a shorter ARM9
+                 ('corrupt', odd), ('corrupt', middle), ('corrupt', far),
+                 ('corrupt', patched(0x104DBC, '<I', 0x01000000)),
+                 ('corrupt', {'018_ITEMLIST.ARR': b''}),
+                 ('corrupt', {'019_ITEMLIST.NAM': b'A\0B\0'})]                           # no terminator
+        for status, change in cases:
+            fs, _ = self.game(**change)
+            res = N.name_limits(fs, self.recs())
+            self.assertEqual(res.status, status, (list(change), res.reason))
+            self.assertTrue(res.reason)
+            self.assertEqual(res.limits, {})
+        self.assertEqual(N.name_limits({'rom': Path('nowhere'), 'pak': Path('nowhere')}, {}).status, 'unavailable')
+        fs, _ = self.game()
+        self.assertEqual(N.name_limits(fs, {}).status, 'unavailable')                    # names not exported
+
+    def test_limits_count_utf16_units(self):
+        from kit import namecodes as N
+        self.assertEqual(N.LIMITS, {'ne': 11, 'nw': 11, 'nt': 15})
+        self.assertIsNone(N.limit_message('a' * 11, (11, '$ne1')))
+        self.assertIn('cut to 11', N.limit_message('a' * 12, (11, '$ne1')))
+        self.assertIn('cut to 11', N.limit_message('a' * 10 + '\U0001F600', (11, '$ne1')))      # 10 + 2 units
+        self.assertIn('end mark', N.limit_message('a' * 16, (15, '$nt1')))
 
 
 class Translation(unittest.TestCase):

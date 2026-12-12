@@ -295,11 +295,19 @@ def _exe(origem, arquivo):
     return EXECUTAVEIS.get(f'{origem}/{arquivo}')
 
 
+def revisados(lista, b) -> set:
+    """Offsets reviewed by hand that still hold for this file: {offset: CRC-32 of the 8 bytes that were reviewed}. Other
+    bytes there (another version of the game) = the review says nothing, and the offset is left out."""
+    if not isinstance(lista, dict):
+        return set(lista)
+    return {o for o, crc in lista.items() if zlib.crc32(b[o:o + 8]) == crc}
+
+
 def ler_executavel(origem, arquivo, b):
     cfg = _exe(origem, arquivo)
     base = cfg['base']
     ptr = _ponteiros(cfg['grupo'])
-    ruido = set(getattr(P, 'EXE_RUIDO', {}).get(f'{origem}/{arquivo}', ()))
+    ruido = revisados(getattr(P, 'EXE_RUIDO', {}).get(f'{origem}/{arquivo}', ()), b)
     out = []
     i = 0
     while i < len(b) - 2:                       # UTF-16 alinhado em 2, depois de NUL, apontado por ponteiro
@@ -323,7 +331,7 @@ def ler_executavel(origem, arquivo, b):
                     # An ASCII identifier read as UTF-16 ('sqobject.h'); sometimes Japanese text follows right
                     # after its NUL (an ASCII name, then a Japanese word): export only that part.
                     ped = _pedacos_plausiveis(b[i:j], 'utf-16le')
-                    if ped and ped[0][0]:
+                    if ped and ped[0][0] and i + ped[0][0] not in ruido:
                         o2, t2 = ped[0]
                         info = dict(codificacao='utf-16le')
                         if base + i + o2 not in ptr:
@@ -349,6 +357,12 @@ def ler_executavel(origem, arquivo, b):
                 t, _ = _u16z(b, i)
             except (UnicodeDecodeError, FormatoInvalido):
                 continue
+            # um ponteiro de outro overlay (todos usam o mesmo endereço) pode cair no meio de um texto: fica o inteiro
+            k = i
+            while k >= 2 and b[k - 2:k] != b'\0\0':
+                k -= 2
+            if k < i and _boa(b[k:i].decode('utf-16le', 'replace') + t):
+                continue
             if _boa(t) and not _identificador_ascii(t):
                 out.append(Registro('executavel', origem, arquivo, f'0x{base + i:08X}', t, i, info=dict(codificacao='utf-16le')))
                 ocupar(out[-1])
@@ -366,6 +380,9 @@ def ler_executavel(origem, arquivo, b):
                 and all(_jis1(c) or c in _JIS2_REAIS for c in t if '一' <= c <= '鿿'):
             info = dict(codificacao='shift_jis', desenvolvimento=True)
             if base + i not in ptr:
+                # sem ponteiro, 2 ou 3 caracteres japoneses seguidos podem ser só código de máquina: exige 4
+                if not re.search(r'[぀-ヿ一-鿿ー]{4}', t):
+                    continue
                 info['referencia'] = 'sem_ponteiro_direto'
             out.append(Registro('executavel', origem, arquivo, f'0x{base + i:08X}', t, i, info=info))
             ocupar(out[-1], 'shift_jis')

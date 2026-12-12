@@ -17,28 +17,31 @@ played.
 
 How each tool and module is rated (validated, reviewed, experimental, maintainer): [TOOLS_MAP.md](TOOLS_MAP.md) and
 [MODULES.md](MODULES.md). Validation levels of a translation (text, structural, dry run, build, patches verified;
-gameplay is never automated) are written by step 14 in `saida/validacao/resumo.json` (`level`, `not_checked`).
-A check without the original ROM is the text level only: it does not show that the build works.
+gameplay is never automated) are written by step 14 in `saida/validacao/resumo.json` (`level`, `checks`,
+`not_checked`). A level is listed only when all its checks ran and found no error: what was skipped or could not run is
+named, never assumed. A check without the original ROM does not show that the build works.
 
 ## Coverage of the text
 
 | Claim | Class |
 |---|---|
-| 25,901 texts exported. Each is read back at its offset with the same bytes. | proven (step 12) |
+| 25,886 texts exported. Each is read back at its offset with the same bytes. | proven (step 12) |
 | 163 files are fully covered by the exported byte ranges | proven (step 12) |
 | 46 binary files (collision, palette, animation data, conversion tables…) have byte pairs that only look like kanji | estimated (reviewed by format); 24 short spans of the ARM9 and overlay 2 reviewed one by one |
 | 493 raw-scan candidates kept apart | estimated noise (reviewed) |
 | Development notes (288), sample scripts (562), debug literals (105), the internal map-ID list (390) | internal |
 | The other 19 script literals (`.NUT`) | potentially visible; pending |
-| Shift-JIS strings of the ARM9 (648) | internal as far as the data shows (sound test, script errors, debug); the kinds of shops among them are potentially visible |
-| Executable strings without a direct pointer (39: 3 reached as base + offset, 36 with no reference found) | potentially visible; pending |
+| Shift-JIS strings of the ARM9 (634) | internal as far as the data shows (sound test, script errors, debug); the kinds of shops among them are potentially visible |
+| Executable strings without a direct pointer (24: 3 reached as base + offset, 21 with no reference found) | potentially visible; pending |
 | Executable string with a direct pointer and another kind of reference (1) | proven (step 05); never relocated |
 | Executable strings flagged suspicious (23: one character, or mixed with ASCII) | hypothesis: some are labels, some are data; refused unless `--allow-suspicious` |
 | Text drawn in images: 441 images with text (217 Japanese) | proven by visual review of all 10,877 images, except the pairing of 4 screens (below) |
 
 A byte scan has blind spots, and the first version of the export had two: strings that follow a data field with no
 NUL in between, and texts made only of full-width letters and digits. Both were found by comparing the result with
-other evidence, not by the scan itself, and are now covered by tests. A third kind may exist. If you find a text that
+other evidence, not by the scan itself, and are now covered by tests. The opposite also happened: version 1.0.0
+listed 15 strings that were not text (14 pieces of machine code that read as two or three Shift-JIS characters, and one
+ASCII name read as UTF-16). 1.0.1 removed them. Either kind may exist elsewhere. If you find a text that
 is not in [`data/mapa_de_textos.tsv`](../data/mapa_de_textos.tsv), please report it.
 
 ## What a translation can and cannot do today
@@ -46,9 +49,9 @@ is not in [`data/mapa_de_textos.tsv`](../data/mapa_de_textos.tsv), please report
 | # | Limit | Class | Effect | Way around |
 |---|---|---|---|---|
 | 1 | The ROM is nearly full: about 875 KiB free of 64 MiB | proven | A build whose files grow more than that passes the size of the original chip. The toolkit places moved files in the room they free, and the report of step 15 says `larger_than_the_original_chip: true` when that is not enough. A bigger ROM declares a 128 MiB chip in its header; whether a given flash cart accepts it is pending | Fewer or smaller new files |
-| 2 | `$ne` and `$nw` copy names through a 24-byte buffer, `$nt` through a 32-byte one | proven in the code; effect pending in game | Enemy and WANTED names longer than 11 characters are cut where dialogue inserts them (titles: 15) | Short names; step 14 warns |
+| 2 | `$ne` and `$nw` copy names through a 24-byte buffer, `$nt` through a 32-byte one | proven in the code; effect pending in game | Enemy and WANTED names longer than 11 characters (UTF-16 units) are cut where dialogue inserts them. A title longer than 15 loses its end mark in the copy: what follows it on screen is not predictable | Short names; step 14 warns, and says so when it could not check |
 | 3 | Executable strings longer than their slot | tool limit | Allowed only with `--allow-exe-repack`, only inside their run, only when every string of the run is reached by direct pointers and by no other kind of reference. Blocked runs: see [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md) | Shorter wording |
-| 4 | A data word equal to a string address is rewritten with the real pointers | hypothesis (risk) | Possible corruption, only when strings are relocated | Check every screen with relocated strings |
+| 4 | A data word equal to a string address is rewritten with the real pointers | hypothesis (risk) | Possible corruption, only when strings are relocated. Words inside known tables, inside texts or inside bytes changed by the same build are refused | Check every screen with relocated strings |
 | 5 | Fonts have no accented Latin letters | proven | Refused by step 14 until glyphs are added | `--glyphs` ([REINSERTION.md](REINSERTION.md) §5); glyphs are drawn by hand |
 | 6 | Which font draws which text | hypothesis | All four fonts hold the same characters, so the data cannot tell. Step 14 measures with `LC12`, and treats `WTD16` and `ITEM` as warnings | Add new glyphs to all four fonts |
 | 7 | Script literals (`.NUT`) are Shift-JIS | proven | No accented Latin letters there | Nearly all are debug or samples |
@@ -63,7 +66,13 @@ is not in [`data/mapa_de_textos.tsv`](../data/mapa_de_textos.tsv), please report
 
 - **Another dump.** The ROM used here is not byte-identical to the dump listed by public databases
   ([SOURCES.md](SOURCES.md)). The tools do not require our hash: they read any dump with the same structure. Keys
-  and offsets should match, but only a comparison with `data/` (the `sha1` columns) proves it for yours.
+  and offsets should match, but only a comparison with `data/` (the `sha1` columns) proves it for yours. **No other dump
+  of the Japanese version was tested** (pending).
+- **What depends on fixed addresses** is checked on its own, not through the hash of the ROM:
+  - the name tables and buffer sizes of `kit/namecodes.py`: used only when the code of the ARM9 refers to exactly those
+    places; otherwise step 14 says `name_limits: not run: incompatible`, and step 11 stops;
+  - the load addresses of the ARM9 and the overlays in `projeto.py`: compared with the header of the ROM given;
+  - the offsets reviewed by hand (noise in the executables): used only where the 8 bytes reviewed are still there.
 - **`.NAM` references** (proven by data, step 13):
   - 25 tables reach 4,770 of 4,808 strings.
   - Other references may exist in code (hypothesis). That is why a longer string is appended and its old slot is
@@ -103,7 +112,7 @@ is not in [`data/mapa_de_textos.tsv`](../data/mapa_de_textos.tsv), please report
 - **Graphics from step 17** are checked against the file in the ROM given with `--rom` (SHA-256), not only
   against the extracted folder.
 - **TSV provenance is optional**: a plain TSV from any tool still works; step 14 says "provenance not
-  verifiable" (warning) and still compares the optional `original` column.
+  verifiable" (warning), leaves the `structural` level out, and still compares the optional `original` column.
 - **Reports**: step 14 removes its old reports when it starts; if it stops on an unexpected error, `resumo.json`
   says `status: failed` and why. Step 15 delivers all or nothing: the report is moved last, and a failed move
   removes the outputs that this run had already moved.

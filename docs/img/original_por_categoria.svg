@@ -15,8 +15,8 @@
 <rect x="300" y="164" width="31.4" height="13" fill="#3b6fb6"/>
 <text x="336.4" y="174" fill="#57606a">19,268</text>
 <text x="292" y="205.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Executable strings</text>
-<rect x="300" y="194" width="26.5" height="13" fill="#3b6fb6"/>
-<text x="331.5" y="204" fill="#57606a">16,254</text>
+<rect x="300" y="194" width="26.4" height="13" fill="#3b6fb6"/>
+<text x="331.4" y="204" fill="#57606a">16,206</text>
 <text x="292" y="235.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Script literals</text>
 <rect x="300" y="224" width="18.1" height="13" fill="#3b6fb6"/>
 <text x="323.1" y="234" fill="#57606a">11,071</text>

@@ -13,7 +13,7 @@
   **hypothesis**, **pending** (defined in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)). Do not upgrade a status
   without the evidence. A missing pointer is not proof that a string is unused.
 - Do not claim a translation works without a test in an emulator or on hardware by a person. Say which validation
-  level ran (step 14 `resumo.json`: `level`, `not_checked`): text only (no ROM), structural, dry run, build,
+  level was reached (step 14 `resumo.json`: `level`, `checks`, `not_checked`): text only (no ROM), structural, dry run, build,
   patches verified. Gameplay is never automated.
 - New features should come from real needs of translation projects or from contributions, not from chasing
   completeness.
@@ -26,5 +26,9 @@
 - `tools/mm3.py` is the single entry point; keep the numbered scripts working on their own.
 - `tools/projeto.py` holds the game-specific settings, including hand-reviewed lists (noise spans, accepted
   strings). Add to them only after looking at the bytes, and say why in a comment.
+- What may be published is decided in one place, `tools/kit/audit.py` (used by the tests and by step 08). Run
+  `python -X utf8 -B tools/kit/audit.py` before a commit: it reads tracked, staged and untracked files.
+- Addresses of the game code are fixed for the ROM studied here. A function that uses one must check that the place holds
+  what it expects (as `kit/namecodes.py` does) and say `incompatible`, not return an empty result.
 - `tools/08_montar_publico.py` and `tools/10_classificar_imagens.py` are maintainer tools: they need local
   outputs that are not in the repository.

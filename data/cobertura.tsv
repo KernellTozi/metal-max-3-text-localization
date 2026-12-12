@@ -15173,7 +15173,7 @@ rom	debug_LC_10.NFTR	0	0	0	ok
 rom	dummy.txt	0	0	0	ok
 rom	mm3sound.sdat	0	0	0	ok
 rom	sys/arm7.bin	3	0	3	ruido_revisado
-rom	sys/arm9.bin	3522	8937	0	ok
+rom	sys/arm9.bin	3522	8906	0	ok
 rom	sys/banner.bin	44	42	2	ruido_revisado
 rom	sys/header.bin	0	0	0	ok
 rom	sys/overlay9/overlay9_0000.bin	0	0	0	ok

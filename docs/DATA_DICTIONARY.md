@@ -6,7 +6,7 @@ The tools were written by a Brazilian team, so file, column and category names a
 
 | File | Contents |
 |---|---|
-| `mapa_de_textos.tsv` | **Text map**: one row per text, **without the text** (columns below). 25,901 rows. |
+| `mapa_de_textos.tsv` | **Text map**: one row per text, **without the text** (columns below). 25,886 rows. |
 | `inventario_arquivos.tsv` | **File inventory**: all 15,181 files read, with size, SHA-1, signature, compression and raw-scan counts (`chars_utf8`, `chars_utf16`, `chars_sjis`). |
 | `cobertura.tsv` | **Coverage**: for each file, Japanese characters found by the raw scan (`achado`) vs. exported by the readers (`exportado`), the difference (`faltando`) and the verdict (`situacao`: `ok`, or `ruido_revisado` = reviewed, binary noise). |
 | `codigos_controle.tsv` | **Control-code census**: code, family, occurrences, entries, categories, example references. |
@@ -90,7 +90,7 @@ In your own export (`saida/textos_origem/*.tsv`) there are also:
 | `tabelas` | name lists (`.NAM`) | 2,412 |
 | `descricoes` | descriptions and adventure guide (`.SET`, `GUIDE_*.NAM`) | 1,543 |
 | `creditos` | staff credits | 497 |
-| `executavel` | executable strings | 1,283 |
+| `executavel` | executable strings | 1,268 |
 | `menu_interface` | DS menu title (banner) | 6 |
 | `scripts` | script literals (`.NUT`) | 686 |
 | `listas_internas` | internal map ID list (`MAP_INFOA.NAM`) | 390 |

@@ -120,7 +120,8 @@ def name_rows(records):
     from kit import namecodes
     try:
         rows = namecodes.resolve(fontes())
-    except (OSError, KeyError, ValueError, struct.error, SystemExit):
+    except (namecodes.NameTableError, SystemExit) as e:
+        print(f'names of the $nn/$nc codes NOT included: {e}', file=sys.stderr)
         return {}
     out = {}
     for r in rows:

@@ -27,7 +27,7 @@ python -X utf8 -B tools/04_codigos_e_medidas.py
 | Priority | Category (`categoria`) | Entries | Notes |
 |---|---|---:|---|
 | 1 | Name lists (`tabelas`) | 2,412 | Items, enemies, skills, vehicles, classes, titles, paints. Dialogue inserts many of them by number, so fix them first. |
-| 1 | **Executable strings** (`executavel`) | 635 UTF-16 | **Character and place names**, options, save/load, naming screen, shops, minigames. Limited room (§5). The other 648 are Shift-JIS development text: leave them. |
+| 1 | **Executable strings** (`executavel`) | 634 UTF-16 | **Character and place names**, options, save/load, naming screen, shops, minigames. Limited room (§5). The other 634 are Shift-JIS development text: leave them. |
 | 1 | Dialogue (`dialogos`) | 16,632 pages | 65 `.MSG` files |
 | 1 | System, battle, shop and WANTED messages (`mensagens_sistema`) | 1,829 | Shown constantly; heavy use of `$BN`, `$_I`, `$WW`. |
 | 1 | **Text in images** | 217 images | Menus, battle commands, town maps, title menu, WANTED posters: [TEXT_IN_IMAGES.md](TEXT_IN_IMAGES.md) |

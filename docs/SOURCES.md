@@ -9,9 +9,23 @@ Check your copy against these hashes before comparing results: with another vers
 | Japanese cartridge dump (`.nds`, 67,108,864 bytes) | title `METALMAX3`, game code `BM9J`. sha256 `a22662355b6437727de54cb9ffb06284b5b9eea9e62a9e7b99806440de062ff5`, md5 `b433577503904f212809e8a38c703ca1`, CRC32 `0FC508B3` |
 
 **This dump is not the one listed by public databases.** Public lists give CRC32 `03440034`, md5
-`36cdcc2a5319144e149420d30b91fdf1` and sha1 `320901ad2778842e40a2c0c7871bb6bd2804cd75` for the game. We did not have that
-file, so we do not know which bytes differ. The tools do not check the hash: they read any dump with the same
-structure. To know whether your files are the same as ours, compare the `sha1` of each file in
+`36cdcc2a5319144e149420d30b91fdf1` and sha1 `320901ad2778842e40a2c0c7871bb6bd2804cd75` for the game. A different hash does
+not make either copy wrong. We did not have that file, so the comparison is **pending**; what our copy shows by itself:
+
+| Finding in our copy | Class |
+|---|---|
+| The header checksum (`0x15E`) and the logo checksum are right; the used area ends at `0x3F2503B` and the rest is filled with `FF` | proven |
+| The secure area (first 0x800 bytes of the ARM9) is in readable form: it starts with the usual mark `FF DE FF E7`, and its checksum in the header (`0x6C`: `7E94`) is not the one of the bytes present (`BFC3`) | proven |
+| Header bytes `0x200`–`0x3FFF` are all zero, although the header flags (`0x1BF` = `60`) are those of a cartridge with signature data in that area | proven (the bytes); hypothesis (that data was there and the dumping tool dropped it) |
+| Filling the end of the ROM, or also the gaps between files, with `00` or `FF` does not give the public hashes | proven |
+| A copy with the original secure area or with that header data has another hash, and the same texts, files and addresses | hypothesis: it would explain the difference; nobody compared two dumps here |
+
+None of those areas is read by the tools, except the ARM9 itself, whose first 0x4000 bytes are never changed. Nothing here
+encrypts or decrypts a ROM. If your copy has another hash and you compare it, please open an issue with the result.
+
+The tools do not check the hash: they read any dump with the same structure. One rule remains: use **one** ROM from
+extraction to build, because step 14 compares the SHA-256 of every input (`--allow-other-source` accepts a
+difference that you have checked). To know whether your files are the same as ours, compare the `sha1` of each file in
 [`data/inventario_arquivos.tsv`](../data/inventario_arquivos.tsv) with your own `saida/inventario/arquivos.tsv`.
 
 Inner hashes, to check that your extraction matches:

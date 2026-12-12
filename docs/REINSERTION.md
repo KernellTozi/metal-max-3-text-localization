@@ -24,18 +24,22 @@ python -X utf8 -B tools/15_montar_rom.py D:\my_translation --rom="D:\dumps\mm3.n
 - **14** checks every entry and then does a full build **in memory** (dry run). It writes
   `saida/validacao/problemas.tsv` and `resumo.json` and exits with code 1 if there is any error. The old reports
   are removed when it starts; if it stops on an unexpected error, `resumo.json` says `status: failed` and why.
-  `resumo.json` also says which **validation levels** ran (`level`) and which did not (`not_checked`):
+  `resumo.json` also says which **validation levels** were reached (`level`), what happened to each check (`checks`: `ok`,
+  `errors`, `partial: why`, `not run: why`) and what is missing (`not_checked`). A level is listed only when every check
+  it needs ran completely with no error:
 
   | Level | What it means | Needs |
   |---|---|---|
-  | `text` | keys, originals, control codes, fonts, widths | the export (02) |
-  | `structural` | provenance of every input, extraction folders, `--files` against the ROM | the extraction (00) |
+  | `text` | keys, originals, control codes, fonts, widths, name limits. `--no-fonts`, `--no-widths`, a missing font or unreadable name tables leave it out; the other text checks still count | the export (02) and the fonts and ARM9 of the extraction |
+  | `structural` | provenance of every input, extraction folders, load addresses and `--files` against the ROM. A TSV without `source_sha256` or a difference accepted with `--allow-other-source` leaves it out | the extraction (00) |
   | `dry_run` | every changed file rebuilt in memory and read back | `--rom` |
   | `build` | (step 15) the ROM written to disk and read back | step 15 |
   | `patches_verified` | (step 15) each patch applied to the original gives the new ROM | `--bps` / `--xdelta` |
   | `gameplay` | the game shows it right | a person playing: never automated |
 
-  Without `--rom`, only the text level runs: that is **not** a confirmation that the build works.
+  To check only your texts, the ROM is not needed: `status` and `checks` tell what was read. That is **not** a
+  confirmation that the build works. Step 14 also runs with the export alone (no extracted folders): then only keys,
+  originals and control codes are checked (`checks.texts`).
 - **15** runs the same checks and builds everything in a temporary folder next to `--out`. There it reads the new
   ROM back and applies each patch to the original, which must give the new ROM byte for byte. Only then does it
   move the files to their names, the report last (a report next to the ROM means the delivery finished). If a move
@@ -85,8 +89,8 @@ A `msgid` that differs from your extraction is also an error (`--allow-changed-m
 | Control codes: the window/page sequence (`$WZ $WW $WP $WC $WQ $WT $WO`, `@wN`, `@k`, `@x…`, `@y…`) changed | error |
 | Choices `$WSA(…)`/`$WSB(…)`: missing, added, or with another number of options | error |
 | Substitutions (`$_N`, names, numbers) missing or added | error. Reordering is allowed: they are filled by index. `$nn003` and `$nn3` count as the same code. |
-| `printf` codes (`%d`, `%s`…) in another order | error (they are filled by position) |
-| Unknown or broken `$`/`@` code | error |
+| `printf` codes (`%d`, `%s`…) in another order, or moved to another option or branch | error (they are filled by position, and an option that is not shown would take its value with it) |
+| Unknown or broken `$`/`@` code; one that the original has, doubled or moved to another page or branch | error |
 | Number of pages (`\0`) changed | error |
 | Character that the font which draws this text cannot draw (after the glyphs of `--glyphs`, which are really added to the fonts during the check) | error |
 | Line wider than the screen (256 pixels) in the font that draws it | error (warning when that font is only a guess) |
@@ -94,6 +98,8 @@ A `msgid` that differs from your extraction is also an error (`--allow-changed-m
 | Line that may pass that width after a name or number is substituted (6 characters assumed) | warning |
 | Script literal (`.NUT`) with a character Shift-JIS cannot hold (accented Latin letters) | error |
 | Enemy, WANTED or title name longer than the buffer of its code (`$ne`, `$nw`: 11 characters; `$nt`: 15) | warning |
+| Those limits could not be checked (files missing, another ARM9, damaged tables) | warning with the reason |
+| Load address of an executable different from `projeto.py` | error |
 | Executable string longer than its slot | error (`--allow-exe-repack`: laid out again when safe, [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md)) |
 | Executable string flagged `suspeito` (may be data) — accept with `--allow-suspicious` after checking it in game | error |
 | Executable string with no direct pointer (`sem_ponteiro_direto`) — use in game unconfirmed | warning |

@@ -131,13 +131,13 @@ u16 record count N; N records of 14 bytes = u16 type + 6 × u16 **absolute byte 
 Two kinds of text live in the ARM9 and the overlays:
 
 - **UTF-16LE, NUL-terminated, 2-byte aligned** (635 strings): character and place names, menus, messages. 629 are in the ARM9 and 6 in overlays 1, 2 and 3.
-- **Shift-JIS** (648 strings, ARM9): the sound test list, errors of the script interpreter and debug screens (595 carry `info.desenvolvimento`), plus about 35 names of kinds of shops. Development text, as far as the data shows; whether any of it reaches the player is *pending*.
+- **Shift-JIS** (634 strings, ARM9): the sound test list, errors of the script interpreter and debug screens (581 carry `info.desenvolvimento`), plus about 35 names of kinds of shops. Development text, as far as the data shows; whether any of it reaches the player is *pending*.
 
 How the reader finds the UTF-16 ones:
 
 1. strings that a pointer reaches and that follow a NUL: the RAM address (`base + offset`) appears as an aligned u32 in the ARM9 or an overlay;
 2. strings that a pointer reaches but that **do not follow two NUL bytes**: the string comes right after an ASCII name with a single NUL, or right after a field of a table. A rule that demands a NUL before the text misses them (18 real texts here);
-3. strings that no pointer reaches, when their shape is that of a text (`info.referencia = sem_ponteiro_direto`, 39 strings counting both encodings). Texts made only of **full-width letters and digits** count as text, although they have no kana or kanji.
+3. strings that no pointer reaches, when their shape is that of a text (`info.referencia = sem_ponteiro_direto`, 24 strings counting both encodings; a Shift-JIS one needs at least 4 Japanese characters in a row, because 2 or 3 also turn up in machine code). Texts made only of **full-width letters and digits** count as text, although they have no kana or kanji.
 
 - **Key:** the RAM address (`0x0210xxxx`).
 - Screens with `@xNNN`/`@yNNN` codes (options menu) place each part of the string at a column/row, so a translation must fit those columns.

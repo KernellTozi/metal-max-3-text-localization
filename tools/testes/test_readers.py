@@ -92,6 +92,32 @@ class Executable(unittest.TestCase):
         d = bytearray(64) + z(HELLO) + bytes(16)
         self.assertEqual(self.read(d, [])[64].info.get('referencia'), 'sem_ponteiro_direto')
 
+    def test_pointer_into_a_longer_text_does_not_cut_it(self):
+        # overlays share one address range: a pointer of another overlay can fall in the middle of a text of this one
+        d = bytearray(64) + z(HELLO + HELLO) + bytes(16)
+        found = self.read(d, [64 + 6])
+        self.assertEqual([x.texto for x in found.values()], [HELLO + HELLO])
+
+    def test_machine_code_is_not_a_development_message(self):
+        # bytes that happen to decode as Shift-JIS: ASCII and two or three Japanese characters, no pointer
+        code = '*\u6804Ix\u718a'.encode('cp932')
+        real = ('X:' + HELLO + ' %d').encode('cp932')
+        d = bytearray(64) + code + b'\0' + real + b'\0' * 9
+        found = self.read(d, [])
+        self.assertNotIn(64, found)
+        self.assertEqual(found[65 + len(code)].info['codificacao'], 'shift_jis')
+
+
+class Reviewed(unittest.TestCase):
+    def test_hand_reviewed_offsets_hold_only_for_the_bytes_reviewed(self):
+        d = bytes(range(64))
+        reviewed = {8: zlib.crc32(d[8:16]), 32: zlib.crc32(d[32:40])}
+        self.assertEqual(L.revisados(reviewed, d), {8, 32})
+        other = d[:33] + b'\xff' + d[34:]                          # another version of the file
+        self.assertEqual(L.revisados(reviewed, other), {8})
+        self.assertEqual(L.revisados(reviewed, b''), set())
+        self.assertEqual(L.revisados((4, 8), d), {4, 8})         # a plain list is not checked
+
 
 class Pairing(unittest.TestCase):
     def test_reviewed_pairs_win_over_the_name(self):

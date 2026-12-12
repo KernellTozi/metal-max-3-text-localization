@@ -3,12 +3,16 @@ No game data: every fixture is built here.
 
 Run from the tools folder:  python -X utf8 -B -m unittest discover -s testes -v
 """
+import contextlib
+import importlib
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
@@ -127,6 +131,24 @@ class Codes(unittest.TestCase):
         self.assertTrue(C.compare('a', 'a $X b'))
         self.assertEqual(C.visible_text('$WQ$_0 hi $WSB(a,b)$WZ'), ' hi a,b)')
 
+    def test_printf_stays_in_its_branch(self):
+        bad = [('$?s(%s,ABC)', '$?s(ABC,%s)'), ('%d $?s(a,b)', '$?s(%d a,b)'), ('$?m($?s(%d,x),y)', '$?m($?s(x,%d),y)'),
+               ('$WSA(%d G,No)', '$WSA(No,%d G)'), ('$?s(%d a,%d b)', '$?s(%d %d a,b)')]
+        for a, b in bad:
+            self.assertTrue(C.compare(a, b, True), (a, b))
+            self.assertEqual(C.compare(a, a, True), [])
+        for a, b in [('$?s(%s abc,x)', '$?s(abc %s!,y)'), ('%d $?s(a %s,b)', 'n %d: $?s(%s z,w)'),
+                     ('$_1 %d $?s(a,b)', '$?s(c,d) %d $_1')]:
+            self.assertEqual(C.compare(a, b, True), [], (a, b))
+
+    def test_unknown_codes_stay_where_they_are(self):
+        self.assertTrue(C.compare('$?s($Xq,b)', '$?s(b,$Xq)'))           # to another branch
+        self.assertTrue(C.compare('$Xq a\0b', 'a\0$Xq b'))               # to another page
+        self.assertEqual(C.compare('$Xq a', 'a'), [])                    # left out: allowed (a typing mistake)
+        self.assertTrue(C.compare('$Xq a', '$Xq$Xq a'))                  # doubled
+        self.assertEqual(C.compare('$Xq a b', 'b a $Xq'), [])            # inside its page: allowed, as a substitution
+        self.assertEqual(C.compare('$_' + JP, '$_abc'), [])              # what follows the code is text
+
 
 class FontsAndWidths(unittest.TestCase):
     def setUp(self):
@@ -203,6 +225,103 @@ class GuessedFont(unittest.TestCase):
         for extra, level in (((), 'error'), (('warning',), 'warning')):
             c = W.Checker({'x.NFTR': font}, [('names', lambda f, r: True, 'x.NFTR', *extra)], recs)
             self.assertEqual([x[0] for x in c.check('pak/a.NAM', recs['pak/a.NAM']['c1'], 'A' * 80)], [level])
+
+
+class Levels(unittest.TestCase):
+    """Step 14 says only what it really did (resumo.json: level, checks, not_checked). Synthetic project, no game data."""
+    KEY = ('pak', 'a/b.MSG', 'K1:p0')
+
+    def setUp(self):
+        self.V = importlib.import_module('14_validar_traducao')
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.out = self.root / 'saida'
+        self.sha = 'ab' * 32
+        (self.out / 'textos_origem').mkdir(parents=True)
+        R.gravar(self.out / 'textos_origem/todos.tsv',
+                 [dict(categoria='dialogos', origem='pak', arquivo='a/b.MSG', chave='K1:p0', deslocamento='0',
+                       traduzivel='sim', texto='Ae', info={})])
+        self.step('textos_origem/resumo.json')
+        self.step('referencias_nam/nam_references.json')
+
+    def step(self, rel):
+        p = self.out / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({'_provenance': {'source': {'rom_sha256': self.sha}}}), encoding='utf-8')
+
+    def extraction(self, font=True):
+        ext = self.root / 'ext'
+        (ext / 'rom').mkdir(parents=True)
+        (ext / 'manifesto.json').write_text(json.dumps({'sha256': self.sha}), encoding='utf-8')
+        if font:
+            (ext / 'rom/F.NFTR').write_bytes(_FontTest().make_font())
+        return {'rom': str(ext / 'rom'), 'pak': str(ext / 'pak')}
+
+    def run_it(self, *opt, text='eA', source=True, fs=None, limits='checked', extra=None):
+        from kit import namecodes as N
+        po = self.root / 't.tsv'
+        src = f'\t{self.sha}' if source else ''
+        po.write_text('origem\tarquivo\tchave\ttraducao' + ('\tsource_sha256' if source else '') +
+                      f'\n{self.KEY[0]}\t{self.KEY[1]}\t{self.KEY[2]}\t{text}{src}\n', encoding='utf-8')
+        P = self.V.P
+        with mock.patch.object(self.V, 'SAIDA', self.out), mock.patch.object(P, 'FONTES', fs or {'rom': 'nowhere'}), \
+                mock.patch.object(P, 'ARQUIVOS_DE_FONTE', ('rom/F.NFTR',) + (extra or ()), create=True), \
+                mock.patch.object(P, 'ROM_ORIGINAL', '', create=True), \
+                mock.patch.object(P, 'FONTES_DO_TEXTO', None, create=True), \
+                mock.patch.object(P, 'LARGURAS', [('all', lambda f, r: True, 'F.NFTR')], create=True), \
+                mock.patch.object(self.V, 'conferir_extracao', lambda fs: dict(extra=[], missing=[])), \
+                mock.patch.object(self.V.namecodes, 'name_limits', lambda *a: N.NameLimits(limits, 'why' * (limits != 'checked'))), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.V.run([str(po), *opt])
+        return json.loads((self.out / 'validacao/resumo.json').read_text(encoding='utf-8'))
+
+    def test_without_rom_and_extraction_only_the_text_was_read(self):
+        r = self.run_it(limits='unavailable')
+        self.assertEqual((r['status'], r['level']), ('ok', []))
+        self.assertEqual(r['checks']['texts'], 'ok')
+        for c in ('provenance', 'fonts', 'widths', 'name_limits', 'dry_run'):
+            self.assertTrue(r['checks'][c].startswith('not run'), (c, r['checks'][c]))
+            self.assertIn(c, r['not_checked'])
+        self.assertIn('structural', r['not_checked'])
+
+    def test_complete_text_and_structural(self):
+        r = self.run_it(fs=self.extraction())
+        self.assertEqual(r['level'], ['text', 'structural'], r['checks'])
+        self.assertEqual([c for c, s in r['checks'].items() if s != 'ok'], ['dry_run'])
+
+    def test_every_gap_takes_the_level_away(self):
+        fs = self.extraction()
+        for kw, opt, level, check in (
+                ({}, ['--no-fonts'], ['structural'], 'fonts'), ({}, ['--no-widths'], ['structural'], 'widths'),
+                (dict(limits='incompatible'), [], ['structural'], 'name_limits'),
+                (dict(limits='corrupt'), [], ['structural'], 'name_limits'),
+                (dict(extra=('rom/MISSING.NFTR',)), [], ['structural'], 'fonts'),
+                (dict(source=False), [], ['text'], 'provenance'),
+                (dict(text='$WW'), [], ['structural'], 'texts')):
+            r = self.run_it(*opt, fs=fs, **kw)
+            self.assertEqual(r['level'], level, (kw, opt, r['checks']))
+            self.assertNotEqual(r['checks'][check], 'ok')
+            self.assertIn(check, r['not_checked'])
+
+    def test_load_addresses(self):
+        from types import SimpleNamespace as NS
+        rom = NS(reg={'arm9': {'ram': 0x02000000}}, overlays={'9': [{'id': 0, 'ram': 0x02280000}]})
+        cfg = {'rom/sys/arm9.bin': dict(base=0x02000000), 'rom/sys/overlay9/overlay9_0000.bin': dict(base=0x02280000)}
+        self.assertEqual(self.V.check_addresses(NS(rom=rom), cfg), [])
+        rom.overlays['9'][0]['ram'] += 0x20
+        self.assertIn('0x02280020', self.V.check_addresses(NS(rom=rom), cfg)[0][3])
+        rom.overlays['9'] = []
+        self.assertIn('not in this ROM', self.V.check_addresses(NS(rom=rom), cfg)[0][3])
+
+    def test_other_source_is_not_structural(self):
+        fs = self.extraction()
+        self.sha = 'cd' * 32
+        self.step('textos_origem/resumo.json')
+        self.assertEqual(self.run_it(fs=fs)['checks']['provenance'], 'errors')
+        r = self.run_it('--allow-other-source', fs=fs)
+        self.assertTrue(r['checks']['provenance'].startswith('partial'))
+        self.assertEqual(r['level'], ['text'])
 
 
 if __name__ == '__main__':

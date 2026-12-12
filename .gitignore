@@ -68,6 +68,10 @@ output/
 !docs/img/*.png
 # backups, temporary and local files
 *.bak
+*.zip
+*.7z
+*.rar
+*.gz
 *.orig
 *.tmp
 *~

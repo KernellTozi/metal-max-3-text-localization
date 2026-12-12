@@ -1,8 +1,8 @@
 {
  "_provenance": {
   "tool": "04_codigos_e_medidas.py",
-  "toolkit_version": "1.0.0",
-  "generated_utc": "2026-12-12T00:17:59Z",
+  "toolkit_version": "1.0.1",
+  "generated_utc": "2026-12-12T00:54:59Z",
   "source": {
    "rom_sha256": "a22662355b6437727de54cb9ffb06284b5b9eea9e62a9e7b99806440de062ff5",
    "manifest_sha256": "2e87ef6188fac540ff1784c9aad25e81c54e00f3efcfbe89cbd7ee7c0e58692b",
@@ -29,7 +29,7 @@
   "chars_linha_moda": 2
  },
  "executavel": {
-  "registros": 1283,
+  "registros": 1268,
   "max_linhas_pagina": 17,
   "linhas_pagina_p99": 5,
   "linhas_pagina_moda": 1,

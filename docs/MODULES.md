@@ -27,6 +27,7 @@ Reliability words: see [TOOLS_MAP.md](TOOLS_MAP.md#tools-map-what-each-tool-need
 | `kit/patch.py` | BPS and VCDIFF (xdelta) make/apply | validated (second decoder in tests, `xdelta3` in CI) |
 | `kit/exerefs.py` | every kind of reference from code to a string address | validated (search) · hypothesis (base + offset) |
 | `kit/exepack.py` | replace executable strings in place, repack a run and move its pointers | validated · experimental in game |
+| `kit/audit.py` | what may be published: files, git index and untracked files checked with one set of rules | validated |
 | `kit/rombuild.py` | rebuild a DS ROM from replaced files (ARM9 BLZ, overlays, PAK members), placing files that grow | validated |
 | `kit/namecodes.py` | what `$nn12`, `$nc3`, `$ni5`… stand for, from the tables of the ARM9 | validated (tables) |
 | `textdoc/` | generic helpers: raw scans, records TSV, compression readers, pointers, `.pot` writer | validated |
@@ -126,11 +127,15 @@ print(ord('Z') in nftr.reachable(font2), nftr.advance(font2, ord('Z')))   # True
 ```python
 from kit import namecodes
 print(namecodes.LIMITS)                                # {'ne': 11, 'nw': 11, 'nt': 15}: characters that fit the buffer
-print(namecodes.name_limits({'rom': 'missing', 'pak': 'missing'}, {}))   # {} without the extracted files
+r = namecodes.name_limits({'rom': 'missing', 'pak': 'missing'}, {})
+print(r.status, '-', r.reason)                         # unavailable: nothing was verified
+print(namecodes.limit_message('A very long name', (11, '$ne1')))
 ```
 
 `namecodes.resolve({'rom': folder, 'pak': folder})` reads the tables of your extraction and returns the file and key
-behind every code ([CONTROL_CODES.md](CONTROL_CODES.md#names-by-number)).
+behind every code ([CONTROL_CODES.md](CONTROL_CODES.md#names-by-number)). It first checks that the code of your ARM9
+really refers to those tables, and raises `NameTableError` (`status`: `unavailable`, `incompatible`, `corrupt`) when it
+does not. `name_limits` gives the same answer as a status: only `checked` means that the limits are complete.
 
 ## Patches: `kit/patch.py`
 
@@ -164,7 +169,8 @@ print(report, pointers)                               # the run was laid out aga
 
 Before writing, `exepack` checks every string of the run against the bytes really found (address, original
 bytes, encoding, terminator, alignment, overlap), and refuses to move a string that any reference other than a
-direct pointer reaches. Limits: [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md).
+direct pointer reaches. `protected=[(file, start, end, what, pointers_allowed)]` names places that must not be written
+(`kit/translation.py` `exe_guard` lists those of this game). Limits: [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md).
 
 ## ROM rebuild: `kit/rombuild.py`
 

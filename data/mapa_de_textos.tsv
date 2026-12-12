@@ -479,7 +479,6 @@ executavel	rom	sys/arm9.bin	0x021074E4	0x1074E4	sim	18	1	1			8ec749910395
 executavel	rom	sys/arm9.bin	0x021074F2	0x1074F2	sim	12	1	1			c9b14951f4ef
 executavel	rom	sys/arm9.bin	0x021074FC	0x1074FC	sim	15	1	1			3a006af6d28b
 executavel	rom	sys/arm9.bin	0x02107CF6	0x107CF6	sim	93	1	1			6f25da65db07
-executavel	rom	sys/arm9.bin	0x0210A54C	0x10A54C	sim	7	1	1			820ed85954af
 executavel	rom	sys/arm9.bin	0x0210B3D6	0x10B3D6	sim	3	1	1			400805e5a9e2
 executavel	rom	sys/arm9.bin	0x0210B3DA	0x10B3DA	sim	3	1	1			1fa0519cfd09
 executavel	rom	sys/arm9.bin	0x0210B3DE	0x10B3DE	sim	3	1	1			dedb707d8398
@@ -565,20 +564,6 @@ executavel	rom	sys/arm9.bin	0x02112CC2	0x112CC2	sim	21	1	1			c68c4ce48fd2
 executavel	rom	sys/arm9.bin	0x02112D86	0x112D86	sim	24	1	1			8825b0eb7fc5
 executavel	rom	sys/arm9.bin	0x02112DBC	0x112DBC	sim	24	1	1			61bd31ed9d84
 executavel	rom	sys/arm9.bin	0x02112E82	0x112E82	sim	39	1	1			eb053dbfdcb4
-executavel	rom	sys/arm9.bin	0x0201730F	0x1730F	sim	8	1	2			e136205ac4d3
-executavel	rom	sys/arm9.bin	0x0201735B	0x1735B	sim	8	1	2			4d8c250ef4e8
-executavel	rom	sys/arm9.bin	0x0201774B	0x1774B	sim	8	1	2			3b21cb6543af
-executavel	rom	sys/arm9.bin	0x02017797	0x17797	sim	8	1	2			be0ae24b8dbb
-executavel	rom	sys/arm9.bin	0x020179C7	0x179C7	sim	8	1	2			6b8c002906aa
-executavel	rom	sys/arm9.bin	0x02017A0F	0x17A0F	sim	8	1	2			42582390db26
-executavel	rom	sys/arm9.bin	0x0201BC4B	0x1BC4B	sim	9	1	1			bdecf722a781
-executavel	rom	sys/arm9.bin	0x02022187	0x22187	sim	8	1	1			4e83ff594d41
-executavel	rom	sys/arm9.bin	0x02029749	0x29749	sim	7	1	1			1ebfa318fa41
-executavel	rom	sys/arm9.bin	0x0203ED3B	0x3ED3B	sim	7	1	1			79eaf62943f8
-executavel	rom	sys/arm9.bin	0x0203ED4D	0x3ED4D	sim	7	1	1			2d9cd4f95e32
-executavel	rom	sys/arm9.bin	0x020469DB	0x469DB	sim	7	1	1			121e4b3e0a88
-executavel	rom	sys/arm9.bin	0x02060B00	0x60B00	sim	11	1	1			26a53c50656d
-executavel	rom	sys/arm9.bin	0x020CCF2B	0xCCF2B	sim	7	1	1			e6281eed2628
 executavel	rom	sys/arm9.bin	0x020FBB98	0xFBB98	sim	16	1	1			bc85df7a48ab
 executavel	rom	sys/arm9.bin	0x020FBCBA	0xFBCBA	sim	37	1	1	%s		e496101e58ad
 executavel	rom	sys/arm9.bin	0x020FBCEF	0xFBCEF	sim	39	1	1			11475d177a5b

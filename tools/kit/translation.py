@@ -273,9 +273,10 @@ def check(entries, records, regex_codes: str | None = None, fonts: dict[str, set
           name_limits=None):
     """Problems as (level, file, key, message). fonts = {font file name: set of code points it can draw};
     font_rules = [(font file name, predicate(file, record), 'error'|'warning', reason)]; name_limits = {(file, key):
-    (characters, code)} of names that a control code inserts through a short buffer (kit/namecodes.py). Without rules every
+    (UTF-16 units, code)} of names that a control code inserts through a short buffer (kit/namecodes.py). Without rules every
     character must exist in at least one font. widths = callable(file, record, translation) -> [problems] or None."""
     from kit import codes as C
+    from kit.namecodes import limit_message
     probs = []
     seen = {}
     union = set().union(*fonts.values()) if fonts else set()
@@ -343,9 +344,9 @@ def check(entries, records, regex_codes: str | None = None, fonts: dict[str, set
         if widths is not None:
             probs += [(lv, f, key, m) for lv, m in widths(f, rec, tr)]
         lim = (name_limits or {}).get((f, k))
-        if lim and len(tr) > lim[0]:
-            probs.append(('warning', f, key, f'{len(tr)} characters: cut to {lim[0]} when a text inserts this name with '
-                                             f'{lim[1]} (buffer size of the game code)'))
+        msg = limit_message(tr, lim) if lim else None
+        if msg:
+            probs.append(('warning', f, key, msg))
         if tr == '':
             probs.append(('error', f, key, 'empty translation (would delete the string)'))
     return probs
@@ -367,6 +368,17 @@ def _read_field(d, pos, width):
 
 def _unpack(stored):
     return (lz.unpack_ncps(stored), True) if stored[:4] == b'NCPS' else (stored, False)
+
+
+def exe_guard(files, nam_refs) -> list:
+    """Places of the executables that hold numbers, for kit/exepack.py: the fields with offsets of the .NAM pools (this
+    build may change them too) and the tables of the name codes. No string and no pointer may be written over them."""
+    from kit import namecodes
+    out = [(tb['file'], tb['first'] + tb['stride'] * i, tb['first'] + tb['stride'] * i + (2 if tb['width'] == 'u16' else 4),
+            f'offset table of {pool}', False)
+           for pool, ref in nam_refs.items() if not pool.startswith('_')
+           for tb in ref['tables'] if tb['file'] in files for i in range(tb['count'])]
+    return out + (namecodes.protected(files[namecodes.ARM9]) if namecodes.ARM9 in files else [])
 
 
 def plan(build, entries, records, nam_refs: dict, allow_suspicious=False, exe_cfg=None, allow_exe_repack=False):
@@ -408,9 +420,12 @@ def plan(build, entries, records, nam_refs: dict, allow_suspicious=False, exe_cf
                         files[k2] = build.get(k2)
                     except KeyError:
                         continue
+            notes = []
             try:
                 new_files, rep, n_ptr = exepack.repack_program(files, {k2: exe_cfg[k2]['base'] for k2 in files},
-                                                               records, ch, allow=allow_exe_repack)
+                                                               records, ch, allow=allow_exe_repack,
+                                                               protected=exe_guard(files, nam_refs),
+                                                               notes=notes)
             except exepack.RepackError as e:
                 raise ValueError(str(e))
             for k2, d2 in new_files.items():
@@ -418,6 +433,8 @@ def plan(build, entries, records, nam_refs: dict, allow_suspicious=False, exe_cf
             for f, changes in ch.items():
                 report.append(dict(file=f, strings=len(changes), strategy='in place' + (' + run repack' if rep else ''),
                                    runs_repacked=sum(1 for r in rep if r['file'] == f)))
+            if notes:
+                report.append(dict(file=f'program {g}', warnings=notes))
             if rep:
                 report.append(dict(file=f'program {g}', runs_repacked=len(rep), pointers_rewritten=n_ptr,
                                    files_changed=sorted(new_files)))

@@ -229,7 +229,9 @@ class Build:
                                 for b in self.rom.arquivos):
                     freed.append((a['ini'], nxt))
         if sizes:
-            place = place_files(sizes, old_used, len(self.data), freed)
+            # what follows the used area and is not padding is written again after everything: keep its room
+            limit = len(self.data) - (len(tail) if len(set(tail)) > 1 else 0)
+            place = place_files(sizes, old_used, limit, freed)
             del out[old_used:]
             for a0, z0 in freed:
                 if any(a0 <= s < z0 for s in place.values()):       # this room is used again: clear the old file

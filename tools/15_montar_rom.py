@@ -130,8 +130,9 @@ def main():
                 if X.apply_vcdiff(original, staged['xdelta'].read_bytes()) != data:
                     raise ValueError('VCDIFF patch does not reproduce the ROM')
                 checks['xdelta_applies'] = 'ok (built-in decoder)'
-            checks['levels'] = ['text', 'structural', 'dry_run', 'build'] + (['patches_verified'] if len(checks) > 1 else [])
-            checks['not_checked'] = ['gameplay (only a person playing can confirm it)']
+            checks['levels'] = list(ctx['level']) + ['dry_run', 'build'] + (['patches_verified'] if len(checks) > 1 else [])
+            checks['not_checked'] = [x for x in ('text', 'structural') if x not in ctx['level']] + [
+                'gameplay (only a person playing can confirm it)']         # why: saida/validacao/resumo.json 'checks'
             if 'preview' in outs:
                 _png([rows for _, _, rows in ctx['previews']], staged['preview'])
             from comum import proveniencia

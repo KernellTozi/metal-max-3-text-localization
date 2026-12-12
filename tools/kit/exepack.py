@@ -20,6 +20,18 @@ A run is repacked only when all of this holds (otherwise the build stops and nam
 - in an overlay, every pointer to the run is in that same overlay (overlays share one address range, so a pointer
   from elsewhere could mean another overlay);
 - no string of the run is flagged as suspicious (may be data); the run uses one encoding.
+
+Operations that could write over each other are compared BEFORE anything is written (`Ledger`). The build stops when
+- a pointer to rewrite lies inside bytes that this build also writes (another run, a string changed in place);
+- a pointer to rewrite lies inside the bytes of ANY exported string: that is text that looks like an address;
+- a pointer to rewrite crosses a field of `protected` (offset tables of the .NAM pools, number tables of the name
+  codes): those bytes are numbers, and the build may change them too;
+- a string or a run crosses a protected table, or a run crosses another one.
+After writing, every byte outside the allowed ranges is compared with the original, and every string that was moved is
+read again through each of its pointers.
+A string changed in place whose middle is the target of a direct pointer is only reported (`notes`): on this game all
+the cases found look like coincidences, but a shared end of a string would look the same.
+
 Residual risk (HYPOTHESIS, not verified without gameplay): a u32 that equals a string address by coincidence and is
 not a pointer would be changed too; code that reaches a string by base + offset of an earlier string is not seen.
 The run keeps its total size, so nothing else in the file moves.
@@ -138,17 +150,62 @@ def run_blockers(prog: Program, key, data, base, items, text_spans=None):
     return out
 
 
-def repack_program(files: dict, cfg: dict, records: dict, changes: dict, allow=True):
+class Ledger:
+    """The ranges that a build writes in one program: [(file, start, end, what)]. add() refuses an overlap."""
+
+    def __init__(self, protected=()):
+        self.items = []
+        self.protected = list(protected)             # (file, start, end, what, True = pointers: they may be rewritten)
+
+    @staticmethod
+    def _hit(items, f, a, b):
+        return next((x for x in items if x[0] == f and x[1] < b and a < x[2]), None)
+
+    def text(self, f, a, b, what):
+        x = self._hit(self.protected, f, a, b)
+        if x:
+            raise RepackError(f'{f} 0x{a:X}..0x{b:X} ({what}) crosses a protected table: {x[3]} at 0x{x[1]:X}')
+        self._add(f, a, b, what)
+
+    def pointer(self, f, a, what):
+        x = self._hit([x for x in self.protected if not x[4]], f, a, a + 4)
+        if x:
+            raise RepackError(f'{f}@0x{a:X}: {what} crosses a protected table: {x[3]} at 0x{x[1]:X}')
+        self._add(f, a, a + 4, what)
+
+    def _add(self, f, a, b, what):
+        x = self._hit(self.items, f, a, b)
+        if x:
+            raise RepackError(f'{f}: {what} at 0x{a:X} falls in bytes that this build also changes: {x[3]} '
+                              f'(0x{x[1]:X}..0x{x[2]:X})')
+        self.items.append((f, a, b, what))
+
+
+def _middle_pointers(prog, key, base, a, b, unit, in_text):
+    """Addresses inside the string a..b (not its start, at a character boundary) that a direct pointer holds."""
+    return [(v, h) for v in range(base + a + unit, base + b, unit) for h in prog.direct.get(v, ())
+            if not in_text(h) and (h[0] == key or 'overlay9_' not in key)]
+
+
+def repack_program(files: dict, cfg: dict, records: dict, changes: dict, allow=True, protected=(),
+                   notes: list | None = None):
     """files = {key: bytes} of every executable of ONE program; cfg = {key: base}; records/changes per key.
     Strings that fit stay in place; runs holding a string that does not fit are laid out again.
+    protected = [(file, start, end, what, pointers allowed)]; notes (a list) receives remarks that do not stop.
     Returns ({key: new bytes}, report, pointers rewritten). Raises RepackError naming the blocker."""
     prog = Program([(k, d, cfg[k]) for k, d in files.items()])
     out = {k: bytearray(d) for k, d in files.items()}
     all_spans = {k: string_spans(records.get(k, {})) for k in files}
     text_spans = {k: [(a, b) for a, b, _, _ in sp] for k, sp in all_spans.items()}
     report = []
-    patches = {}                               # (file, pos) -> (old value, new value)
-    rewritten = []                             # (file, start, end) of repacked runs
+    patches = {}                               # (file, pos) -> (old value, new value, key of the string)
+    moved_text = {}                            # (file, pos) -> (file, offset, bytes) that it must lead to
+    ledger = Ledger(protected)
+
+    def in_text(holder):
+        sp = text_spans.get(holder[0], ())
+        i = bisect.bisect_right(sp, (holder[1] + 3, float('inf'))) - 1
+        return i >= 0 and sp[i][0] < holder[1] + 4 and holder[1] < sp[i][1]
     for key, ch in changes.items():
         base, data = cfg[key], files[key]
         spans = all_spans[key]
@@ -173,6 +230,12 @@ def repack_program(files: dict, cfg: dict, records: dict, changes: dict, allow=T
                 for a, b, k, r in items:
                     if k in mine:
                         nb = new_bytes[k]
+                        ledger.text(key, a, b, f'string {k}')
+                        mid = _middle_pointers(prog, key, base, a, b, _codec(_enc(r))[1], in_text)
+                        if mid and notes is not None:
+                            v, h = mid[0]
+                            notes.append((key, k, f'{h[0].rsplit("/", 1)[-1]}@0x{h[1]:X} holds 0x{v:08X}, an address in '
+                                                  f'the middle of this string (coincidence, or a shared end): check in game'))
                         out[key][a:b] = nb + b'\0' * (b - a - len(nb))
                 continue
             if not allow:
@@ -197,17 +260,41 @@ def repack_program(files: dict, cfg: dict, records: dict, changes: dict, allow=T
                 raise RepackError(f'{key} run at 0x{base + start:08X}: {pos - start} bytes needed, '
                                   f'{end - start} available (shorten other strings of the run)')
             out[key][start:end] = buf + b'\0' * (end - pos)
-            rewritten.append((key, start, end))
-            for a, na in moved:
+            ledger.text(key, start, end, f'run of strings at 0x{base + start:08X}')
+            where = dict(moved)
+            for a, _, k, _ in items:
+                na = where.get(a, a)
                 for hk, hp in prog.direct[base + a]:
-                    patches[(hk, hp)] = (base + a, base + na)
+                    if na != a:
+                        patches[(hk, hp)] = (base + a, base + na, k)
+                    moved_text[(hk, hp)] = (key, na, new_bytes[k] + b'\0' * z)
             report.append(dict(file=key, run=f'0x{base + start:08X}', strings=len(items), moved=len(moved),
                                bytes_used=pos - start, bytes_available=end - start))
-    for (hk, hp), (old, new) in patches.items():
-        if any(hk == k and a <= hp < b for k, a, b in rewritten):
-            raise RepackError(f'{hk}@0x{hp:X}: a pointer lies inside a repacked run (string bytes that look like '
-                              f'an address): refused')
+    for (hk, hp), (old, new, k) in sorted(patches.items()):           # all the checks first, then the writing
+        if in_text((hk, hp)):
+            raise RepackError(f'{hk}@0x{hp:X}: the value that looks like a pointer to {k} lies inside the text of an '
+                              f'exported string: refused')
         if struct.unpack_from('<I', files[hk], hp)[0] != old:
             raise RepackError(f'{hk}@0x{hp:X}: pointer value changed unexpectedly')
+        ledger.pointer(hk, hp, f'a pointer to {k}')
+    for (hk, hp), (old, new, k) in patches.items():
         struct.pack_into('<I', out[hk], hp, new)
+    _verify(files, cfg, out, ledger, moved_text)
     return {k: bytes(v) for k, v in out.items() if bytes(v) != files[k]}, report, len(patches)
+
+
+def _verify(files, cfg, out, ledger, moved_text):
+    for f, d in files.items():
+        if len(out[f]) != len(d):
+            raise RepackError(f'{f}: the size changed')
+        cur = 0
+        for _, a, b, _ in sorted(x for x in ledger.items if x[0] == f):
+            if out[f][cur:a] != d[cur:a]:
+                raise RepackError(f'{f}: unexpected change between 0x{cur:X} and 0x{a:X}')
+            cur = max(cur, b)
+        if out[f][cur:] != d[cur:]:
+            raise RepackError(f'{f}: unexpected change after 0x{cur:X}')
+    for (hk, hp), (key, pos, want) in moved_text.items():
+        v = struct.unpack_from('<I', out[hk], hp)[0] - cfg[key]
+        if v != pos or bytes(out[key][v:v + len(want)]) != want:
+            raise RepackError(f'{hk}@0x{hp:X}: does not lead to its string after the change')

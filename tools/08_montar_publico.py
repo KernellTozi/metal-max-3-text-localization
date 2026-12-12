@@ -19,12 +19,23 @@ import re
 import shutil
 import sys
 from comum import P, SAIDA, RAIZ, FERR
+from kit import audit as A
 from textdoc import registros as R
 from textdoc.alfabetos import PERFIS
 
 PUB = RAIZ / 'repositorio'
 TXT = RAIZ / (RAIZ.name.replace('_TEXTOS', '') + '_texto_original')
 ABREVIA = re.compile(r'\(.*\)$')
+
+
+def sincronizar(de, para, manter=()) -> list:
+    """Copia a pasta por cima e devolve o que existe só no destino (sobras). Nada é apagado automaticamente."""
+    novos = {f.relative_to(de).as_posix() for f in de.rglob('*') if f.is_file() and '__pycache__' not in f.parts}
+    for rel in sorted(novos):
+        (para / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(de / rel, para / rel)
+    velhos = {f.relative_to(para).as_posix() for f in para.rglob('*') if f.is_file() and '__pycache__' not in f.parts}
+    return [str(para / x) for x in sorted(velhos - novos - set(manter))]
 
 
 def copiar_json(de, para):
@@ -72,9 +83,7 @@ def main():
         if (RAIZ / extra).exists():
             shutil.copy2(RAIZ / extra, dados / Path(extra).name)
     dst = PUB / 'tools'
-    if dst.exists():
-        shutil.rmtree(dst)
-    shutil.copytree(FERR, dst, ignore=shutil.ignore_patterns('__pycache__'))
+    sobras = sincronizar(FERR, dst, {'projeto.py', 'leitores.py'})
     for n in ('projeto.py', 'leitores.py'):
         # caminhos locais (pastas do jogo no seu disco) não vão para o público
         txt = (RAIZ / n).read_text(encoding='utf-8')
@@ -92,37 +101,15 @@ def main():
         if t2 != t:
             f.write_text(t2, encoding='utf-8', newline='\n')
     # pacote do texto original (local)
-    if TXT.exists():
-        shutil.rmtree(TXT)
-    shutil.copytree(SAIDA / 'textos_origem', TXT / 'texts')
+    locais = sincronizar(SAIDA / 'textos_origem', TXT / 'texts')
     if (SAIDA / 'locale').exists():
-        shutil.copytree(SAIDA / 'locale', TXT / 'locale')
-    # conferência final
-    ruins = []
-    for f in PUB.rglob('*'):
-        rel = f.relative_to(PUB).as_posix()
-        if not f.is_file() or rel in getattr(P, 'PUBLICO_PODE_TER_ORIGEM', ()) or rel.startswith('tools/textdoc/'):
-            continue
-        # dados, docs e ferramentas: nenhum caractere do idioma de origem (as regex do núcleo ficam de fora)
-        if f.suffix in ('.tsv', '.json', '.csv', '.md', '.py') and forte.search(f.read_text(encoding='utf-8', errors='ignore')):
-            ruins.append(rel)
-    proibidas = [re.compile(x, re.I) for x in getattr(P, 'PROIBIDO_PUBLICO', ())]
-    for f in PUB.rglob('*'):
-        if f.is_file() and f.suffix in ('.py', '.md', '.tsv', '.json', '.svg', '.txt'):
-            t = f.read_text(encoding='utf-8', errors='ignore')
-            for rx in proibidas:
-                if rx.search(t):
-                    ruins.append(f'{f.relative_to(PUB).as_posix()} ({rx.pattern})')
-    # tipos de arquivo que nunca podem ir para o público (ROM, dados do jogo, traduções, patches, imagens extraídas)
-    tipos_proibidos = {'.nds', '.srl', '.bin', '.pak', '.nftr', '.nut', '.msg', '.nam', '.set', '.arr', '.ncgr',
-                       '.ncbr', '.nclr', '.nscr', '.tex', '.sdat', '.po', '.pot', '.mo', '.bps', '.ips', '.xdelta', '.vcdiff', '.png',
-                       '.bmp', '.gif', '.bak', '.tmp'}
-    for f in PUB.rglob('*'):
-        rel = f.relative_to(PUB).as_posix()
-        if f.is_file() and f.suffix.lower() in tipos_proibidos and not rel.startswith('docs/img/'):
-            ruins.append(f'{rel} (tipo de arquivo proibido)')
-        if f.is_file() and f.stat().st_size > 5_000_000:
-            ruins.append(f'{rel} (arquivo grande demais para o repositório)')
+        locais += sincronizar(SAIDA / 'locale', TXT / 'locale')
+    for x in locais:
+        print('sobra no pacote local (versão anterior):', x)
+    # conferência final: as MESMAS regras do teste público (kit/audit.py), mais os termos proibidos do projeto
+    r = A.audit(PUB, [re.compile(x, re.I) for x in getattr(P, 'PROIBIDO_PUBLICO', ())])
+    ruins = r['problems'] + [f'{x}: sobra de uma versão anterior (apague à mão se não for sua)' for x in sobras]
+    print('estado do repositório:', r['state'])
     print('mapa:', len(mapa), 'linhas; pacote de texto em', TXT)
     if ruins:
         print('CONFERÊNCIA FALHOU — não publique. Problemas:')

@@ -1,11 +1,11 @@
 # Strings in the executables: references and relocation
 
-The game program has 1,283 strings outside the data files:
+The game program has 1,268 strings outside the data files:
 
 | Program file | Strings | Encoding |
 |---|---:|---|
-| ARM9 (main executable, BLZ-compressed) | 629 | UTF-16LE: character and place names, menus, messages |
-| ARM9 | 648 | Shift-JIS: sound test list, script interpreter errors, debug, kinds of shops |
+| ARM9 (main executable, BLZ-compressed) | 628 | UTF-16LE: character and place names, menus, messages |
+| ARM9 | 634 | Shift-JIS: sound test list, script interpreter errors, debug, kinds of shops |
 | ARM9 overlays 1, 2, 3 (all load at `0x022802E0`) | 1 + 4 + 1 | UTF-16LE: minigame messages |
 
 They are exported by `tools/02_exportar.py` (category `executavel`). `tools/05_verificacao_profunda.py` tells how
@@ -25,8 +25,8 @@ looks for:
 | `inside_block` | no reference to *A*; the first string of its contiguous block is referenced: base + offset, or a fixed-size record | no |
 | `none` | nothing found | no |
 
-Result on the Japanese ROM (step 05): **1,244 `direct`, 3 `inside_block`, 36 `none`.** 1 of the 1,244 strings also
-has another kind of reference (step 05 column `todos_os_tipos`); it is never moved. The 39 strings without a direct
+Result on the Japanese ROM (step 05): **1,244 `direct`, 3 `inside_block`, 21 `none`.** 1 of the 1,244 strings also
+has another kind of reference (step 05 column `todos_os_tipos`); it is never moved. The 24 strings without a direct
 reference carry `info.referencia = sem_ponteiro_direto` in the export.
 
 A string that has no pointer the tools can find **is not proven unused**. It can be reached by an address computed
@@ -68,8 +68,18 @@ A run is **never** laid out again when:
 4. it is in an overlay and a pointer to it is in another overlay. All overlays load at the same address, so that
    pointer may belong to a different overlay;
 5. there are non-zero bytes between its strings, or it mixes encodings;
-6. a pointer word that would be rewritten lies inside a run being rewritten (string bytes that look like an
-   address).
+6. a pointer word that would be rewritten lies inside the text of **any** exported string (text that looks like an
+   address), or inside bytes that the same build writes for another reason: another run, a string changed in place;
+7. a run, a string or a pointer word crosses a table of numbers that the tools know: the offset tables of the `.NAM`
+   pools, which the same build may update, and the tables and buffer sizes of the name codes. The two tables of
+   pointers to names (`$nn`, `$nc`) may be rewritten, because they hold real pointers.
+
+All of this is checked before the first byte is written (`Ledger` in `kit/exepack.py`). Afterwards every byte outside
+the allowed ranges is compared with the original, and each moved string is read again through each of its pointers.
+
+A string changed **in place** whose middle is the target of a pointer is written, with a warning of step 14: nothing
+moves, but if two strings share their end, the other one changes too. The only case in a UTF-16 string of the ARM9
+(`0x021002C4`) looks like a pair of numbers that happens to be an address (hypothesis).
 
 Not done on purpose:
 
@@ -106,7 +116,8 @@ On the Japanese ROM, part C of `tools/16_ida_e_volta.py` does the following:
 | ROM rebuilt (ARM9 BLZ into its original size), files read back identical | yes |
 
 Synthetic tests: `tools/testes/test_exepack.py` (fits in place, needs the flag, run laid out again, no room, pointer
-into the middle, suspicious string, no pointer), `tools/testes/test_consolidation.py` (a direct pointer plus an
+into the middle, suspicious string, no pointer, text that looks like a pointer, protected tables, a run and a string
+in place in one build, the final comparison), `tools/testes/test_consolidation.py` (a direct pointer plus an
 ARM `ADR` to the same string, Thumb look-alikes inside text, mixed encodings, original bytes, terminator, alignment,
 overlap, characters that the encoding cannot hold) and `tools/testes/test_readers.py` (strings that follow a field or
 an ASCII name, full-width text).

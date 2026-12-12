@@ -14,7 +14,7 @@ text box must stay exactly as it is:
 | condition   | `$?s(…)`, `$?m(…)`, `$?r(…)`, `$?rN/D(…)` | same conditions per page (any position), same option count, same N/D; **each branch keeps its own variables and nested conditions, in branch order** |
 | variable    | `$_0…$_9 $_I $_K $_M $_N`, `$nnN` `$ncN`, | outside conditions/choices: same multiset per page (any position, any order); inside a branch or option: same multiset in THAT branch |
 |             | `$niN` `$neN` `$nwN` `$ntN` `$npN` `$nmN` `$nu`, `$BN $BI $BD` |                                                         |
-| printf      | `%d %s %5g %ls %.1f %x …`                 | same sequence (printf fills them left to right)         |
+| printf      | `%d %s %5g %ls %.1f %x …`                 | same sequence (printf fills them left to right), each one in the same branch or option (or outside) as in the original |
 
 Arguments of choices and conditions are text: they are parsed recursively (a condition can hold variables and other
 conditions; one original line nests five `$?r`). Each condition is compared as a tree: `$?s($_0,$_1)` and
@@ -76,10 +76,14 @@ def _split_args(t: str, i: int):
 
 
 def _branch(t: str, page: Page, printf: bool, depth: int):
-    """Parse one option/branch; its variables and conditions stay inside it: returns its tree."""
+    """Parse one option/branch: returns its tree (variables, conditions, printf formats in order, other codes). What
+    is inside a branch is shown only when the game takes that branch, so it must stay in it."""
     sub = Page()
+    np, nc, ne = len(page.printf), len(page.control), len(page.errors)
     _parse_into(t, page, printf, depth, sub.variables, sub.conditions)
-    return (tuple(sorted(sub.variables.items())), tuple(sorted(sub.conditions.items(), key=repr)))
+    other = [x[1] for x in page.control[nc:]] + [e for e in page.errors[ne:] if e.startswith('unknown code')]
+    return (tuple(sorted(sub.variables.items())), tuple(sorted(sub.conditions.items(), key=repr)),
+            tuple(page.printf[np:]), tuple(sorted(other)))
 
 
 def _parse_into(t: str, page: Page, printf: bool, depth: int, variables=None, conditions=None):
@@ -134,16 +138,16 @@ def _parse_into(t: str, page: Page, printf: bool, depth: int, variables=None, co
                 continue
         m = STRAY.match(t, i)
         if m:
-            page.errors.append(f'unknown code {t[i:i + 4]!r}')
+            page.errors.append(f'unknown code {m.group(0)!r}')     # only the code: what follows may be text
         i += 1
 
 
 def tree_text(tree) -> str:
     """Readable form of a branch tree: '$_0 $?s(... | ...)'."""
-    vs, cs = tree
+    vs, cs, fmts, other = tree
     parts = [f'{v}' + (f'x{n}' if n > 1 else '') for v, n in vs]
     parts += [cond_text(c) + (f'x{n}' if n > 1 else '') for c, n in cs]
-    return ' '.join(parts) or '-'
+    return ' '.join(parts + list(fmts) + list(other)) or '-'
 
 
 def cond_text(cond) -> str:
@@ -173,12 +177,12 @@ def compare(original: str, translation: str, printf: bool | None = None) -> list
     out = []
     if len(a) != len(b):
         return [f'{len(b)} pages instead of {len(a)} ({{END TEXTBOX}} count)']
-    orig_errors = {e for p in a for e in p.errors}
     for n, (pa, pb) in enumerate(zip(a, b)):
         where = f'page {n + 1}: ' if len(a) > 1 else ''
-        for e in pb.errors:
-            if e not in orig_errors:
-                out.append(where + e)
+        # what the original itself has (a code this parser does not know) may stay, in its page and once; leaving it out
+        # is allowed, because the only case in the game is a typing mistake (inside a branch it must stay: see _branch)
+        had, has = collections.Counter(pa.errors), collections.Counter(pb.errors)
+        out += [where + e for e in (has - had)]
         if pa.control != pb.control:
             out.append(where + f'window/pause/choice codes changed: {_fmt(pa.control)} -> {_fmt(pb.control)}')
         if pa.variables != pb.variables:

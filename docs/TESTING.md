@@ -17,18 +17,18 @@ ROM, game file or translation is used: every fixture is built inside the tests.
 
 | File | What it covers |
 |---|---|
-| `test_kit.py` | Writers:<ul><li>`.MSG`: keys, identical rebuild, longer text, both indexes (`LABL` and `TCRC`) moved together, `NPCT` references, refusals;</li><li>`.NAM`: in place, append, repack, padding;</li><li>`.SET`, `STAFF_LIST.ARR`, `.NUT`, banner, executable slots.</li></ul>Containers and formats:<ul><li>LZ11/`NCPS`, BLZ to an exact size;</li><li>PAK;</li><li>name codes (`$nn003` = `$nn3`);</li><li>NFTR glyphs;</li><li>`.po` reading.</li></ul> |
-| `test_validation.py` | TSV import:<ul><li>UTF-8, UTF-8 with BOM, UTF-16 with BOM;</li><li>accents, real line breaks inside quoted cells, `\0` pages, backslashes;</li><li>duplicate keys, invalid keys, empty cells, `<!empty>`;</li><li>a changed original, missing or renamed headers, spreadsheet quoting.</li></ul>Control codes:<ul><li>window sequence, choices, nested conditions;</li><li>substitutions reordered (allowed);</li><li>printf order (refused);</li><li>unknown codes.</li></ul>Fonts and widths:<ul><li>missing glyph per font;</li><li>a line wider than the screen;</li><li>a warning above the group limit and after a substitution;</li><li>only a warning when the font of the text is a guess.</li></ul>Reports and builds:<ul><li>reports rewritten with provenance;</li><li>step 15 refuses an existing output and the original ROM.</li></ul> |
-| `test_readers.py` | <ul><li>dialogue labels read from the file;</li><li>executable strings that follow a data field or an ASCII name, full-width text, strings with no pointer;</li><li>pairing of 2D screens and tile sets.</li></ul> |
+| `test_kit.py` | Writers:<ul><li>`.MSG`: keys, identical rebuild, longer text, both indexes (`LABL` and `TCRC`) moved together, `NPCT` references, refusals;</li><li>`.NAM`: in place, append, repack, padding;</li><li>`.SET`, `STAFF_LIST.ARR`, `.NUT`, banner, executable slots.</li></ul>Containers and formats:<ul><li>LZ11/`NCPS`, BLZ to an exact size;</li><li>PAK;</li><li>name codes (`$nn003` = `$nn3`), their limits, and a status for each way their tables can fail;</li><li>NFTR glyphs;</li><li>`.po` reading.</li></ul> |
+| `test_validation.py` | TSV import:<ul><li>UTF-8, UTF-8 with BOM, UTF-16 with BOM;</li><li>accents, real line breaks inside quoted cells, `\0` pages, backslashes;</li><li>duplicate keys, invalid keys, empty cells, `<!empty>`;</li><li>a changed original, missing or renamed headers, spreadsheet quoting.</li></ul>Control codes:<ul><li>window sequence, choices, nested conditions;</li><li>substitutions reordered (allowed);</li><li>printf order, printf moved to another branch (refused);</li><li>unknown codes doubled or moved.</li></ul>Fonts and widths:<ul><li>missing glyph per font;</li><li>a line wider than the screen;</li><li>a warning above the group limit and after a substitution;</li><li>only a warning when the font of the text is a guess.</li></ul>Reports and builds:<ul><li>reports rewritten with provenance;</li><li>step 14 names only the levels it reached (no ROM, no extraction, `--no-fonts`, `--no-widths`, missing font, unknown provenance);</li><li>load addresses against the ROM;</li><li>step 15 refuses an existing output and the original ROM.</li></ul> |
+| `test_readers.py` | <ul><li>dialogue labels read from the file;</li><li>executable strings that follow a data field or an ASCII name, full-width text, strings with no pointer;</li><li>machine code that looks like a short text, a pointer into the middle of a text;</li><li>offsets reviewed by hand hold only for the same bytes;</li><li>pairing of 2D screens and tile sets.</li></ul> |
 | `test_graphics.py` | <ul><li>`.TEX` formats 1–7 and 4×4, with raw, LZ11 and RLE chunks;</li><li>PNG reader and writer;</li><li>screens: identity, flips, appended tiles, refusal past the end of the tile set;</li><li>tile sheets, palettes, extended palettes, linear bitmaps;</li><li>the whole export → edit → import command: nothing edited gives nothing rebuilt; a sheet and its screen edited together are refused.</li></ul> |
-| `test_exepack.py` | executable strings in place, relocation inside a run with pointers rewritten, and every blocker |
+| `test_exepack.py` | executable strings in place, relocation inside a run with pointers rewritten, every blocker, and writes that would cross each other (text that looks like a pointer, protected tables, a run and a string in place) |
 | `test_patches.py` | <ul><li>BPS and VCDIFF made by the toolkit and decoded by a second decoder written separately from the format documents (RFC 3284, with address caches and the default code table);</li><li>hand-made vectors;</li><li>a patch larger than one VCDIFF window;</li><li>`xdelta3 -d` when installed;</li><li>a made-up ROM: changed files placed in the room they free, without passing the original size.</li></ul> |
 | `test_translator_tools.py` | progress, repeated translations, glossary file and check, speaker inference |
 | `test_consolidation.py` | Safety rules of the build:<ul><li>a string with a direct pointer and an `ADR`; Thumb look-alikes inside text;</li><li>mixed encodings; original bytes, terminator, alignment, overlap, unencodable characters;</li><li>substitutions swapped between the options of a choice;</li><li>widest branch with substitutions;</li><li>optional TSV provenance (column, side file, conflicts, plain TSV);</li><li>mixed or leftover extractions, step 00 refusal;</li><li>stale reports after an error; all-or-nothing delivery of step 15.</li></ul> |
 | `test_docs_examples.py` | every `python` example of [MODULES.md](MODULES.md) runs |
-| `test_repository.py` | The publication audit, inside the public repository only, on the files git would commit:<ul><li>`.gitignore` blocks every game-file extension and the output folders;</li><li>no game files, ROMs, patches or images outside `docs/img/`;</li><li>no Japanese characters, local paths or e-mail addresses;</li><li>every relative Markdown link resolves.</li></ul>Also: empty reports with provenance. |
+| `test_repository.py` | The publication audit, inside the public repository only, with the rules of `kit/audit.py` (the same that step 08 uses): tracked files, files git would add, and the content of the index:<ul><li>`.gitignore` blocks every game-file extension and the output folders;</li><li>no game files, ROMs, patches or images outside `docs/img/`;</li><li>no Japanese characters, local paths, e-mail addresses or credentials; no binary file with a text name;</li><li>every relative Markdown link resolves.</li></ul>Also: the audit itself on small repositories made by the tests; empty reports with provenance. |
 
-Result of this version: 126 tests, run on Windows with Python 3.13.
+Result of this version: 144 tests, run on Windows with Python 3.13.
 
 - In a copy outside the repository, the publication-audit tests are skipped. Without the **xdelta3** program, its test is
   skipped.
@@ -45,9 +45,9 @@ python -X utf8 -B tools/16_ida_e_volta.py --rom="D:\dumps\mm3.nds"          # ab
 Everything happens in memory except a temporary extraction, deleted at the end. Result in
 `saida/ida_e_volta/resultado.json`.
 
-Result of 1.0.0 on the Japanese ROM: `ok: true`, 0 failures. Rebuild with no change identical; 237/237 text files
-identical; 175 `NCPS` members; 24,638 strings pseudo-translated, 20,179 read back right and 0 wrong (see below);
-6,725 `.NAM` reference fields followed; 50 executable runs relocated, 484 pointers followed (487 s). The new ROM has
+Result of 1.0.1 on the Japanese ROM: `ok: true`, 0 failures. Rebuild with no change identical; 237/237 text files
+identical; 175 `NCPS` members; 24,623 strings pseudo-translated, 20,164 read back right and 0 wrong (see below);
+6,725 `.NAM` reference fields followed; 50 executable runs relocated, 484 pointers followed (423 s). The new ROM has
 66,557,689 bytes: it still fits the 64 MiB of the original chip.
 
 | Part | Check | What it proves |
@@ -61,7 +61,7 @@ identical; 175 `NCPS` members; 24,638 strings pseudo-translated, 20,179 read bac
 
 ### Why "pseudo-translated" and "read back" give different numbers
 
-Part B pseudo-translates 24,638 strings: every text except 850 in development files, the 390 internal map IDs and
+Part B pseudo-translates 24,623 strings: every text except 850 in development files, the 390 internal map IDs and
 23 suspicious executable strings. They are checked in three ways, and `read_back_breakdown` in the result counts
 each:
 
@@ -75,17 +75,17 @@ On the Japanese ROM (`read_back_breakdown`):
 
 | How it is checked | Strings |
 |---|---:|
-| compared directly at their key (translated and untranslated) | 19,844 |
+| compared directly at their key (translated and untranslated) | 19,829 |
 | MSG speaker and window names, compared in order | 335 |
-| = "read back" | **20,179** |
+| = "read back" | **20,164** |
 | `.NAM` strings with a known reference, checked through 6,725 reference fields | 4,770 |
 | in development files, not part of the game | 562 |
 
-So 20,179 is not "24,638 minus failures": it counts a different set. Every pseudo-translated string is covered by
+So 20,164 is not "24,623 minus failures": it counts a different set. Every pseudo-translated string is covered by
 one of the rows above.
 
 The pseudo-translation keeps every code that the step 14 checks parse (choices with their parentheses and commas,
-substitutions, printf formats), and all 24,638 entries pass those checks before the build.
+substitutions, printf formats), and all 24,623 entries pass those checks before the build.
 
 ## 3. Graphics on your ROM
 

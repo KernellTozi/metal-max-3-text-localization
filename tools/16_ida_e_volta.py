@@ -67,7 +67,7 @@ def pseudo(t, rx, factor, alphabet):
     return r if r.strip(' \n\0') else alphabet[0]
 
 
-def exe_part(d, records, res, fails):
+def exe_part(d, records, res, fails, nam_refs=None):
     """Part C: relocation of executable strings inside their runs, checked through every pointer."""
     from kit import exepack as X
     from kit.exerefs import Program, runs
@@ -123,7 +123,9 @@ def exe_part(d, records, res, fails):
         if not changes:
             continue
         try:
-            new_files, rep, n_ptr = X.repack_program(files, cfg, records, dict(changes), allow=True)
+            # the same guard that steps 14 and 15 use
+            new_files, rep, n_ptr = X.repack_program(files, cfg, records, dict(changes), allow=True,
+                                                     protected=T.exe_guard(files, nam_refs or {}))
         except X.RepackError as e:
             fails.append(f'exe repack {g}: {e}')
             continue
@@ -381,7 +383,7 @@ def main():
         res['read_back_breakdown'] = dict(breakdown)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    exe_part(d, records, res, fails)
+    exe_part(d, records, res, fails, refs)
     res['failures'] = fails[:50]
     res['seconds'] = round(time.time() - t0, 1)
     res['ok'] = not fails and res['rom_identity']
