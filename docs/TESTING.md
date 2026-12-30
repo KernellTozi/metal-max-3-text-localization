@@ -29,7 +29,7 @@ ROM, game file or translation is used: every fixture is built inside the tests.
 | `test_docs_examples.py` | every `python` example of [MODULES.md](MODULES.md) runs |
 | `test_repository.py` | The publication audit, inside the public repository only, with the rules of `kit/audit.py` (the same that step 08 uses): tracked files, files git would add, and the content of the index:<ul><li>`.gitignore` blocks every game-file extension and the output folders;</li><li>no game files, ROMs, patches or images outside `docs/img/`;</li><li>no Japanese characters, local paths, e-mail addresses or credentials; no binary file with a text name;</li><li>every relative Markdown link resolves.</li></ul>Also: the audit itself on small repositories made by the tests; empty reports with provenance. |
 
-Result of this version: 161 tests, run on Windows with Python 3.13 (144 in 1.0.1).
+Result of this version: 163 tests, run on Windows with Python 3.13 (144 in 1.0.1).
 
 - In a copy outside the repository, the publication-audit tests are skipped. Without the **xdelta3** program, its test is
   skipped.
@@ -46,9 +46,9 @@ python -X utf8 -B tools/16_ida_e_volta.py --rom="D:\dumps\mm3.nds"          # ab
 Everything happens in memory except a temporary extraction, deleted at the end. Result in
 `saida/ida_e_volta/resultado.json`.
 
-Result of 1.1.0 on the Japanese ROM: `ok: true`, 0 failures. Rebuild with no change identical; 237/237 text files
-identical; 175 `NCPS` members; 24,650 strings pseudo-translated, 20,190 read back right and 0 wrong (see below);
-6,728 `.NAM` reference fields followed; 45 executable runs relocated, 486 pointers followed (508 s). The new ROM has
+Result of 1.1.1 on the Japanese ROM: `ok: true`, 0 failures. Rebuild with no change identical; 237/237 text files
+identical; 175 `NCPS` members; 24,659 strings pseudo-translated, 20,190 read back right and 0 wrong (see below);
+6,728 `.NAM` reference fields followed; 46 executable runs relocated, 491 pointers followed (440 s). The new ROM has
 66,557,689 bytes: it still fits the 64 MiB of the original chip.
 
 | Part | Check | What it proves |
@@ -62,8 +62,8 @@ identical; 175 `NCPS` members; 24,650 strings pseudo-translated, 20,190 read bac
 
 ### Why "pseudo-translated" and "read back" give different numbers
 
-Part B pseudo-translates 24,650 strings: every text except 850 in development files, the 390 internal map IDs and
-23 suspicious executable strings. They are checked in three ways, and `read_back_breakdown` in the result counts
+Part B pseudo-translates 24,659 strings: every text except 850 in development files, the 390 internal map IDs and
+14 suspicious executable strings. They are checked in three ways, and `read_back_breakdown` in the result counts
 each:
 
 1. **directly at their key:** read back from the new ROM and compared, together with every untranslated text;
@@ -82,11 +82,11 @@ On the Japanese ROM (`read_back_breakdown`):
 | `.NAM` strings with a known reference, checked through 6,728 reference fields | 4,771 |
 | in development files, not part of the game | 562 |
 
-So 20,190 is not "24,650 minus failures": it counts a different set. Every pseudo-translated string is covered by
+So 20,190 is not "24,659 minus failures": it counts a different set. Every pseudo-translated string is covered by
 one of the rows above.
 
 The pseudo-translation keeps every code that the step 14 checks parse (choices with their parentheses and commas,
-substitutions, printf formats), and all 24,650 entries pass those checks before the build.
+substitutions, printf formats), and all 24,659 entries pass those checks before the build.
 
 ## 3. Graphics on your ROM
 

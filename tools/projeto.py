@@ -163,6 +163,10 @@ EXE_RUIDO = {
     },
 }
 # Strings reais SEM ponteiro direto que o filtro automático recusa (revisadas à mão).
+# Textos de uma letra só que o leitor marcaria como suspeitos (podem ser dados), conferidos: são palavras do jogo.
+EXE_CONFIRMADOS = {
+    'rom/sys/arm9.bin': (0xFCE08, 0xFCE1C, 0xFCE24, 0x1023A8, 0x1023AC, 0x1033E6, 0x1033F0, 0x1033F4, 0x106048),
+}
 EXE_ACEITAR = {
     'rom/sys/arm9.bin': (
         0xFCFA0, 0xFD08A, 0x1022A8,

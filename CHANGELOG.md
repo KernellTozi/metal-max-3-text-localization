@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.1 — 2026-12-30 — one-letter words, secure area
+
+Found by the round trip of the other game, right after 1.1.0. No key changed.
+
+### Fixed
+
+- **Nine words of one letter** (man, woman, father, dog, drink, two sizes and others) were flagged as possible data, and
+  step 14 refused their translation. They are words of the game, checked by hand (`projeto.EXE_CONFIRMADOS`), and the strings next to
+  them can now be relocated.
+- **A pointer in the secure area** (the first 0x4000 bytes of the ARM9) cannot be rewritten: such a run is now refused with that
+  reason, instead of failing at the end of the build. One run of this game has one (`0x021007A8`).
+
+### Tests
+
+- 2 new synthetic tests (163 in all). Step 16 grows the first string of a run that can grow: runs that start with a one-letter word
+  are now tested too. The full round trip was run again: 0 failures.
+
 ## 1.1.0 — 2026-12-30 — what a complete translation taught us
 
 A complete translation (Japanese to Brazilian Portuguese,

@@ -123,8 +123,29 @@ class Executable(unittest.TestCase):
             with self.assertRaisesRegex(X.RepackError, word):
                 X.repack_program({KEY: d}, *room, code_end={KEY: 0x200})
 
+    def test_pointer_in_the_secure_area(self):
+        change = {self.key[0]: 'A longer one', self.key[1]: 'D', self.key[2]: 'I'}
+        for size, blocked in ((len(self.data), False), (0x8000, True)):     # an ARM9 is always larger than the area
+            d = bytes(self.data) + bytes(size - len(self.data))
+            args = ({KEY: d}, {KEY: BASE}, {KEY: self.recs}, {KEY: change}, True)
+            if blocked:
+                with self.assertRaisesRegex(X.RepackError, 'secure area'):
+                    X.repack_program(*args)
+            else:
+                X.repack_program(*args)
+
 
 class Reader(unittest.TestCase):
+    def test_one_letter_words_checked_by_hand(self):
+        d = bytearray(64) + '\u72ac\0'.encode('utf-16-le') + '\u5927\0'.encode('utf-16-le') + bytes(8)
+        name = 'rom/sys/arm9.bin'
+        with mock.patch.object(L, '_ponteiros', lambda g: {BASE + 64, BASE + 68}), mock.patch.object(P, 'EXE_RUIDO', {}), \
+                mock.patch.object(P, 'EXE_ACEITAR', {}), mock.patch.object(P, 'EXE_ACEITAR_SJIS', {}, create=True), \
+                mock.patch.object(P, 'EXE_CONFIRMADOS', {name: (64,)}, create=True):
+            r = {x.deslocamento: x.info for x in L.ler_executavel('rom', 'sys/arm9.bin', bytes(d))}
+        self.assertNotIn('suspeito', r[64])
+        self.assertTrue(r[64]['revisado_a_mao'] and r[68]['suspeito'])
+
     def test_reviewed_offsets(self):
         d = bytearray(64) + 'HP'.encode('utf-16-le') + b'\0\0' + bytes(11) + 'C\u5e97'.encode('cp932') + bytes(16)
         name = 'rom/sys/arm9.bin'

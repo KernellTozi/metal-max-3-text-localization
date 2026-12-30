@@ -113,7 +113,7 @@ The same steps by name: `python -X utf8 -B tools/mm3.py help`.
 | `02_exportar.py` | Exports every text by format and proves coverage. Pass `origin=folder … --saida name` to export a translated build |
 | `03_gerar_pot.py` | One `.pot` per game file (`msgctxt` = key, `msgid` = Japanese) |
 | `04_codigos_e_medidas.py` | Control-code census and per-category size budgets |
-| `05_verificacao_profunda.py` | Deep pass: embedded compressed blocks, other encodings, executable pointers |
+| `05_verificacao_profunda.py` | Deep pass: embedded compressed blocks, other encodings, executable pointers (both ways: how each string is reached, and pointed text that is not in the export) |
 | `06_residuos.py` | Lists every Japanese leftover in a translated build, classified by visibility |
 | `07_volumes.py` | Text volume per category, with SVG charts (original vs. a translation, if given) |
 | `08_montar_publico.py` | Builds this public folder and checks it contains no game text; exits with an error otherwise (maintainers only) |

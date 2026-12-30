@@ -78,8 +78,9 @@ A run is **never** laid out again when:
    ignored: those bytes are text, and any halfword `0xA0xx`–`0xA7xx` of a text decodes as a Thumb `ADR`;
 2. a pointer points into the middle of a string of the run;
 3. one of its strings is flagged suspicious (`info.suspeito`: one character, or mixed with ASCII letters; may be
-   data);
-4. one of its strings has a `table_base` or `code_word` reference (above);
+   data). 9 one-letter words were checked by hand and are no longer flagged since 1.1.1 (`projeto.EXE_CONFIRMADOS`);
+4. one of its strings has a `table_base` or `code_word` reference (above), or a pointer in the secure area (the first
+   `0x4000` bytes of the ARM9, encrypted in the cartridge and covered by a header checksum: never rewritten);
 5. it is in an overlay and a pointer to it is in another overlay. All overlays load at the same address, so that
    pointer may belong to a different overlay;
 6. there are non-zero bytes between its strings, or it mixes encodings;
@@ -115,18 +116,18 @@ other kind of reference), but cannot remove it. Every relocated string must be s
 
 On the Japanese ROM, part C of `tools/16_ida_e_volta.py` does the following:
 
-1. In every run of at least two strings that has no blocker, it makes the **first string longer** and the others
+1. In every run of at least two strings that has no blocker, it makes the **first string that can grow longer** and the others
    shorter.
 2. It rebuilds the program and recompresses the ARM9 with BLZ.
 3. It follows every pointer and checks every byte.
 
 | Result | Value |
 |---|---:|
-| Runs laid out again | 45 (455 strings) |
-| Pointers rewritten (strings that moved) | 422 |
-| Pointers followed after the rebuild that reach the expected text | 486 of 486 |
+| Runs laid out again | 46 (460 strings) |
+| Pointers rewritten (strings that moved) | 425 |
+| Pointers followed after the rebuild that reach the expected text | 491 of 491 |
 | Bytes changed outside the rewritten runs and pointer words | 0 |
-| Runs refused by a blocker | 25 |
+| Runs refused by a blocker | 24 |
 | Runs where the test's own longer text did not fit | 10 |
 | ROM rebuilt (ARM9 BLZ into its original size), files read back identical | yes |
 

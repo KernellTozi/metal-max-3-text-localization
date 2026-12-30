@@ -44,7 +44,7 @@ In your own export (`saida/textos_origem/*.tsv`) there are also:
 | `rotulo` | dialogue | script label, from the `LABL` section of the file |
 | `referencia` | executable | `sem_ponteiro_direto`: no direct pointer found (reached as base + offset, or no reference found); see [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md) |
 | `suspeito` | executable | pointed to, but may be data (one character, or mixed with ASCII); refused unless `--allow-suspicious` |
-| `revisado_a_mao` | executable | accepted by hand (`projeto.EXE_ACEITAR`, `EXE_ACEITAR_SJIS`): the shape filters do not see it |
+| `revisado_a_mao` | executable | accepted by hand (`projeto.EXE_ACEITAR`, `EXE_ACEITAR_SJIS`): the shape filters do not see it, or would flag it as suspicious (`EXE_CONFIRMADOS`) |
 | `sem_japones` | executable | already in Latin letters, digits or signs in the original (`HP`, `OK`): translate it only if your language needs it |
 | `mesmo_texto_que` | any | other keys with the same text (none in this game) |
 | `npcs` | speaker and window names | NPC labels from `NPCT` that use this name |

@@ -308,6 +308,7 @@ def ler_executavel(origem, arquivo, b):
     base = cfg['base']
     ptr = _ponteiros(cfg['grupo'])
     ruido = revisados(getattr(P, 'EXE_RUIDO', {}).get(f'{origem}/{arquivo}', ()), b)
+    confirmados = set(getattr(P, 'EXE_CONFIRMADOS', {}).get(f'{origem}/{arquivo}', ()))
     out = []
     i = 0
     while i < len(b) - 2:                       # UTF-16 alinhado em 2, depois de NUL, apontado por ponteiro
@@ -324,7 +325,9 @@ def ler_executavel(origem, arquivo, b):
                     # A pointer points here: keep the whole string. Flag what still looks odd (one character,
                     # ASCII letters between Japanese) so that the import step refuses to change it unconfirmed.
                     info = dict(codificacao='utf-16le')
-                    if len(t.strip()) <= 1 or re.search(r'[^\x00-\x7f][A-Za-z][^\x00-\x7f]', t):
+                    if i in confirmados:                    # odd-looking, but a person checked that it is text
+                        info['revisado_a_mao'] = True
+                    elif len(t.strip()) <= 1 or re.search(r'[^\x00-\x7f][A-Za-z][^\x00-\x7f]', t):
                         info['suspeito'] = True
                     out.append(Registro('executavel', origem, arquivo, f'0x{base + i:08X}', t, i, info=info))
                 else:

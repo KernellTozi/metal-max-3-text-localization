@@ -36,7 +36,7 @@ named, never assumed. A check without the original ROM does not show that the bu
 | Shift-JIS strings of the ARM9 (648) | internal as far as the data shows (sound test, script errors, debug); the kinds of shops among them are potentially visible |
 | Executable strings without a direct pointer (24: 4 reached as base + offset, 20 with no reference found) | potentially visible; pending |
 | Executable string with a direct pointer and another kind of reference (1) | proven (step 05); never relocated |
-| Executable strings flagged suspicious (23: one character, or mixed with ASCII) | hypothesis: some are labels, some are data; refused unless `--allow-suspicious` |
+| Executable strings flagged suspicious (14: one character, or mixed with ASCII) | hypothesis: some are labels, some are data. 9 words of one letter that the game does show are no longer in this list since 1.1.1; refused unless `--allow-suspicious` |
 | Text drawn in images: 441 images with text (217 Japanese) | proven by visual review of all 10,877 images, except the pairing of 4 screens (below) |
 
 A byte scan has blind spots, and the first version of the export had two: strings that follow a data field with no
