@@ -12,8 +12,10 @@
 | **hypothesis** | a reasoned guess |
 | **pending** | needs a check in game or in the code |
 
-**No claim in this repository is gameplay-confirmed yet.** No translated build made with these tools has been
-played.
+**One complete translation (Japanese to Brazilian Portuguese) was built with these tools and played by its translator.** It also
+changes the program, which the toolkit does not do. What was seen on screen is marked *seen* in
+[IN_GAME_LIMITS.md](IN_GAME_LIMITS.md); everything else here is as confirmed as its own line says. Playing one translation does not prove every screen, nor
+another language.
 
 How each tool and module is rated (validated, reviewed, experimental, maintainer): [TOOLS_MAP.md](TOOLS_MAP.md) and
 [MODULES.md](MODULES.md). Validation levels of a translation (text, structural, dry run, build, patches verified;
@@ -25,14 +27,14 @@ named, never assumed. A check without the original ROM does not show that the bu
 
 | Claim | Class |
 |---|---|
-| 25,886 texts exported. Each is read back at its offset with the same bytes. | proven (step 12) |
+| 25,913 texts exported. Each is read back at its offset with the same bytes. | proven (step 12) |
 | 163 files are fully covered by the exported byte ranges | proven (step 12) |
 | 46 binary files (collision, palette, animation data, conversion tables…) have byte pairs that only look like kanji | estimated (reviewed by format); 24 short spans of the ARM9 and overlay 2 reviewed one by one |
 | 493 raw-scan candidates kept apart | estimated noise (reviewed) |
 | Development notes (288), sample scripts (562), debug literals (105), the internal map-ID list (390) | internal |
 | The other 19 script literals (`.NUT`) | potentially visible; pending |
-| Shift-JIS strings of the ARM9 (634) | internal as far as the data shows (sound test, script errors, debug); the kinds of shops among them are potentially visible |
-| Executable strings without a direct pointer (24: 3 reached as base + offset, 21 with no reference found) | potentially visible; pending |
+| Shift-JIS strings of the ARM9 (648) | internal as far as the data shows (sound test, script errors, debug); the kinds of shops among them are potentially visible |
+| Executable strings without a direct pointer (24: 4 reached as base + offset, 20 with no reference found) | potentially visible; pending |
 | Executable string with a direct pointer and another kind of reference (1) | proven (step 05); never relocated |
 | Executable strings flagged suspicious (23: one character, or mixed with ASCII) | hypothesis: some are labels, some are data; refused unless `--allow-suspicious` |
 | Text drawn in images: 441 images with text (217 Japanese) | proven by visual review of all 10,877 images, except the pairing of 4 screens (below) |
@@ -41,7 +43,9 @@ A byte scan has blind spots, and the first version of the export had two: string
 NUL in between, and texts made only of full-width letters and digits. Both were found by comparing the result with
 other evidence, not by the scan itself, and are now covered by tests. The opposite also happened: version 1.0.0
 listed 15 strings that were not text (14 pieces of machine code that read as two or three Shift-JIS characters, and one
-ASCII name read as UTF-16). 1.0.1 removed them. Either kind may exist elsewhere. If you find a text that
+ASCII name read as UTF-16). 1.0.1 removed them. 1.1.0 adds 27 texts that were
+still missing: labels already in Latin letters or signs in the original, a text of one kanji, and Shift-JIS texts that the shape
+filter refused. Step 05 now follows every pointer of the program and lists pointed text that is not in the export. Either kind may exist elsewhere. If you find a text that
 is not in [`data/mapa_de_textos.tsv`](../data/mapa_de_textos.tsv), please report it.
 
 ## What a translation can and cannot do today
@@ -51,16 +55,17 @@ is not in [`data/mapa_de_textos.tsv`](../data/mapa_de_textos.tsv), please report
 | 1 | The ROM is nearly full: about 875 KiB free of 64 MiB | proven | A build whose files grow more than that passes the size of the original chip. The toolkit places moved files in the room they free, and the report of step 15 says `larger_than_the_original_chip: true` when that is not enough. A bigger ROM declares a 128 MiB chip in its header; whether a given flash cart accepts it is pending | Fewer or smaller new files |
 | 2 | `$ne` and `$nw` copy names through a 24-byte buffer, `$nt` through a 32-byte one | proven in the code; effect pending in game | Enemy and WANTED names longer than 11 characters (UTF-16 units) are cut where dialogue inserts them. A title longer than 15 loses its end mark in the copy: what follows it on screen is not predictable | Short names; step 14 warns, and says so when it could not check |
 | 3 | Executable strings longer than their slot | tool limit | Allowed only with `--allow-exe-repack`, only inside their run, only when every string of the run is reached by direct pointers and by no other kind of reference. Blocked runs: see [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md) | Shorter wording |
-| 4 | A data word equal to a string address is rewritten with the real pointers | hypothesis (risk) | Possible corruption, only when strings are relocated. Words inside known tables, inside texts or inside bytes changed by the same build are refused | Check every screen with relocated strings |
+| 4 | A data word equal to a string address is rewritten with the real pointers | proven in *Metal Max 2: Reloaded* (same engine), risk here | Possible corruption, only when strings are relocated. A string address that is also the base of a table and a word of the code area that no instruction loads are refused since 1.1.0 (none was found in this game). Words inside known tables, inside texts or inside bytes changed by the same build are refused | Check every screen with relocated strings |
 | 5 | Fonts have no accented Latin letters | proven | Refused by step 14 until glyphs are added | `--glyphs` ([REINSERTION.md](REINSERTION.md) §5); glyphs are drawn by hand |
-| 6 | Which font draws which text | hypothesis | All four fonts hold the same characters, so the data cannot tell. Step 14 measures with `LC12`, and treats `WTD16` and `ITEM` as warnings | Add new glyphs to all four fonts |
+| 6 | Which font draws which text | seen: `ITEM` draws the title menu and most lists, `WTD16` the WANTED names. The list may not be complete | All four fonts hold the same characters, so the data cannot tell. Step 14 measures with `LC12`, and treats `WTD16` and `ITEM` as warnings | Add new glyphs to all four fonts |
 | 7 | Script literals (`.NUT`) are Shift-JIS | proven | No accented Latin letters there | Nearly all are debug or samples |
-| 8 | Line widths are checked against the widest original line of each group, not each real window | tool limit | A line can pass the check and still overflow a narrow window. Substitutions (`$_0`, `$nn12`, `%s`…) are estimated (`LARGURA_SUBSTITUICAO` characters of the widest glyph) | Emulator test |
-| 9 | Other name buffers (menus, battle) are not measured | pending | Long names may be cut or overwrite neighbours | Keep names near the original length; test menus |
-| 10 | 38 `.NAM` strings have no known reference table | proven (step 13) | They change only in place (same length or shorter) | [REINSERTION.md](REINSERTION.md) §4 |
+| 8 | Line widths: the speech window is measured (233 px); the other groups are checked against their widest original line, not each real window | tool limit | A line can pass the check and still overflow a narrow window. Substitutions (`$_0`, `$nn12`, `%s`…) are estimated (`LARGURA_SUBSTITUICAO` characters of the widest glyph) | Emulator test |
+| 9 | Other limits of the program (names in menus and battle, 60 characters per page of dialogue, descriptions, notices, names of the party) are known but not checked by step 14 | proven in the code, seen | Text is cut, or overwrites the next field | [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) §1 |
+| 10 | 37 `.NAM` strings have no known reference table | proven (step 13) | They change only in place (same length or shorter) | [REINSERTION.md](REINSERTION.md) §4 |
 | 11 | The two tile sets shared by the menu screens are full (a screen addresses 1,024 tiles at most) | proven | New tiles are refused there | Edit the tile set itself ([GRAPHICS.md](GRAPHICS.md#screens-and-tile-sets)) |
 | 12 | 3 screens that mix several extended palettes cannot be exported as screens | tool limit | 2 of them have Japanese text | Edit their tile set as a sheet |
 | 13 | Larger tile sets from step 17 are not checked against video memory | pending | A screen may show garbage if too many tiles are added | Few new tiles; emulator test |
+| 14 | An ASCII `%` in a text may be read as a printf format | seen in *Metal Max 2: Reloaded*; hypothesis here | The game could stop | Step 14 warns; write U+FF05 |
 
 ## Data and formats
 
@@ -74,7 +79,8 @@ is not in [`data/mapa_de_textos.tsv`](../data/mapa_de_textos.tsv), please report
   - the load addresses of the ARM9 and the overlays in `projeto.py`: compared with the header of the ROM given;
   - the offsets reviewed by hand (noise in the executables): used only where the 8 bytes reviewed are still there.
 - **`.NAM` references** (proven by data, step 13):
-  - 25 tables reach 4,770 of 4,808 strings.
+  - 25 tables reach 4,771 of 4,808 strings. Two boundaries between neighbouring tables (the first two class names and the first
+    skill) are decided by hand in `projeto.NAM_AJUSTES`, and proved again on the bytes of your ROM each time.
   - Other references may exist in code (hypothesis). That is why a longer string is appended and its old slot is
     kept: a missed reference still shows the original text instead of garbage.
   - *Pending:* check item, enemy and message names in game.

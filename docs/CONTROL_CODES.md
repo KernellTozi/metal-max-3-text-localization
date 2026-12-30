@@ -1,10 +1,10 @@
 # Control codes
 
-Text in *Metal Max 3* carries inline codes for names, numbers, pauses, window behaviour, choices and positions. The full census is in [`data/codigos_controle.tsv`](../data/codigos_controle.tsv): 403 distinct forms and 12,181 occurrences. For each form it lists the occurrences, the entries that use it, the categories and example references.
+Text in *Metal Max 3* carries inline codes for names, numbers, pauses, window behaviour, choices and positions. The full census is in [`data/codigos_controle.tsv`](../data/codigos_controle.tsv): 403 distinct forms and 12,188 occurrences. For each form it lists the occurrences, the entries that use it, the categories and example references.
 
 **Rule of thumb:** copy every code exactly, with its case, digits and brackets. Translate only the text *inside* the brackets of `$WS…(…)`.
 
-Two kinds of evidence are used below. **Code**: read in the program of the Japanese ROM (the text routine of the ARM9). **Data**: inferred from the context of all occurrences. Nothing was tested in game.
+Two kinds of evidence are used below. **Code**: read in the program of the Japanese ROM (the text routine of the ARM9). **Data**: inferred from the context of all occurrences. What a played translation showed is in [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md).
 
 ## Names by number
 
@@ -85,10 +85,10 @@ put an ASCII digit or capital letter right after it.
 
 | Code | Occurrences | Meaning |
 |---|---:|---|
-| `@xNNN` | 28 | Move the drawing position to column NNN (3 ASCII digits) |
+| `@xNNN` | 28 | Step **back**: move the drawing position NNN pixels to the left (3 ASCII digits) |
 | `@yNNN` | 53 | Move the drawing position to row NNN |
 
-These are used in the options and customization screens to place labels and values in columns. A translated label must fit before the next `@x`. The digits after the code are always three; a full-width digit right after them is text.
+These are used in the options and customization screens to place labels and values in columns. `@xNNN` is **not** a column: it goes back from the end of the text already drawn, so the number depends on the width of the words before it. Work it out again for each translated line (step 14 reminds you). Until 1.0.1 this page called it a column; the program and a played translation show otherwise. The digits after the code are always three; a full-width digit right after them is text.
 
 ## Size budgets
 

@@ -103,7 +103,7 @@ A plain pool of UTF-16LE strings, each ending with NUL, without a header. Data t
   - `GUIDE_*` → *descriptions*;
   - all others → *name lists*: `ITEMLIST` (1,562), `ENE_MONSTER` (396), `SKILL_TABLE`, `SYSWORD_*`, `PAINT_COLORLIST`, `CARINIT_INITDATA`, `PLAYER_INITDATA`, `WANTED_DATA`, `SAKUSEI_BASHO`, `SHOP_RENTALMENU`.
 - `MAP_INFOA.NAM` is different: an **ASCII** pool of internal map IDs (exported as `listas_internas`, nothing to translate).
-- **Rebuilding:** u16 offsets limit the reachable part of a pool to 64 KiB. `tools/13_referencias_nam.py` maps 25 reference tables (in `.ARR` files and the ARM9) covering 4,770 of the 4,808 non-empty strings; the writer (`nam_rebuild`) keeps strings in place when they fit, appends longer ones and updates every known reference, and repacks the pool if it would pass 64 KiB. Strings with no known table can only change in place. Details: [REINSERTION.md](REINSERTION.md#4-the-nam-pools-and-their-references).
+- **Rebuilding:** u16 offsets limit the reachable part of a pool to 64 KiB. `tools/13_referencias_nam.py` maps 25 reference tables (in `.ARR` files and the ARM9) covering 4,771 of the 4,808 non-empty strings; the writer (`nam_rebuild`) keeps strings in place when they fit, appends longer ones and updates every known reference, and repacks the pool if it would pass 64 KiB. Strings with no known table can only change in place. Details: [REINSERTION.md](REINSERTION.md#4-the-nam-pools-and-their-references).
 
 ## 5. Description tables: `.SET` (`ler_setu`)
 
@@ -140,7 +140,7 @@ How the reader finds the UTF-16 ones:
 3. strings that no pointer reaches, when their shape is that of a text (`info.referencia = sem_ponteiro_direto`, 24 strings counting both encodings; a Shift-JIS one needs at least 4 Japanese characters in a row, because 2 or 3 also turn up in machine code). Texts made only of **full-width letters and digits** count as text, although they have no kana or kanji.
 
 - **Key:** the RAM address (`0x0210xxxx`).
-- Screens with `@xNNN`/`@yNNN` codes (options menu) place each part of the string at a column/row, so a translation must fit those columns.
+- Screens with `@xNNN`/`@yNNN` codes (options menu) place each part of the string: `@yNNN` sets the row, `@xNNN` steps back NNN pixels from the end of the text already drawn, so each number has to be worked out again for the translated words.
 - **Zero bytes after a string may be data.** In a few places the next object starts right after the NUL. The writer never uses more than the bytes of the original string and its terminator.
 - **Rebuilding:** in place by default (the translation must fit the original bytes). With `--allow-exe-repack` a longer string moves inside its run of strings and its direct pointers are rewritten, where that is safe: see [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md). The ARM9 is recompressed to exactly its original size; overlays the same way, or stored uncompressed with the compression flag cleared.
 - 23 strings carry `info.suspeito`: a pointer reaches them, but they may be data (one character, or mixed with ASCII).

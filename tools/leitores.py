@@ -408,11 +408,28 @@ def ler_executavel(origem, arquivo, b):
     from textdoc.varredura import regioes_com_forma_de_string
     # Real strings the automatic filter rejects (rare kanji of JIS level 2, no kana), reviewed by hand.
     for o in getattr(P, 'EXE_ACEITAR', {}).get(f'{origem}/{arquivo}', ()):
-        t, fim = _u16z(b, o)
-        if not ocupado[o]:
+        try:                                         # a build whose text was moved may hold something else there
+            t, fim = _u16z(b, o)
+        except (UnicodeDecodeError, FormatoInvalido):
+            continue
+        if t and not ocupado[o]:
             # an automatic record inside this span (e.g. only the kana tail of the string) gives way to it
             out[:] = [r for r in out if not (o <= r.deslocamento < fim)]
             info = dict(codificacao='utf-16le', revisado_a_mao=True)
+            if not contar(t, PERFIL):
+                info['sem_japones'] = True               # a label already in Latin letters or signs in the original
+            if base + o not in ptr:
+                info['referencia'] = 'sem_ponteiro_direto'
+            out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o, info=info))
+            ocupado[o:fim] = b'\1' * (fim - o)
+    for o in getattr(P, 'EXE_ACEITAR_SJIS', {}).get(f'{origem}/{arquivo}', ()):
+        fim = b.find(b'\0', o)
+        try:
+            t = b[o:fim].decode('cp932')
+        except UnicodeDecodeError:
+            continue
+        if fim > o and not any(ocupado[o:fim]):
+            info = dict(codificacao='shift_jis', revisado_a_mao=True)
             if base + o not in ptr:
                 info['referencia'] = 'sem_ponteiro_direto'
             out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o, info=info))

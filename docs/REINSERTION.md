@@ -94,7 +94,9 @@ A `msgid` that differs from your extraction is also an error (`--allow-changed-m
 | Number of pages (`\0`) changed | error |
 | Character that the font which draws this text cannot draw (after the glyphs of `--glyphs`, which are really added to the fonts during the check) | error |
 | Line wider than the screen (256 pixels) in the font that draws it | error (warning when that font is only a guess) |
-| Line wider than the widest original line of its group | warning |
+| Line wider than the speech window (233 pixels), or than the widest original line of its group | warning |
+| The number in `@xNNN` changed, or kept although the words before it changed | warning: it steps back NNN pixels from the end of those words, so it has to be worked out again |
+| An ASCII `%` more or less than in the original, outside the executables and scripts | warning: the game may read it as a printf format. Write `％` (U+FF05) |
 | Line that may pass that width after a name or number is substituted (6 characters assumed) | warning |
 | Script literal (`.NUT`) with a character Shift-JIS cannot hold (accented Latin letters) | error |
 | Enemy, WANTED or title name longer than the buffer of its code (`$ne`, `$nw`: 11 characters; `$nt`: 15) | warning |
@@ -114,13 +116,17 @@ A `msgid` that differs from your extraction is also an error (`--allow-changed-m
 | Font | Draws | Evidence |
 |---|---|---|
 | `LC12.NFTR` (12×11, 1 bpp) | the general text: dialogue, menus, messages | hypothesis (size and position in the font table). Step 14 measures and checks with it |
-| `017_WTD16.NFTR` (16×16, 2 bpp) | WANTED names in lists (`049_WANTED_DATA.NAM`) | hypothesis (its name only): problems there are **warnings** |
-| `006_ITEM.NFTR` (13×14, 2 bpp) | named "Item" in the ARM9 font table; which screens use it is not known | hypothesis: a character missing there is a **warning** |
+| `017_WTD16.NFTR` (16×16, 2 bpp) | WANTED names in lists (`049_WANTED_DATA.NAM`) | seen in game; problems there are **warnings**, because other texts may use it |
+| `006_ITEM.NFTR` (13×14, 2 bpp) | the menu of the title screen and the lists of equipment, skills, items, shops, vehicles and WANTED enemies | seen; other screens may use it: a character missing there is a **warning** |
 | `debug_LC_10.NFTR` (9×9) | debug screens | hypothesis |
 
 The four fonts hold the same 7,111 characters, so the original text cannot show which font draws what.
 
-Widths are measured with the advance widths of the font (`CWDH`):
+Widths are measured with the advance widths of the font (`CWDH`) **and the spacing of the program**: with `LC12` it adds
+1 pixel after every character, and the speech window moves a fixed 6 pixels for an ASCII space
+([IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) §2). Until 1.0.1 only the font widths were added up, so a line of 35 letters came out about 35 pixels too short.
+The rule of each group is in `projeto.LARGURAS`. A change to the font or to those instructions changes the result: adjust
+it there.
 
 - a line ends at a line break, a new page (`\0`) or `$WP` (a new page in the same window);
 - every choice option is a line of its own;
@@ -130,12 +136,12 @@ The limit of each group is the widest original line that still fits the 256-pixe
 
 | Group | Limit (px) |
 |---|---:|
-| dialogue | 233 |
-| system messages | 246 |
-| descriptions | 226 |
-| credits | 209 |
-| speaker and window names | 133 |
-| DS menu title | 85 |
+| dialogue | 233 (the window; the widest original line has 232) |
+| system messages | 233 (the same window) |
+| descriptions | 245 |
+| credits | 234 |
+| speaker and window names | 144 |
+| DS menu title | 97 |
 | WANTED names (`WTD16`) | 144 |
 | name tables | widest original of each file |
 
@@ -143,8 +149,9 @@ Development notes wider than the screen are left out.
 
 What these limits do not know:
 
-- the real window of each screen, which may be narrower than the widest original line;
-- the size of the name buffers in memory.
+- the real window of each other screen, which may be narrower than the widest original line;
+- most sizes of names and texts in memory, among them the **60 characters per page of dialogue**: they are listed in
+  [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) §1.
 
 So a warning means "look at it", and no warning does not mean "fits": test in an emulator.
 
@@ -167,7 +174,8 @@ So a warning means "look at it", and no warning does not mean "fits": test in an
 | Pictures (`.TEX`, `NCGR`/`NCBR`/`NSCR`/`NCLR`) | Step 17: same size and format, unchanged pixels keep their stored values, new tiles appended when safe ([GRAPHICS.md](GRAPHICS.md)) | technically validated |
 
 "Technically validated" means: tested on the real files by the round trip of step 16 and by the synthetic tests.
-It does **not** mean the game was played with the result. See [TESTING.md](TESTING.md).
+It does **not** mean that every screen was seen in game. A complete translation built this way was played: what it showed is
+in [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md). See also [TESTING.md](TESTING.md).
 
 ### Room in the ROM
 
@@ -184,17 +192,19 @@ A `.NAM` file is only a list of strings. Other files hold the position where eac
 records: `.ARR` tables in `xls/data` and the ARM9. Step 13 finds those tables from the data alone:
 a run of fields at a constant stride whose values are all string starts of one pool.
 
-- Result on the Japanese ROM: 25 tables (7 in `.ARR` files, 18 in the ARM9), 4,770 of the 4,808 non-empty strings
+- Result on the Japanese ROM: 25 tables (7 in `.ARR` files, 18 in the ARM9), 4,771 of the 4,808 non-empty strings
   reached. Every field is a u16 **byte** offset.
 - No table was found for `SYSWORD_SUBABILITYNAME` (24 strings), `SYSWORD_SUBCLASSNAME` (7) and the last 6 strings of
-  `MAP_INFOW`; 1 string of `SKILL_TABLE` lost its only field in a dispute (below). These 38 strings can only change
+  `MAP_INFOW`. These 37 strings can only change
   in place (same length or shorter; shorter ones are padded with spaces).
 - `SYSWORD_SUBABILITYNAME` has strings of equal length, so any value on that grid matches by chance:
   it is treated as fixed slots on purpose.
 - Adjacent tables of different pools sometimes run into each other in the ARM9: a small value at the boundary is a
   valid start in both pools. Those disputed fields (step 13 lists them as `ambiguous`) are **left out of both
   tables** and never rewritten; the pools involved are never repacked, so those fields keep pointing at the old,
-  still valid text. *Pending:* decide each boundary from the code that reads the arrays.
+  still valid text. Two boundaries are decided since 1.1.0, because the program holds the address where the table starts: the class
+  names (`0x020E5BB0`) and the skills (`0x020E6D48`). `SYSMSG_MESSAGE` can be repacked since then: a complete translation of it
+  needs that. The rules are in `projeto.NAM_AJUSTES`; step 13 proves each one again on your files and prints it.
 - A table found this way is real (its values hit every string start), but **other references may exist**
   (a constant in code). That is why a longer string is appended and its old slot is kept: a missed reference
   still shows the original text instead of garbage. Watch for leftover Japanese in game.
@@ -215,6 +225,8 @@ The fonts cover ASCII, kana, kanji and full-width forms, but no accented Latin l
 - `15` writes `<out>.glyphs.png` so you can look at them. `kit.nftr.compose_accent()` draws a first version
   from the base letter of the same font; small fonts need hand touches.
 - Pass the same file to `14` with `--glyphs=` so it stops reporting those characters as missing.
+- **Only add characters.** If you edit the font by other means, never point ASCII or kana of `LC12` to other glyph
+  numbers ([IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) §4). Changing the drawing or the width in place is safe.
 
 ## 6. Patches
 
@@ -234,7 +246,7 @@ See [KNOWN_ISSUES.md](KNOWN_ISSUES.md). In short:
 - executable strings grow only inside their run, only with `--allow-exe-repack`, and only where every string of the
   run has direct pointers alone. A data word that looks like an address would be rewritten too: check in game;
 - script literals are Shift-JIS (no accented Latin letters);
-- widths are checked against the widest original line, not against each real window; name buffers are not
-  measured;
+- widths are checked against the speech window and, elsewhere, against the widest original line; most sizes in memory
+  are documented ([IN_GAME_LIMITS.md](IN_GAME_LIMITS.md)) but not checked;
 - larger tile sets (step 17) are not checked against video memory;
 - a build that adds much data can pass the 64 MiB of the original chip.

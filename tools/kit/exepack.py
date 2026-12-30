@@ -19,6 +19,8 @@ A run is repacked only when all of this holds (otherwise the build stops and nam
 - the bytes between the strings are zero (padding, not data);
 - in an overlay, every pointer to the run is in that same overlay (overlays share one address range, so a pointer
   from elsewhere could mean another overlay);
+- no literal holding its address is also the base of a table that the code reads past the string, and no word of the code
+  area equals its address without being loaded by an LDR (kit/exerefs.py: table_base, code_word; need codigo_ate);
 - no string of the run is flagged as suspicious (may be data); the run uses one encoding.
 
 Operations that could write over each other are compared BEFORE anything is written (`Ledger`). The build stops when
@@ -120,8 +122,9 @@ def run_blockers(prog: Program, key, data, base, items, text_spans=None):
         return i >= 0 and sp[i][0] <= pos < sp[i][1]
     out = []
     starts = {base + a for a, _, _, _ in items}
-    for a, _, k, r in items:
-        kinds = {kd: [h for h in hs if kd == 'direct' or not in_text(h)] for kd, hs in prog.kinds(base + a).items()}
+    for a, b, k, r in items:
+        kinds = {kd: [h for h in hs if kd == 'direct' or not in_text(h)] for kd, hs in
+                 prog.kinds(base + a, b - a).items()}
         kinds = {kd: hs for kd, hs in kinds.items() if hs}
         if 'direct' not in kinds:
             out.append(f'{k}: reached by {", ".join(kinds) or "no known reference"}, not by a direct pointer')
@@ -188,12 +191,12 @@ def _middle_pointers(prog, key, base, a, b, unit, in_text):
 
 
 def repack_program(files: dict, cfg: dict, records: dict, changes: dict, allow=True, protected=(),
-                   notes: list | None = None):
+                   notes: list | None = None, code_end=None):
     """files = {key: bytes} of every executable of ONE program; cfg = {key: base}; records/changes per key.
     Strings that fit stay in place; runs holding a string that does not fit are laid out again.
     protected = [(file, start, end, what, pointers allowed)]; notes (a list) receives remarks that do not stop.
     Returns ({key: new bytes}, report, pointers rewritten). Raises RepackError naming the blocker."""
-    prog = Program([(k, d, cfg[k]) for k, d in files.items()])
+    prog = Program([(k, d, cfg[k]) for k, d in files.items()], code_end)
     out = {k: bytearray(d) for k, d in files.items()}
     all_spans = {k: string_spans(records.get(k, {})) for k in files}
     text_spans = {k: [(a, b) for a, b, _, _ in sp] for k, sp in all_spans.items()}

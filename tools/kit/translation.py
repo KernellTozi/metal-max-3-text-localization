@@ -301,6 +301,12 @@ def check(entries, records, regex_codes: str | None = None, fonts: dict[str, set
         for msg in C.compare(rec['texto'], tr, printf=(kind in ('exe', 'nut')) or None):
             hint = ' (a literal % must be written %%)' if 'printf' in msg else ''
             probs.append(('error', f, key, msg + hint))
+        if kind not in ('exe', 'nut'):
+            msg = C.percent_changes(rec['texto'], tr)
+            if msg:
+                probs.append((C.PERCENT_LEVEL, f, key, msg))
+        for msg in C.step_changes(rec['texto'], tr):
+            probs.append(('warning', f, key, msg))
         if kind == 'nut':
             try:
                 tr.encode('cp932')
@@ -425,7 +431,8 @@ def plan(build, entries, records, nam_refs: dict, allow_suspicious=False, exe_cf
                 new_files, rep, n_ptr = exepack.repack_program(files, {k2: exe_cfg[k2]['base'] for k2 in files},
                                                                records, ch, allow=allow_exe_repack,
                                                                protected=exe_guard(files, nam_refs),
-                                                               notes=notes)
+                                                               notes=notes,
+                                                               code_end={k2: exe_cfg[k2].get('codigo_ate') for k2 in files})
             except exepack.RepackError as e:
                 raise ValueError(str(e))
             for k2, d2 in new_files.items():

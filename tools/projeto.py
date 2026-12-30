@@ -93,7 +93,8 @@ CATEGORIAS_INTERNAS = ('varredura_candidatos', 'listas_internas', 'scripts')
 # Executáveis/overlays: nome do arquivo -> base do endereço virtual e largura dos ponteiros (ver PLATAFORMAS.md)
 # ARM9 e overlays (descomprimidos no passo 0), chave 'origem/arquivo'. Todos os overlays carregam no mesmo endereço.
 # grupo = programa (o MM3 só tem um: não há ROM interna de Download Play).
-EXECUTAVEIS = {'rom/sys/arm9.bin': dict(base=0x02000000, largura=4, endian='<', grupo='principal')}
+# codigo_ate = deslocamento no ARM9 a partir do qual só há dados (kit/exerefs.py: base de tabela, palavra de código).
+EXECUTAVEIS = {'rom/sys/arm9.bin': dict(base=0x02000000, largura=4, endian='<', grupo='principal', codigo_ate=0xE2800)}
 EXECUTAVEIS.update({f'rom/sys/overlay9/overlay9_{i:04d}.bin': dict(base=0x022802e0, largura=4, endian='<', grupo='principal')
                     for i in range(4)})
 
@@ -162,7 +163,30 @@ EXE_RUIDO = {
     },
 }
 # Strings reais SEM ponteiro direto que o filtro automático recusa (revisadas à mão).
-EXE_ACEITAR = {'rom/sys/arm9.bin': (0xFCFA0, 0xFD08A, 0x1022A8)}
+EXE_ACEITAR = {
+    'rom/sys/arm9.bin': (
+        0xFCFA0, 0xFD08A, 0x1022A8,
+        # Achados na 1.1.0 seguindo os ponteiros (passo 05, apontados_fora_da_exportacao.tsv), todos com ponteiro direto:
+        0xFEC88,                                            # contador depois do %d: um só kanji
+        0xFCDC2, 0x1023B6, 0x1023C8, 0x103A5C, 0x10B424, 0x10B436,    # moeda, NG, OK, nome de veículo, SP, HP
+        0x10B6BC, 0x10B6E6,                                 # sinais e algarismos do teclado da tela de nome
+        0xFD4D0,                                            # objeto do mapa, logo depois de um nome de loja em Shift-JIS
+        0x111026),                                          # teste de som do menu de desenvolvimento
+    'rom/sys/overlay9/overlay9_0001.bin': (0x28D8,),        # aposta da roleta
+    'rom/sys/overlay9/overlay9_0002.bin': (0x3D70, 0x3D96),  # preço de uma jogada e conta dos pontos
+}
+# Idem, em Shift-JIS: três nomes de loja (tabela de 12 em 12 bytes em 0x020E3118) e nove rótulos do teste de som.
+EXE_ACEITAR_SJIS = {'rom/sys/arm9.bin': (0xFD4C0, 0xFD645, 0xFD6F0, 0x10DD97, 0x10DE1F, 0x10DE3D, 0x10DE4D, 0x10DE8E, 0x10DEAE,
+                                         0x10DEEE, 0x10DF0E, 0x10DF1E, 0x10E264, 0x10E2B0)}
+
+# Campos das tabelas dos .NAM decididos olhando os bytes (passo 13, ajustar): cada um é provado de novo na ROM lida.
+_A9, _X = 'rom/sys/arm9.bin', 'pak/xls/data/pack_data.pak/'
+NAM_AJUSTES = {
+    # os dois primeiros nomes de classe: cinco pontos do código carregam 0x020E5BB0 como base; a tabela vizinha acaba antes
+    _X + '042_SYSWORD_JOBNAME.NAM': [('own', _A9, 0xE5BB0, 2, 2)],
+    # registro 0 da tabela de técnicas (14 bytes por registro; 13 pontos do código carregam essa base)
+    _X + '038_SKILL_TABLE.NAM': [('own', _A9, 0xE6D48, 1, 14)],
+}
 
 # Resíduos (passo 6): regras extras do jogo, antes das padrão. (função(registro) -> bool, visibilidade, motivo)
 from textdoc.residuos import regra  # noqa: E402
@@ -219,11 +243,18 @@ FONTES_DO_TEXTO = [
 ]
 
 # Width groups (step 14, kit/widths.py): the widest ORIGINAL line of each group is the reference limit.
+# 5th element = how the program draws the group (docs/IN_GAME_LIMITS.md): 1 pixel after every character of LC12; the speech
+# and message windows move 6 pixels for an ASCII space whatever the font says (0x0205D3BC, 0x0206F82E, 0x0206FB40,
+# 0x0206FDB2, 0x0207003C) and show 233 pixels of text (measured on screen: 18 kanji of 13 pixels fill it).
+_LC = dict(gap=1)
+_FALA = dict(gap=1, space=6, window=233)
 LARGURAS = [
     (lambda f, r: 'WANTED names', _wanted, '017_WTD16.NFTR', 'warning'),        # font not confirmed
-    (lambda f, r: f'table {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'tabelas', 'LC12.NFTR'),
-    (lambda f, r: f'executable {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'executavel', 'LC12.NFTR'),
-    (lambda f, r: r['categoria'], _jogo, 'LC12.NFTR'),
+    (lambda f, r: f'table {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'tabelas', 'LC12.NFTR', 'error', _LC),
+    (lambda f, r: f'executable {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'executavel', 'LC12.NFTR', 'error', _LC),
+    ('dialogos', lambda f, r: r['categoria'] == 'dialogos', 'LC12.NFTR', 'error', _FALA),
+    ('mensagens_sistema', lambda f, r: r['categoria'] == 'mensagens_sistema', 'LC12.NFTR', 'error', _FALA),
+    (lambda f, r: r['categoria'], _jogo, 'LC12.NFTR', 'error', _LC),
 ]
 # Estimated width of one substitution ($_0, $np, %s…) in characters of the widest glyph (an ESTIMATE).
 LARGURA_SUBSTITUICAO = 6

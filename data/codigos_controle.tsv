@@ -24,8 +24,8 @@ $nn27	$nn	121	121	dialogos	xls/npc/pack_data.pak/026_D08.MSG#3FEE0F5A:p1 xls/npc
 $nn127	$nn	113	113	dialogos	xls/npc/pack_data.pak/028_D10.MSG#5D5B7B4E:p0 xls/npc/pack_data.pak/028_D10.MSG#5D5B7B4E:p1 xls/npc/pack_data.pak/028_D10.MSG#C33FEEED:p0
 $_1	$_	112	108	dialogos,mensagens_sistema	xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c179 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c204 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c229
 $nn007	$nn	111	108	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#5A0ED169:p1 xls/npc/pack_data.pak/037_D18.MSG#FB87E09A:p1 xls/npc/pack_data.pak/037_D18.MSG#65E37539:p4
+%d	%d	107	86	executavel,scripts	sys/arm9.bin#0x020FCDB2 sys/arm9.bin#0x020FCDBA sys/arm9.bin#0x020FCDD0
 $WZ	$WZ	104	103	executavel,mensagens_sistema	sys/arm9.bin#0x0211368E xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c117 xls/data/pack_data.pak/041_SYSMSG_MESSAGE.NAM#c155
-%d	%d	103	82	executavel,scripts	sys/arm9.bin#0x020FCDB2 sys/arm9.bin#0x020FCDBA sys/arm9.bin#0x020FCDD0
 @w10	@w	103	40	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#C2FCD5AE:p0 xls/npc/pack_data.pak/022_D04.MSG#59631AE4:p1 xls/npc/pack_data.pak/022_D04.MSG#5AA5921C:p1
 $nc001	$nc	100	98	dialogos	xls/npc/pack_data.pak/004_C05.MSG#F2669216:p0 xls/npc/pack_data.pak/004_C05.MSG#1AAB9611:p0 xls/npc/pack_data.pak/004_C05.MSG#62D98F87:p0
 $nn29	$nn	100	99	dialogos	xls/npc/pack_data.pak/026_D08.MSG#75F60905:p0 xls/npc/pack_data.pak/026_D08.MSG#4E9B29AA:p0 xls/npc/pack_data.pak/026_D08.MSG#4E9B29AA:p1
@@ -196,6 +196,7 @@ $nn28	$nn	7	7	dialogos	xls/npc/pack_data.pak/026_D08.MSG#22E052E5:p0 xls/npc/pac
 $nc051	$nc	7	7	dialogos	xls/npc/pack_data.pak/031_D12.MSG#78DD7850:p0 xls/npc/pack_data.pak/055_H19.MSG#C798F489:p0 xls/npc/pack_data.pak/055_H19.MSG#E26E2F78:p0
 $nn081	$nn	7	7	dialogos	xls/npc/pack_data.pak/053_H17.MSG#9E953645:p0 xls/npc/pack_data.pak/053_H17.MSG#D50C10E0:p0 xls/npc/pack_data.pak/053_H17.MSG#079C67FF:p0
 $nn014	$nn	7	7	dialogos	xls/npc/pack_data.pak/062_T02.MSG#B767E69F:p1 xls/npc/pack_data.pak/062_T02.MSG#2903733C:p0 xls/npc/pack_data.pak/062_T02.MSG#5E0443AA:p0
+%3d	%	6	6	executavel,scripts	sys/arm9.bin#0x0210230C sys/arm9.bin#0x0210FEF0 sys/arm9.bin#0x0210E91C
 @x022	@x	6	5	executavel	sys/arm9.bin#0x02102652 sys/arm9.bin#0x02102692 sys/arm9.bin#0x02102712
 %%	%	6	6	texto_simples	Char/pack_data.pak/000_DIRMAKE.BAT#4 Char/pack_data.pak/000_DIRMAKE.BAT#5 Char/pack_data.pak/000_DIRMAKE.BAT#6
 %5.2f	%	6	6	scripts	Script/samples/pack_data.pak/007_MATH.NUT#35 Script/samples/pack_data.pak/007_MATH.NUT#36 Script/samples/pack_data.pak/007_MATH.NUT#37
@@ -216,7 +217,6 @@ $nn072	$nn	6	6	dialogos	xls/npc/pack_data.pak/060_T01.MSG#7B82E2E0:p1 xls/npc/pa
 $ne004	$ne	6	5	dialogos	xls/npc/pack_data.pak/060_T01.MSG#1C4E7B05:p0 xls/npc/pack_data.pak/062_T02.MSG#7A8B781C:p0 xls/npc/pack_data.pak/062_T02.MSG#7A8B781C:p4
 $nn020	$nn	6	6	dialogos	xls/npc/pack_data.pak/065_T04.MSG#52EDE78E:p2 xls/npc/pack_data.pak/065_T04.MSG#4D70C49A:p0 xls/npc/pack_data.pak/065_T04.MSG#4D70C49A:p1
 $ni041	$ni	6	6	dialogos	xls/npc/pack_data.pak/067_T06.MSG#FFDF0EEE:p1 xls/npc/pack_data.pak/067_T06.MSG#FFDF0EEE:p3 xls/npc/pack_data.pak/067_T06.MSG#DA388EAF:p1
-%3d	%	5	5	executavel,scripts	sys/arm9.bin#0x0210230C sys/arm9.bin#0x0210FEF0 sys/arm9.bin#0x0210E91C
 @x009	@x	5	2	executavel	sys/arm9.bin#0x0210309C sys/arm9.bin#0x021031A6
 $nn104	$nn	5	5	dialogos	xls/npc/pack_data.pak/003_C04.MSG#3B367749:p0 xls/npc/pack_data.pak/003_C04.MSG#A23F26F3:p0 xls/npc/pack_data.pak/003_C04.MSG#3C5BB350:p0
 $ni036	$ni	5	5	dialogos	xls/npc/pack_data.pak/017_COMMON.MSG#C4907E0B:p2 xls/npc/pack_data.pak/017_COMMON.MSG#85F0D41E:p0 xls/npc/pack_data.pak/017_COMMON.MSG#1CF985A4:p0
@@ -337,6 +337,8 @@ $nc020	$nc	2	2	dialogos	xls/npc/pack_data.pak/067_T06.MSG#B4FCD599:p0 xls/npc/pa
 @x013	@x	1	1	executavel	sys/arm9.bin#0x021031A6
 @x004	@x	1	1	executavel	sys/arm9.bin#0x021031A6
 @x001	@x	1	1	executavel	sys/arm9.bin#0x021031A6
+%4d	%	1	1	executavel	sys/overlay9/overlay9_0002.bin#0x02284076
+%6d	%	1	1	executavel	sys/overlay9/overlay9_0002.bin#0x02284076
 %02x	%	1	1	scripts	Script/samples/pack_data.pak/000_BLOB.NUT#165
 %-30s	%	1	1	scripts	Script/samples/pack_data.pak/001_COUNT_CLASS_METHOD.NUT#78
 %-10s	%	1	1	scripts	Script/samples/pack_data.pak/003_DOUKAKU270.NUT#15

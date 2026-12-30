@@ -43,17 +43,17 @@ There are four `NFTR` fonts, all with **UTF-16** character maps and **the same 7
 
 | Font | Cell | Bits per pixel | Used for |
 |---|---|---:|---|
-| `LC12.NFTR` (NitroFS root) | 12×11 | 1 | the general text (hypothesis: its size and place in the font table) |
+| `LC12.NFTR` (NitroFS root) | 12×11 | 1 | the general text: dialogue, messages, menus (seen in game) |
 | `debug_LC_10.NFTR` (NitroFS root) | 9×9 | 1 | debug screens (hypothesis: its name) |
-| `006_ITEM.NFTR` (`pack_data.pak`) | 13×14 | 2 | named "Item" in the executable's font table; which screens use it is **not known** |
-| `017_WTD16.NFTR` (`pack_data.pak`) | 16×16 | 2 | named next to the WANTED textures in the executable; which screens use it is **not known** |
+| `006_ITEM.NFTR` (`pack_data.pak`) | 13×14 | 2 | the menu of the title screen and the lists of equipment, skills, items, shops, vehicles and WANTED enemies (seen in game) |
+| `017_WTD16.NFTR` (`pack_data.pak`) | 16×16 | 2 | the WANTED names (seen in game) |
 
-Since the four fonts hold the same characters, the original text gives no hint about which one draws what. Only seeing the game can tell.
+Since the four fonts hold the same characters, the original text gives no hint about which one draws what. The table comes from seeing the game; other screens may exist.
 
 - **None of them has accented Latin letters** (`á é ç ã ñ ü`…). A translation into a European language must add glyphs. Two options:
   - extend the character map: add a map entry and a glyph in the `CGLP` block, plus its width in `CWDH` (`tools/15_montar_rom.py --glyphs`, [REINSERTION.md](REINSERTION.md) §5);
   - reuse code points of glyphs the translation will not need (kanji) and convert the text to those code points when inserting it.
-- Add the new glyphs to **all four** fonts until somebody knows which screens use each one.
+- Add the new glyphs to **all four** fonts unless you know that a screen does not use one.
 - The half-width ASCII glyphs are proportional (per-glyph widths in `CWDH`), so Latin text fits more characters than the full-width budgets in [CONTROL_CODES.md](CONTROL_CODES.md#size-budgets).
 
 ## Audio and video

@@ -1150,7 +1150,6 @@ executavel	rom	sys/arm9.bin	0x020FD06C	0xFD06C	sim	12	1	1			ad4232da13b0
 executavel	rom	sys/arm9.bin	0x020FD0B2	0xFD0B2	sim	12	1	1			9c623a570f4f
 executavel	rom	sys/arm9.bin	0x020FD0BC	0xFD0BC	sim	12	1	1			7295b483674e
 executavel	rom	sys/arm9.bin	0x020FD230	0xFD230	sim	15	1	1			b75729dc623b
-executavel	rom	sys/arm9.bin	0x020FD4D0	0xFD4D0	sim	21	1	1			7aa2321dba2b
 executavel	rom	sys/arm9.bin	0x0210229E	0x10229E	sim	12	1	1			f58ac571c92e
 executavel	rom	sys/arm9.bin	0x021022A8	0x1022A8	sim	12	1	1			eb9845207982
 executavel	rom	sys/arm9.bin	0x021022B2	0x1022B2	sim	12	1	1			4227307ca9de
@@ -1161,6 +1160,31 @@ executavel	rom	sys/arm9.bin	0x021022F6	0x1022F6	sim	30	1	1			17dad48e211b
 executavel	rom	sys/arm9.bin	0x02107CE0	0x107CE0	sim	30	1	1			6e7c4633356d
 executavel	rom	sys/arm9.bin	0x02113668	0x113668	sim	19	1	1			996b15ba6fd9
 executavel	rom	sys/arm9.bin	0x020FCFA0	0xFCFA0	sim	9	1	1			9a908b8f209f
+executavel	rom	sys/arm9.bin	0x020FEC88	0xFEC88	sim	6	1	1	%d		b2160c9b3944
+executavel	rom	sys/arm9.bin	0x020FCDC2	0xFCDC2	sim	6	1	1	%d		80a2ffb11683
+executavel	rom	sys/arm9.bin	0x021023B6	0x1023B6	sim	2	1	1			224d733e3ac2
+executavel	rom	sys/arm9.bin	0x021023C8	0x1023C8	sim	2	1	1			9ce3bd4224c8
+executavel	rom	sys/arm9.bin	0x02103A5C	0x103A5C	sim	5	1	1			aebc79ed0299
+executavel	rom	sys/arm9.bin	0x0210B424	0x10B424	sim	2	1	1			7707f6812879
+executavel	rom	sys/arm9.bin	0x0210B436	0x10B436	sim	2	1	1			5200bdfc01a1
+executavel	rom	sys/arm9.bin	0x0210B6BC	0x10B6BC	sim	60	1	1			d9d167d44663
+executavel	rom	sys/arm9.bin	0x0210B6E6	0x10B6E6	sim	60	1	1			dcad2079e345
+executavel	rom	sys/arm9.bin	0x020FD4D0	0xFD4D0	sim	21	1	1			7aa2321dba2b
+executavel	rom	sys/arm9.bin	0x02111026	0x111026	sim	35	1	1			2c9397e0a708
+executavel	rom	sys/arm9.bin	0x020FD4C0	0xFD4C0	sim	22	1	1			1d28e40b13ca
+executavel	rom	sys/arm9.bin	0x020FD645	0xFD645	sim	30	1	1			70650c710391
+executavel	rom	sys/arm9.bin	0x020FD6F0	0xFD6F0	sim	48	1	1			07e8ef3d4b6c
+executavel	rom	sys/arm9.bin	0x0210DD97	0x10DD97	sim	12	1	1			5160bbf8fdd9
+executavel	rom	sys/arm9.bin	0x0210DE1F	0x10DE1F	sim	15	1	1			07f7db53086b
+executavel	rom	sys/arm9.bin	0x0210DE3D	0x10DE3D	sim	16	1	1			9a56246432bb
+executavel	rom	sys/arm9.bin	0x0210DE4D	0x10DE4D	sim	16	1	1			6f1a30eab7a1
+executavel	rom	sys/arm9.bin	0x0210DE8E	0x10DE8E	sim	16	1	1			da352477aa87
+executavel	rom	sys/arm9.bin	0x0210DEAE	0x10DEAE	sim	16	1	1			9a56f37f7d32
+executavel	rom	sys/arm9.bin	0x0210DEEE	0x10DEEE	sim	16	1	1			360bd9468004
+executavel	rom	sys/arm9.bin	0x0210DF0E	0x10DF0E	sim	16	1	1			982bb888f2e4
+executavel	rom	sys/arm9.bin	0x0210DF1E	0x10DF1E	sim	16	1	1			e1d80f666e22
+executavel	rom	sys/arm9.bin	0x0210E264	0x10E264	sim	19	1	1			b323e37524e5
+executavel	rom	sys/arm9.bin	0x0210E2B0	0x10E2B0	sim	19	1	1			f2cfc8b6c600
 executavel	rom	sys/arm9.bin	0x020FCE7C	0xFCE7C	sim	6	1	1			1b37a4ac9377
 executavel	rom	sys/arm9.bin	0x020FCE82	0xFCE82	sim	6	1	1			de4c92f6e1fb
 executavel	rom	sys/arm9.bin	0x020FCEAC	0xFCEAC	sim	6	1	1			75e00c77cbfc
@@ -1269,9 +1293,12 @@ menu_interface	rom	sys/banner.bin	titulo_alemao	0x540	sim	37	1	2			fd62ea8782d3
 menu_interface	rom	sys/banner.bin	titulo_italiano	0x640	sim	37	1	2			fd62ea8782d3
 menu_interface	rom	sys/banner.bin	titulo_espanhol	0x740	sim	37	1	2			fd62ea8782d3
 executavel	rom	sys/overlay9/overlay9_0001.bin	0x02282BDC	0x28FC	sim	55	1	2			79364740770d
+executavel	rom	sys/overlay9/overlay9_0001.bin	0x02282BB8	0x28D8	sim	6	1	1	%d		b28aec29acbb
 executavel	rom	sys/overlay9/overlay9_0002.bin	0x02284010	0x3D30	sim	55	1	2			79364740770d
 executavel	rom	sys/overlay9/overlay9_0002.bin	0x02284038	0x3D58	sim	21	1	1			e2d55cb0a359
 executavel	rom	sys/overlay9/overlay9_0002.bin	0x02284048	0x3D68	sim	9	1	1			18ca8614b70f
+executavel	rom	sys/overlay9/overlay9_0002.bin	0x02284050	0x3D70	sim	9	1	1	%d		da02f20871c6
+executavel	rom	sys/overlay9/overlay9_0002.bin	0x02284076	0x3D96	sim	17	1	1	%3d %4d %6d		d166d7c84ac2
 executavel	rom	sys/overlay9/overlay9_0002.bin	0x0228406C	0x3D8C	sim	12	1	1			605d40199728
 executavel	rom	sys/overlay9/overlay9_0003.bin	0x02282A84	0x27A4	sim	55	1	2			79364740770d
 texto_simples	pak	Battle/PC/BTKW/pack_data.pak/198_DIRMAKE.BAT	2	0x2	sim	41	1	1			39f0e0a157d2

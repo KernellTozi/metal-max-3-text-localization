@@ -1,5 +1,51 @@
 # Changelog
 
+## 1.1.0 — 2026-12-30 — what a complete translation taught us
+
+A complete translation (Japanese to Brazilian Portuguese,
+[published as patches](https://github.com/KernellTozi/metal-max-3-pt-br)) was built with this toolkit and played. This
+version brings back every correction that it needed: texts left out, wrong explanations, limits of the program and
+defects of the tools. No key of 1.0.1 changed: a translation made with it still loads.
+
+### New
+
+- **[docs/IN_GAME_LIMITS.md](docs/IN_GAME_LIMITS.md)**: the limits of the program, with addresses and how each one is known. 60
+  characters per page of dialogue, names cut at 11, descriptions at 61, notices at 42; the names of the party that
+  write over the next field of the save when they are too long; spacing of each kind of text; the usable width of the
+  speech window; what must not be done to the fonts; an area of the program that can be reused; a defect of the
+  original battle; texts that nobody sees.
+- **27 executable strings** that were left out: labels already in Latin letters or signs in the original (`HP`, `OK`…), a
+  text of one kanji, and Shift-JIS texts that the shape filter refused. 25,913 texts, 1,295 in the executables.
+- **Step 05 follows the pointers in the other direction** and lists pointed text that is not in the export
+  (`apontados_fora_da_exportacao.tsv`).
+- New warnings in step 14: `@xNNN` to be worked out again, ASCII `%`.
+
+### Fixed
+
+- **`@xNNN` was explained wrong.** It is not a column: it steps back NNN pixels from the end of the text already drawn. A
+  translation has to change the number, and step 14 refused that. It is now a warning.
+- **Widths** (`kit/widths.py`): the program adds 1 pixel after every character and gives the space 6 pixels in the speech
+  window. Both were ignored, so a line of 35 letters came out about 35 pixels too short. The speech window (233 pixels) is
+  now a limit of its own.
+- **`SYSMSG_MESSAGE.NAM` could not grow past 64 KB of offsets**, because a disputed field kept it from being repacked. The
+  boundaries of the class names and of the skills are now decided (step 13), and a complete translation fits. 4,771 of
+  4,808 strings reached.
+- **Images** (step 17, `kit/gfx.py`): a compressed texture whose compressed and original sizes are equal was read as if it were
+  not compressed. 42 textures of this game were exported as garbage. An indexed PNG is now imported by index, not by
+  colour: two palette entries of the same colour are no longer mixed.
+- **Executable strings** (`kit/exerefs.py`, `kit/exepack.py`): two new kinds of reference, `table_base` and `code_word`, stop a
+  relocation that would break the program. Neither was found in this game; both exist in *Metal Max 2: Reloaded*.
+- **ROM larger than 64 MiB** (`kit/rombuild.py`): the final check stopped the build because of the padding after the old end. That
+  area is now checked for what it is: only files of the ROM or `0xFF`.
+- **The `ITEM` and `WTD16` fonts** are no longer a guess: what each one draws was seen in game.
+
+### Tests
+
+- 17 new synthetic tests, one or more per correction (`test_corrections.py`; 161 in all).
+- The texts, images and fonts of that translation were built again with this version: 21,403 texts, 67,069,332 bytes: it
+  fits the original chip.
+- The full round trip: 0 failures ([docs/TESTING.md](docs/TESTING.md)).
+
 ## 1.0.1 — 2026-12-11
 
 Corrections only. Keys and offsets of the texts did not change.

@@ -6,7 +6,7 @@ The tools were written by a Brazilian team, so file, column and category names a
 
 | File | Contents |
 |---|---|
-| `mapa_de_textos.tsv` | **Text map**: one row per text, **without the text** (columns below). 25,886 rows. |
+| `mapa_de_textos.tsv` | **Text map**: one row per text, **without the text** (columns below). 25,913 rows. |
 | `inventario_arquivos.tsv` | **File inventory**: all 15,181 files read, with size, SHA-1, signature, compression and raw-scan counts (`chars_utf8`, `chars_utf16`, `chars_sjis`). |
 | `cobertura.tsv` | **Coverage**: for each file, Japanese characters found by the raw scan (`achado`) vs. exported by the readers (`exportado`), the difference (`faltando`) and the verdict (`situacao`: `ok`, or `ruido_revisado` = reviewed, binary noise). |
 | `codigos_controle.tsv` | **Control-code census**: code, family, occurrences, entries, categories, example references. |
@@ -44,6 +44,8 @@ In your own export (`saida/textos_origem/*.tsv`) there are also:
 | `rotulo` | dialogue | script label, from the `LABL` section of the file |
 | `referencia` | executable | `sem_ponteiro_direto`: no direct pointer found (reached as base + offset, or no reference found); see [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md) |
 | `suspeito` | executable | pointed to, but may be data (one character, or mixed with ASCII); refused unless `--allow-suspicious` |
+| `revisado_a_mao` | executable | accepted by hand (`projeto.EXE_ACEITAR`, `EXE_ACEITAR_SJIS`): the shape filters do not see it |
+| `sem_japones` | executable | already in Latin letters, digits or signs in the original (`HP`, `OK`): translate it only if your language needs it |
 | `mesmo_texto_que` | any | other keys with the same text (none in this game) |
 | `npcs` | speaker and window names | NPC labels from `NPCT` that use this name |
 | `indice` | `.NAM`, `.SET` | index of the string in the file |
@@ -90,7 +92,7 @@ In your own export (`saida/textos_origem/*.tsv`) there are also:
 | `tabelas` | name lists (`.NAM`) | 2,412 |
 | `descricoes` | descriptions and adventure guide (`.SET`, `GUIDE_*.NAM`) | 1,543 |
 | `creditos` | staff credits | 497 |
-| `executavel` | executable strings | 1,268 |
+| `executavel` | executable strings | 1,295 |
 | `menu_interface` | DS menu title (banner) | 6 |
 | `scripts` | script literals (`.NUT`) | 686 |
 | `listas_internas` | internal map ID list (`MAP_INFOA.NAM`) | 390 |

@@ -1,12 +1,12 @@
 # Strings in the executables: references and relocation
 
-The game program has 1,268 strings outside the data files:
+The game program has 1,295 strings outside the data files:
 
 | Program file | Strings | Encoding |
 |---|---:|---|
-| ARM9 (main executable, BLZ-compressed) | 628 | UTF-16LE: character and place names, menus, messages |
-| ARM9 | 634 | Shift-JIS: sound test list, script interpreter errors, debug, kinds of shops |
-| ARM9 overlays 1, 2, 3 (all load at `0x022802E0`) | 1 + 4 + 1 | UTF-16LE: minigame messages |
+| ARM9 (main executable, BLZ-compressed) | 638 | UTF-16LE: character and place names, menus, messages |
+| ARM9 | 648 | Shift-JIS: sound test list, script interpreter errors, debug, kinds of shops |
+| ARM9 overlays 1, 2, 3 (all load at `0x022802E0`) | 2 + 6 + 1 | UTF-16LE: minigame messages |
 
 They are exported by `tools/02_exportar.py` (category `executavel`). `tools/05_verificacao_profunda.py` tells how
 the code reaches each one. `kit/exepack.py` lets a translation make a string **longer** in some cases.
@@ -22,15 +22,29 @@ looks for:
 | `adr_arm` | an ARM `ADD/SUB Rd, PC, #imm` that computes *A* | no |
 | `direct_unaligned` | the 32-bit value *A* at an odd position | no |
 | `adr_thumb` | a Thumb `ADR Rd, #imm` that computes *A* | no |
+| `table_base` | a `direct` reference that the code also uses to read **past the end** of the string (`LDR Rx, =A`, then `LDR Ry, [Rx, #n]`): the compiler reused the address of a string as the base of the table after it | no |
+| `code_word` | an aligned word equal to *A* inside the code that no `LDR` loads: most likely two instructions | no |
 | `inside_block` | no reference to *A*; the first string of its contiguous block is referenced: base + offset, or a fixed-size record | no |
 | `none` | nothing found | no |
 
-Result on the Japanese ROM (step 05): **1,244 `direct`, 3 `inside_block`, 21 `none`.** 1 of the 1,244 strings also
+Result on the Japanese ROM (step 05): **1,271 `direct`, 4 `inside_block`, 20 `none`.** 1 of the 1,271 strings also
 has another kind of reference (step 05 column `todos_os_tipos`); it is never moved. The 24 strings without a direct
 reference carry `info.referencia = sem_ponteiro_direto` in the export.
 
 A string that has no pointer the tools can find **is not proven unused**. It can be reached by an address computed
 at run time. Those strings are kept where they are.
+
+`table_base` and `code_word` are new in 1.1.0 and need to know where the code of a file ends (`codigo_ate` in
+`projeto.EXECUTAVEIS`, known for the ARM9: its data starts at `0x020E2800`). *Metal Max 2: Reloaded* has one of each; none was
+found here.
+
+### Texts that no filter of shape can find
+
+The reader looks for strings that look like Japanese. Labels such as `HP` or `OK`, and a text of one kanji, do not. Since 1.1.0
+step 05 also goes the other way: from every pointer of the program to what it points to. What decodes as text and is not in
+the export goes to `saida/verificacao/apontados_fora_da_exportacao.tsv`, for a person to review. The 27 texts it
+found are now exported through the reviewed lists `projeto.EXE_ACEITAR` and `EXE_ACEITAR_SJIS`, marked `revisado_a_mao`
+and, when they have no Japanese, `sem_japones`.
 
 ### The character and place names
 
@@ -65,12 +79,13 @@ A run is **never** laid out again when:
 2. a pointer points into the middle of a string of the run;
 3. one of its strings is flagged suspicious (`info.suspeito`: one character, or mixed with ASCII letters; may be
    data);
-4. it is in an overlay and a pointer to it is in another overlay. All overlays load at the same address, so that
+4. one of its strings has a `table_base` or `code_word` reference (above);
+5. it is in an overlay and a pointer to it is in another overlay. All overlays load at the same address, so that
    pointer may belong to a different overlay;
-5. there are non-zero bytes between its strings, or it mixes encodings;
-6. a pointer word that would be rewritten lies inside the text of **any** exported string (text that looks like an
+6. there are non-zero bytes between its strings, or it mixes encodings;
+7. a pointer word that would be rewritten lies inside the text of **any** exported string (text that looks like an
    address), or inside bytes that the same build writes for another reason: another run, a string changed in place;
-7. a run, a string or a pointer word crosses a table of numbers that the tools know: the offset tables of the `.NAM`
+8. a run, a string or a pointer word crosses a table of numbers that the tools know: the offset tables of the `.NAM`
    pools, which the same build may update, and the tables and buffer sizes of the name codes. The two tables of
    pointers to names (`$nn`, `$nc`) may be rewritten, because they hold real pointers.
 
@@ -81,14 +96,14 @@ A string changed **in place** whose middle is the target of a pointer is written
 moves, but if two strings share their end, the other one changes too. The only case in a UTF-16 string of the ARM9
 (`0x021002C4`) looks like a pair of numbers that happens to be an address (hypothesis).
 
-Not done on purpose:
+Not done by the toolkit:
 
-- moving a string to free space elsewhere;
+- moving a string to free space elsewhere. A played translation did it in the area of the sound test of the development menu,
+  which the player never opens: [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) §5;
 - using the zero bytes after a run: in this game some of them belong to the next data object;
 - making the ARM9 bigger. The ARM9 must still compress to its original size with BLZ; the overlays follow it in
   memory.
 
-Each of those needs knowledge of the memory map that data alone cannot give.
 
 ### The risk that remains
 
@@ -107,11 +122,11 @@ On the Japanese ROM, part C of `tools/16_ida_e_volta.py` does the following:
 
 | Result | Value |
 |---|---:|
-| Runs laid out again | 50 (454 strings) |
-| Pointers rewritten (strings that moved) | 409 |
-| Pointers followed after the rebuild that reach the expected text | 484 of 484 |
+| Runs laid out again | 45 (455 strings) |
+| Pointers rewritten (strings that moved) | 422 |
+| Pointers followed after the rebuild that reach the expected text | 486 of 486 |
 | Bytes changed outside the rewritten runs and pointer words | 0 |
-| Runs refused by a blocker | 26 |
+| Runs refused by a blocker | 25 |
 | Runs where the test's own longer text did not fit | 10 |
 | ROM rebuilt (ARM9 BLZ into its original size), files read back identical | yes |
 
@@ -122,5 +137,5 @@ ARM `ADR` to the same string, Thumb look-alikes inside text, mixed encodings, or
 overlap, characters that the encoding cannot hold) and `tools/testes/test_readers.py` (strings that follow a field or
 an ASCII name, full-width text).
 
-**Pending (gameplay):** whether the screens that show relocated strings display them, and whether any rewritten
-word was data rather than a pointer.
+**In game:** a complete translation with relocated strings was played, and no wrong pointer was found in this game. See every screen
+with a relocated string anyway.

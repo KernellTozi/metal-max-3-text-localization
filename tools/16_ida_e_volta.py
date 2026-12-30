@@ -81,7 +81,8 @@ def exe_part(d, records, res, fails, nam_refs=None):
                runs_skipped_no_room=0)
     for g, cfg in sorted(groups.items()):
         files = {k: b.get(k) for k in cfg}
-        prog = Program([(k, files[k], cfg[k]) for k in cfg])
+        ends = {k: P.EXECUTAVEIS[k].get('codigo_ate') for k in cfg}
+        prog = Program([(k, files[k], cfg[k]) for k in cfg], ends)
         text_spans = {k: [(a, z) for a, z, _, _ in X.string_spans(records[k])] for k in cfg}
         changes, expect = collections.defaultdict(dict), {}
         for key in cfg:
@@ -124,7 +125,7 @@ def exe_part(d, records, res, fails, nam_refs=None):
             continue
         try:
             # the same guard that steps 14 and 15 use
-            new_files, rep, n_ptr = X.repack_program(files, cfg, records, dict(changes), allow=True,
+            new_files, rep, n_ptr = X.repack_program(files, cfg, records, dict(changes), allow=True, code_end=ends,
                                                      protected=T.exe_guard(files, nam_refs or {}))
         except X.RepackError as e:
             fails.append(f'exe repack {g}: {e}')
